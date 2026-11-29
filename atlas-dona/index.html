@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="lab-themes" content="light dark" />
+    <meta name="lab-theme-owner" content="page" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Атлас Дона — pimenov.ai</title>
+    <meta name="description" content="Интерактивный Ростов-на-Дону. Найдите свой дом, посмотрите, когда строились соседние кварталы, и прокатитесь на трамвае по Станиславского." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3efe4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#102627" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="pimenov.ai" />
+    <meta property="og:title" content="Атлас Дона" />
+    <meta property="og:description" content="Интерактивный Ростов-на-Дону. Найдите свой дом, посмотрите, когда строились соседние кварталы, и прокатитесь на трамвае по Станиславского." />
+    <meta property="og:url" content="https://lab.pimenov.ai/atlas-dona/" />
+    <meta property="og:image" content="https://lab.pimenov.ai/atlas-dona/og.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="Карта Ростова-на-Дону из Атласа Дона: Ворошиловский мост, центр и левый берег Дона." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Атлас Дона" />
+    <meta name="twitter:description" content="Интерактивный Ростов-на-Дону. Найдите свой дом, посмотрите, когда строились соседние кварталы, и прокатитесь на трамвае по Станиславского." />
+    <meta name="twitter:image" content="https://lab.pimenov.ai/atlas-dona/og.jpg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      try {
+        var t = localStorage.getItem("atlas-dona-theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (_) {}
+    </script>
+    <link rel="stylesheet" href="/lab-chrome/lab-chrome.css" />
+    <script src="/lab-chrome/lab-chrome.js" defer></script>
+    <script type="module" crossorigin src="/atlas-dona/assets/main-DmMsh9rS.js"></script>
+    <link rel="modulepreload" crossorigin href="/atlas-dona/assets/theme-CGjK7k6F.js">
+    <link rel="stylesheet" crossorigin href="/atlas-dona/assets/theme-DhHKRyb3.css">
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar__in">
+        <a class="logo" href="#top"><b>АД</b><span>Атлас Дона</span></a>
+        <nav id="nav" class="nav" aria-label="Разделы страницы"></nav>
+        <div id="theme-switch" class="seg" role="group" aria-label="Тема оформления"></div>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero" id="hero"></section>
+      <section class="sec" id="uses"></section>
+      <section class="sec" id="stats"></section>
+      <section class="sec" id="film"></section>
+      <section class="sec" id="story"></section>
+    </main>
+    <footer id="foot" class="foot"></footer>
+  </body>
+</html>
