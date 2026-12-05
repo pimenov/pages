@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="lab-themes" content="light dark cyberpunk">
 <title>Театральная площадь в Ростове-на-Дону · Лаборатория Сергея Пименова</title>
-<meta name="description" content="Театр Горького и стела в Ростове-на-Дону. Полный фильм после дождя и короткий ролик о создании 3D-модели. Любой из 450 кадров короткой версии можно рассмотреть в восьми режимах.">
+<meta name="description" content="Театр Горького и стела в Ростове-на-Дону. Три фильма о площади после дождя. Разберите кадры пролёта и восьмисекундного плана «Порыв у театра» в восьми режимах.">
 <link rel="canonical" href="https://lab.pimenov.ai/rostov-teatralnaya/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://lab.pimenov.ai/rostov-teatralnaya/">
 <meta property="og:title" content="Театральная площадь в Ростове-на-Дону">
-<meta property="og:description" content="Два фильма о Театральной площади и восемь способов рассмотреть 3D-модель.">
+<meta property="og:description" content="Три фильма о Театральной площади и восемь способов рассмотреть 3D-модель.">
 <meta property="og:image" content="https://lab.pimenov.ai/rostov-teatralnaya/assets/cover.jpg">
 <meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
 <meta property="og:image:alt" content="Стела на Театральной площади. Слева видны треугольники модели, справа — отражение неба в стали.">
@@ -19,9 +19,9 @@
 (function(){let theme="light";try{let t=localStorage.getItem("lab-theme");if(["light","dark","cyberpunk"].includes(t))theme=t;}catch(_){}document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme==="dark"?"dark":"light";})();
 </script>
 <link rel="stylesheet" href="../lab-chrome/lab-chrome.css">
-<link rel="stylesheet" href="square.css?v=2">
+<link rel="stylesheet" href="square.css?v=3">
 <script src="../lab-chrome/lab-chrome.js" defer></script>
-<script src="viewer.js?v=2" defer></script>
+<script src="viewer.js?v=3" defer></script>
 </head>
 <body>
 <header class="lab-bar" data-lab-header>
@@ -37,17 +37,20 @@
     <div class="film-choice" id="film-choice" role="group" aria-label="Выбрать фильм" hidden>
       <button aria-pressed="true" aria-controls="film" data-film="0">Как мы это сделали <span>15 с</span></button>
       <button aria-pressed="false" aria-controls="long" data-film="1">Полный фильм <span>22 с</span></button>
+      <button aria-pressed="false" aria-controls="gust" data-film="2">Порыв у театра <span>8 с</span></button>
     </div>
     <div class="film shell">
       <video id="film" controls preload="none" poster="assets/cover.jpg" playsinline width="1920" height="1080"
              src="assets/film.mp4" aria-label="Как мы собрали Театральную площадь. Фильм с русскими титрами и звуком площади."><a href="assets/film.mp4">Открыть фильм в MP4</a></video>
       <video id="long" hidden preload="none" poster="assets/theatre.jpg" playsinline width="1920" height="1080"
              src="assets/full.mp4" aria-label="Театральная площадь после дождя. Полный фильм в цвете со звуком."></video>
+      <video id="gust" hidden preload="none" poster="assets/poryv.jpg" playsinline width="1920" height="1080"
+             src="assets/poryv.mp4" aria-label="Порыв у театра. Ветер качает ветку, по отражению фасада в луже проходит рябь, камера поднимается к театру Горького."></video>
       <button hidden id="watch" aria-label="Смотреть фильм с титрами и звуком, 15 секунд">
         <span class="watch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-play"><path stroke="none" fill="currentColor" d="M6.5 3.9a.9.9 0 0 1 1.4-.8l12 8.1a1 1 0 0 1 0 1.6l-12 8.1a.9.9 0 0 1-1.4-.8Z"/></svg></span><span class="watch-copy"><b>Смотреть фильм</b><span>15 секунд · со звуком</span></span>
       </button>
     </div>
-    <noscript><p><a href="assets/full.mp4">Посмотреть полный фильм в цвете (22 секунды)</a></p></noscript>
+    <noscript><p><a href="assets/full.mp4">Посмотреть полный фильм в цвете (22 секунды)</a> · <a href="assets/poryv.mp4">Порыв у театра (8 секунд)</a></p></noscript>
     <div class="film-tools">
       <span id="film-note">Как устроена 3D-модель площади</span>
       <a id="transfer" href="#frames" class="jump"><span>Разобрать кадр</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
@@ -56,7 +59,7 @@
   </section>
   <section id="frames" tabindex="-1" aria-labelledby="frames-title">
     <h2 id="frames-title">Один кадр в восьми режимах</h2>
-    <p class="hint">Останови полёт на любом из 450 кадров короткой версии. Выбери другой режим и сравни детали.</p>
+    <p class="hint" id="frame-hint">Останови полёт на любом из 450 кадров короткой версии. Выбери другой режим и сравни детали.</p>
     <noscript>Для покадрового просмотра включи JavaScript. <a href="assets/film.mp4">Открыть фильм</a></noscript>
     <div id="viewer" hidden>
       <div class="desk">
@@ -76,14 +79,14 @@
            </div>
            <div class="scrub">
              <div class="track"><span></span><i></i><i></i><i></i><i></i></div>
-             <input type="range" id="seek" value="1" min="1" max="450" step="1" aria-label="Кадр полёта" aria-valuetext="Кадр 1 из 450">
+             <input type="range" id="seek" value="1" min="1" max="450" step="1" aria-label="Кадр фильма" aria-valuetext="Кадр 1 из 450">
            </div>
            <div class="transport">
              <button id="play" title="Воспроизвести, пробел" aria-label="Воспроизвести полёт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-play"><path stroke="none" fill="currentColor" d="M6.5 3.9a.9.9 0 0 1 1.4-.8l12 8.1a1 1 0 0 1 0 1.6l-12 8.1a.9.9 0 0 1-1.4-.8Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-pause"><path stroke-width="4" d="M8.3 5v14M15.7 5v14"/></svg></button>
              <button id="prev" title="Предыдущий кадр, стрелка влево" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 5v14m13 0-9-7 9-7Z"/></svg></button>
              <button id="next" title="Следующий кадр, стрелка вправо" aria-label="Следующий кадр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M19 5v14M6 19l9-7-9-7Z"/></svg></button>
              <div class="counter">
-                <label for="num">Кадр</label><input type="number" id="num" value="1" min="1" max="450" step="1" inputmode="numeric" aria-label="Номер кадра от 1 до 450"><span>/ 450</span>
+                <label for="num">Кадр</label><input type="number" id="num" value="1" min="1" max="450" step="1" inputmode="numeric" aria-label="Номер кадра от 1 до 450"><span id="frame-total">/ 450</span>
              </div>
              <button id="full" aria-label="На весь экран" title="На весь экран" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-open"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-close"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></svg></button>
            </div>
@@ -134,8 +137,8 @@
       <p>Сначала мы с Astra в Codex написали свой движок на JavaScript и WebGL&nbsp;2. По OpenStreetMap расставили здания и проложили улицы. Для обоих барельефов театра взяли рисунок с фотографии, а глубину приблизительно восстановили по яркости снимка.</p>
       <p>Загляни в лужи у театра. Движок рисует площадь ещё раз, как будто камера смотрит из-под асфальта. Так в воде отражаются даже летящие голуби. А для отражения в стали мы собрали шесть видов города из одной точки у стелы.</p>
       <details><summary>Что происходит при смене режима</summary>
-       <p>Мы отрисовали 15 секунд полёта 8 раз. Время, положение камеры и птиц в каждом кадре одинаковые. Для этой страницы мы уложили восемь изображений рядом в один видеокадр. При переключении плеер просто открывает другую его часть.</p>
-       <p>В сцене 3&nbsp;349&nbsp;254 треугольника, включая повторяющиеся объекты. Погода, движение птиц и часть соседних зданий — наша интерпретация. Звук взмахов синтезировали по движению крыльев.</p>
+       <p>Для пролёта и «Порыва у театра» мы собрали восемь видов каждого кадра в одном изображении. Переключатель показывает выбранную часть. Камера, ветка и рисунок ряби остаются в той же фазе движения.</p>
+       <p>В сцене пролёта 3&nbsp;349&nbsp;254 треугольника, включая повторяющиеся объекты. Погода, движение птиц и часть соседних зданий — наша интерпретация. Звук взмахов синтезировали по движению крыльев.</p>
       </details>
       <div class="credits">
        <p>Фрагменты фасада и рисунок панно — <a href="https://commons.wikimedia.org/wiki/File:Rostov-on-Don,_Theatre_Square,_Drama_Theatre,_Russia.jpg">© Вячеслав Аргенберг</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Снимок кадрирован и преобразован в материалы и рельеф. Планировка — <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
