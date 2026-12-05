@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="lab-themes" content="light dark cyberpunk">
 <title>Театральная площадь в Ростове-на-Дону · Лаборатория Сергея Пименова</title>
-<meta name="description" content="Театр Горького и стела в Ростове-на-Дону. Посмотрите короткий фильм и рассмотрите любой из 450 кадров в восьми режимах, от сетки треугольников до вечернего света.">
+<meta name="description" content="Театр Горького и стела в Ростове-на-Дону. Полный фильм после дождя и короткий ролик о создании 3D-модели. Любой из 450 кадров короткой версии можно рассмотреть в восьми режимах.">
 <link rel="canonical" href="https://lab.pimenov.ai/rostov-teatralnaya/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://lab.pimenov.ai/rostov-teatralnaya/">
 <meta property="og:title" content="Театральная площадь в Ростове-на-Дону">
-<meta property="og:description" content="Один пролёт, восемь способов рассмотреть 3D-модель.">
+<meta property="og:description" content="Два фильма о Театральной площади и восемь способов рассмотреть 3D-модель.">
 <meta property="og:image" content="https://lab.pimenov.ai/rostov-teatralnaya/assets/cover.jpg">
 <meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
 <meta property="og:image:alt" content="Стела на Театральной площади. Слева видны треугольники модели, справа — отражение неба в стали.">
@@ -19,9 +19,9 @@
 (function(){let theme="light";try{let t=localStorage.getItem("lab-theme");if(["light","dark","cyberpunk"].includes(t))theme=t;}catch(_){}document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme==="dark"?"dark":"light";})();
 </script>
 <link rel="stylesheet" href="../lab-chrome/lab-chrome.css">
-<link rel="stylesheet" href="square.css">
+<link rel="stylesheet" href="square.css?v=2">
 <script src="../lab-chrome/lab-chrome.js" defer></script>
-<script src="viewer.js" defer></script>
+<script src="viewer.js?v=2" defer></script>
 </head>
 <body>
 <header class="lab-bar" data-lab-header>
@@ -34,22 +34,29 @@
       <div><p class="location">Ростов-на-Дону</p><h1 id="title">Театральная площадь</h1></div>
       <a class="jump" data-jump href="#frames">К восьми режимам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </div>
+    <div class="film-choice" id="film-choice" role="group" aria-label="Выбрать фильм" hidden>
+      <button aria-pressed="true" aria-controls="film" data-film="0">Как мы это сделали <span>15 с</span></button>
+      <button aria-pressed="false" aria-controls="long" data-film="1">Полный фильм <span>22 с</span></button>
+    </div>
     <div class="film shell">
       <video id="film" controls preload="none" poster="assets/cover.jpg" playsinline width="1920" height="1080"
              src="assets/film.mp4" aria-label="Как мы собрали Театральную площадь. Фильм с русскими титрами и звуком площади."><a href="assets/film.mp4">Открыть фильм в MP4</a></video>
+      <video id="long" hidden preload="none" poster="assets/theatre.jpg" playsinline width="1920" height="1080"
+             src="assets/full.mp4" aria-label="Театральная площадь после дождя. Полный фильм в цвете со звуком."></video>
       <button hidden id="watch" aria-label="Смотреть фильм с титрами и звуком, 15 секунд">
         <span class="watch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-play"><path stroke="none" fill="currentColor" d="M6.5 3.9a.9.9 0 0 1 1.4-.8l12 8.1a1 1 0 0 1 0 1.6l-12 8.1a.9.9 0 0 1-1.4-.8Z"/></svg></span><span class="watch-copy"><b>Смотреть фильм</b><span>15 секунд · со звуком</span></span>
       </button>
     </div>
+    <noscript><p><a href="assets/full.mp4">Посмотреть полный фильм в цвете (22 секунды)</a></p></noscript>
     <div class="film-tools">
-      <span>Театр Горького и стела после дождя</span>
+      <span id="film-note">Как устроена 3D-модель площади</span>
       <a id="transfer" href="#frames" class="jump"><span>Разобрать кадр</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </div>
     <p id="film-error" role="status" hidden>Не удалось открыть фильм в плеере. <a href="assets/film.mp4">Открыть видео отдельно</a></p>
   </section>
   <section id="frames" tabindex="-1" aria-labelledby="frames-title">
     <h2 id="frames-title">Один кадр в восьми режимах</h2>
-    <p class="hint">Останови полёт на любом из 450 кадров. Выбери другой режим и сравни детали.</p>
+    <p class="hint">Останови полёт на любом из 450 кадров короткой версии. Выбери другой режим и сравни детали.</p>
     <noscript>Для покадрового просмотра включи JavaScript. <a href="assets/film.mp4">Открыть фильм</a></noscript>
     <div id="viewer" hidden>
       <div class="desk">

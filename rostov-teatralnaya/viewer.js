@@ -1,7 +1,9 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const film = $('film'), watch = $('watch'), transfer = $('transfer'), panel = $('frames');
+  const films = [$('film'), $('long')];
+  let film = films[0];
+  const watch = $('watch'), transfer = $('transfer'), panel = $('frames');
   const viewer = $('viewer'), scene = $('scene'), v = $('sheet'), slider = $('seek'), num = $('num');
   const play = $('play'), full = $('full'), list = [...document.querySelectorAll('[data-mode]')];
   const chapters = [...document.querySelectorAll('[data-start]')];
@@ -9,7 +11,7 @@
   const clamp = f => Math.max(0, Math.min(449, Math.round(f)));
   const byClock = t => clamp(Math.floor((t || 0) * 30 + 1e-5));
   const posterFrame = 315; // The steel/wire cover is from the same route.
-  let frame = 0, mode = 2, target = null, run = false, busy, first = true, failed = false;
+  let frame = 0, mode = 2, target = null, run = false, busy, failed = false;
   let width = matchMedia('(max-width:640px)').matches || navigator.connection?.saveData ||
     !v.canPlayType('video/mp4; codecs="avc1.640033"') ? 640 : 1280;
   let lastThumb = -1, heroFrame = posterFrame, seekRequest = 0;
@@ -95,9 +97,14 @@
         const data=probe.getImageData(0,0,9,1).data;
         let got=0;
         for (let i=0;i<9;i++) if(data[i*4]>128)got|=1<<i;
-        if (got!==n && retries<3) {
+        if (got!==n && retries<4) {
           target=n;retries++;
-          v.currentTime=(n+(retries%2?.72:.28))/30;
+          // If the decoder reuses the same stale image for two seeks
+          // inside this frame, flush it with a nearby frame of this shot.
+          // settle() then seeks back to the target without moving the UI.
+          const nextCut=cuts.find(end=>end>n);
+          const offset=retries>=3?(n+2<nextCut?2.5:-1.5):(retries===1?.72:.28);
+          v.currentTime=(n+offset)/30;
           return;
         }
       } catch(_) {readable=false;} // file:// or privacy restrictions.
@@ -208,49 +215,89 @@
       full.setAttribute('aria-label',full.title);
     });
   }
+  // Source starts in the 22 s master and in-points of the 15 s edit, at 30 fps.
+  const fullStarts=[0,171,288,408,534], inPoints=[0,185,288,453,550];
+  const cuts=chapters.map(b=>+b.dataset.start).concat(450);
+  const choices=[...document.querySelectorAll('[data-film]')];
+  const started=new Set();
+  function showFrame(n) {
+    if (film===films[1]) {
+      n=Math.min(n,659);
+      const k=fullStarts.filter(x=>x<=n).length-1;
+      const dest=cuts[k]+n-inPoints[k];
+      heroFrame=Math.max(cuts[k], Math.min(cuts[k+1]-1,dest));
+      // 210 pictures have no exact counterpart. Stay within the same shot.
+      transfer.firstElementChild.textContent=(heroFrame===dest?'Разобрать кадр ':'Ближайший кадр ')+(heroFrame+1);
+      transfer.title=heroFrame===dest?'Перейти к этому кадру короткой версии':'В короткой версии этого момента нет. Показать ближайший кадр того же плана';
+    } else {
+      heroFrame=clamp(n);
+      transfer.firstElementChild.textContent='Разобрать кадр '+(heroFrame+1);
+      transfer.title='Перейти к этому кадру в восьми режимах';
+    }
+  }
+  function notifyClock(v) {
+    if(v!==film || !started.has(v))return;
+    showFrame(Math.max(0,Math.floor(v.currentTime*30+1e-5)));
+  }
+  function chooseFilm(index) {
+    if(film!==films[index])film.pause();
+    film=films[index];
+    films.forEach(v=>{v.hidden=v!==film;});
+    choices.forEach((b,i)=>b.setAttribute('aria-pressed', String(i===index)));
+    const duration=index?'22 секунды':'15 секунд';
+    watch.querySelector('.watch-copy span').textContent=duration+' · со звуком';
+    watch.setAttribute('aria-label',(index?'Смотреть полный фильм':'Смотреть фильм о сборке модели')+', '+duration);
+    watch.hidden=started.has(film);film.controls=watch.hidden;
+    $('film-note').textContent=index?'Площадь после дождя, в цвете':'Как устроена 3D-модель площади';
+    $('film-error').hidden=!film.error;
+    $('film-error').querySelector('a').href=film.src;
+    if(watch.hidden)notifyClock(film);
+    else {
+      heroFrame=index?0:posterFrame;
+      transfer.firstElementChild.textContent='Разобрать кадр';
+      transfer.title='Открыть кадр обложки в восьми режимах';
+    }
+  }
+  choices.forEach((b,i)=>b.onclick=()=>{
+    chooseFilm(i);
+    history.replaceState(null,'',i?'#full-film':location.pathname+location.search);
+  });
+  function fromHash(){chooseFilm(location.hash==='#full-film'?1:0);}
+  window.addEventListener('hashchange',fromHash);
+  $('film-choice').hidden=false;
+  fromHash();
   function revealFrame(e) {
     e.preventDefault();
-    const f=first?posterFrame:film.ended?449:heroFrame;
+    const f=heroFrame;
     film.pause();
-    // The top navigation goes straight to the explorer. The link under the film
-    // transfers the exact displayed shot, even when the cover is still visible.
-    if(e.currentTarget===transfer || !first)go(f);
+    if(e.currentTarget===transfer || started.has(film))go(f);
     panel.focus({preventScroll:true});
     panel.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
   transfer.onclick=revealFrame;
   document.querySelector('[data-jump]').onclick=revealFrame;
-  film.controls=false;watch.hidden=false;
-  function notifyHero(f) {
-    heroFrame=clamp(f);
-    if(!first)transfer.firstElementChild.textContent='Разобрать кадр '+(heroFrame+1);
-  }
-  function filmStarted() {
-    // Stop the lower player without pausing this one.
+  function filmStarted(v) {
+    if(v!==film){v.pause();return;}
     if(run){halt();target=frame;seekTarget();}
-    first=false;watch.hidden=true;film.controls=true;
-    notifyHero(byClock(film.currentTime));
+    started.add(v);watch.hidden=true;v.controls=true;notifyClock(v);
   }
   watch.onclick=()=>{
-    filmStarted();
-    film.play().catch(err=>{if(err.name!=='AbortError')$('film-error').hidden=false;});
+    const v=film;filmStarted(v);
+    v.play().catch(err=>{if(v===film && err.name!=='AbortError')$('film-error').hidden=false;});
   };
-  film.addEventListener('play',filmStarted);
-  film.addEventListener('error',()=>{$('film-error').hidden=false;});
-  film.addEventListener('playing',()=>{$('film-error').hidden=true;});
-  if(hasCallback){
-    const heroTick=(_,meta)=>{
-      // A callback queued before a seek can arrive after 'seeked' in WebKit.
-      if(!first && !film.seeking && !film.paused)notifyHero(Math.round(meta.mediaTime*30));
-      film.requestVideoFrameCallback(heroTick);
-    };
-    film.requestVideoFrameCallback(heroTick);
-  }else{
-    film.addEventListener('timeupdate',()=>notifyHero(byClock(film.currentTime)));
+  for (const v of films) {
+    v.addEventListener('play',()=>filmStarted(v));
+    v.addEventListener('error',()=>{if(v===film)$('film-error').hidden=false;});
+    v.addEventListener('playing',()=>{if(v===film)$('film-error').hidden=true;});
+    if(hasCallback){
+      const heroTick=(_,meta)=>{
+        if(v===film && started.has(v) && !v.seeking && !v.paused)showFrame(Math.round(meta.mediaTime*30));
+        v.requestVideoFrameCallback(heroTick);
+      };
+      v.requestVideoFrameCallback(heroTick);
+    }else v.addEventListener('timeupdate',()=>notifyClock(v));
+    for(const evt of ['pause','seeked','ended'])v.addEventListener(evt,()=>notifyClock(v));
   }
-  film.addEventListener('pause',()=>notifyHero(byClock(film.currentTime)));
-  film.addEventListener('seeked',()=>notifyHero(byClock(film.currentTime)));
-  film.addEventListener('ended',()=>notifyHero(449));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   highlight(frame);
 })();
