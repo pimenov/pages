@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="lab-themes" content="light dark cyberpunk">
+<title>Театральная площадь в Ростове-на-Дону · Лаборатория Сергея Пименова</title>
+<meta name="description" content="Театр Горького и стела в Ростове-на-Дону. Посмотрите короткий фильм и рассмотрите любой из 450 кадров в восьми режимах, от сетки треугольников до вечернего света.">
+<link rel="canonical" href="https://lab.pimenov.ai/rostov-teatralnaya/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://lab.pimenov.ai/rostov-teatralnaya/">
+<meta property="og:title" content="Театральная площадь в Ростове-на-Дону">
+<meta property="og:description" content="Один пролёт, восемь способов рассмотреть 3D-модель.">
+<meta property="og:image" content="https://lab.pimenov.ai/rostov-teatralnaya/assets/cover.jpg">
+<meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Стела на Театральной площади. Слева видны треугольники модели, справа — отражение неба в стали.">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){let theme="light";try{let t=localStorage.getItem("lab-theme");if(["light","dark","cyberpunk"].includes(t))theme=t;}catch(_){}document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme==="dark"?"dark":"light";})();
+</script>
+<link rel="stylesheet" href="../lab-chrome/lab-chrome.css">
+<link rel="stylesheet" href="square.css">
+<script src="../lab-chrome/lab-chrome.js" defer></script>
+<script src="viewer.js" defer></script>
+</head>
+<body>
+<header class="lab-bar" data-lab-header>
+  <a class="lab-bar__brand" href="https://lab.pimenov.ai/">Лаборатория</a>
+  <div data-lab-theme-switch></div>
+</header>
+<main>
+  <section aria-labelledby="title">
+    <div class="intro">
+      <div><p class="location">Ростов-на-Дону</p><h1 id="title">Театральная площадь</h1></div>
+      <a class="jump" data-jump href="#frames">К восьми режимам <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    </div>
+    <div class="film shell">
+      <video id="film" controls preload="none" poster="assets/cover.jpg" playsinline width="1920" height="1080"
+             src="assets/film.mp4" aria-label="Как мы собрали Театральную площадь. Фильм с русскими титрами и звуком площади."><a href="assets/film.mp4">Открыть фильм в MP4</a></video>
+      <button hidden id="watch" aria-label="Смотреть фильм с титрами и звуком, 15 секунд">
+        <span class="watch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-play"><path stroke="none" fill="currentColor" d="M6.5 3.9a.9.9 0 0 1 1.4-.8l12 8.1a1 1 0 0 1 0 1.6l-12 8.1a.9.9 0 0 1-1.4-.8Z"/></svg></span><span class="watch-copy"><b>Смотреть фильм</b><span>15 секунд · со звуком</span></span>
+      </button>
+    </div>
+    <div class="film-tools">
+      <span>Театр Горького и стела после дождя</span>
+      <a id="transfer" href="#frames" class="jump"><span>Разобрать кадр</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    </div>
+    <p id="film-error" role="status" hidden>Не удалось открыть фильм в плеере. <a href="assets/film.mp4">Открыть видео отдельно</a></p>
+  </section>
+  <section id="frames" tabindex="-1" aria-labelledby="frames-title">
+    <h2 id="frames-title">Один кадр в восьми режимах</h2>
+    <p class="hint">Останови полёт на любом из 450 кадров. Выбери другой режим и сравни детали.</p>
+    <noscript>Для покадрового просмотра включи JavaScript. <a href="assets/film.mp4">Открыть фильм</a></noscript>
+    <div id="viewer" hidden>
+      <div class="desk">
+       <div class="monitor">
+         <div id="scene" role="img" aria-label="Чёрный каркас. Перед театром Горького." style="--col:2;--row:0">
+           <div class="tile-poster" aria-hidden="true"></div>
+           <video id="sheet" preload="none" playsinline muted disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+           <div id="loading" hidden>Загружаем кадр…</div>
+         </div>
+         <div class="controls">
+           <div class="chapters" aria-label="Планы фильма" role="group">
+            <button data-start="0" aria-current="step" title="Перед театром Горького">Театр</button>
+            <button data-start="105" title="Вход в театр и барельеф">Барельеф</button>
+            <button data-start="195" title="Общий вид площади">Площадь</button>
+            <button data-start="285" title="Орден на стеле">Орден</button>
+            <button data-start="360" title="Ника на стеле">Ника</button>
+           </div>
+           <div class="scrub">
+             <div class="track"><span></span><i></i><i></i><i></i><i></i></div>
+             <input type="range" id="seek" value="1" min="1" max="450" step="1" aria-label="Кадр полёта" aria-valuetext="Кадр 1 из 450">
+           </div>
+           <div class="transport">
+             <button id="play" title="Воспроизвести, пробел" aria-label="Воспроизвести полёт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-play"><path stroke="none" fill="currentColor" d="M6.5 3.9a.9.9 0 0 1 1.4-.8l12 8.1a1 1 0 0 1 0 1.6l-12 8.1a.9.9 0 0 1-1.4-.8Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-pause"><path stroke-width="4" d="M8.3 5v14M15.7 5v14"/></svg></button>
+             <button id="prev" title="Предыдущий кадр, стрелка влево" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 5v14m13 0-9-7 9-7Z"/></svg></button>
+             <button id="next" title="Следующий кадр, стрелка вправо" aria-label="Следующий кадр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M19 5v14M6 19l9-7-9-7Z"/></svg></button>
+             <div class="counter">
+                <label for="num">Кадр</label><input type="number" id="num" value="1" min="1" max="450" step="1" inputmode="numeric" aria-label="Номер кадра от 1 до 450"><span>/ 450</span>
+             </div>
+             <button id="full" aria-label="На весь экран" title="На весь экран" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-open"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ico-close"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></svg></button>
+           </div>
+         </div>
+       </div>
+       <div class="modes" id="modes" role="group" aria-label="Режимы просмотра">
+        <button data-mode="0" aria-pressed="false" aria-label="Цвет" title="1 · Цвет" data-description="Вечерний свет, мокрый асфальт, стекло и полированная сталь.">
+          <span class="thumb" style="background-position:0% 0%"><canvas width="240" height="135" aria-hidden="true"></canvas></span>
+          <span class="mode-name">Цвет</span>
+        </button>
+        <button data-mode="1" aria-pressed="false" aria-label="Глина" title="2 · Глина" data-description="Один серый материал. По свету и тени видно, где выступы, углубления и стыки.">
+          <span class="thumb" style="background-position:50% 0%"><canvas width="240" height="135" aria-hidden="true"></canvas></span>
+          <span class="mode-name">Глина</span>
+        </button>
+        <button data-mode="2" aria-pressed="true" aria-label="Чёрный каркас" title="3 · Чёрный каркас" data-description="Светлые линии — рёбра треугольников. Янтарным выделены птицы и скульптурные детали.">
+          <span class="thumb" style="background-position:100% 0%"><canvas width="240" height="135" aria-hidden="true"></canvas></span>
+          <span class="mode-name"><span class="wide">Чёрный каркас</span><span class="narrow">Каркас</span></span>
+        </button>
+        <button data-mode="3" aria-pressed="false" aria-label="Светлая сетка" title="4 · Светлая сетка" data-description="Тёмные рёбра на светлой модели показывают, как треугольники складываются в поверхность.">
+          <span class="thumb" style="background-position:0% 50%"><canvas width="240" height="135" aria-hidden="true"></canvas></span>
+          <span class="mode-name"><span class="wide">Светлая сетка</span><span class="narrow">Сетка</span></span>
+        </button>
+        <button data-mode="4" aria-pressed="false" aria-label="Материалы" title="5 · Материалы" data-description="Бирюзовый обозначает стекло, синий — сталь, оранжевый — детали скульптур.">
+          <span class="thumb" style="background-position:50% 50%"><canvas width="240" height="135" aria-hidden="true"></canvas></span>
+          <span class="mode-name">Материалы</span>
+        </button>
+        <button data-mode="5" aria-pressed="false" aria-label="Нормали" title="6 · Нормали" data-description="Цвет показывает, куда обращена поверхность. На изгибах и гранях он меняется.">
+          <span class="thumb" style="background-position:100% 50%"><canvas width="240" height="135" aria-hidden="true"></canvas></span>
+          <span class="mode-name">Нормали</span>
+        </button>
+        <button data-mode="6" aria-pressed="false" aria-label="Глубина" title="7 · Глубина" data-description="Чем ближе поверхность к камере, тем она светлее. У каждого плана своя шкала.">
+          <span class="thumb" style="background-position:0% 100%"><canvas width="240" height="135" aria-hidden="true"></canvas></span>
+          <span class="mode-name">Глубина</span>
+        </button>
+        <button data-mode="7" aria-pressed="false" aria-label="Макет" title="8 · Макет" data-description="Остались театр, стела и птицы. Расстояние между линиями на полу — 10 метров.">
+          <span class="thumb" style="background-position:50% 100%"><canvas width="240" height="135" aria-hidden="true"></canvas></span>
+          <span class="mode-name">Макет</span>
+        </button>
+       </div>
+       <div class="explain" aria-live="polite"><strong id="mode-name">Чёрный каркас</strong><span id="explain">Светлые линии — рёбра треугольников. Янтарным выделены птицы и скульптурные детали.</span></div>
+       <p id="viewer-error" role="status" hidden>Не удалось загрузить видео для сравнения. <button id="retry">Повторить</button></p>
+      </div>
+    </div>
+  </section>
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">Как мы собрали площадь</h2>
+    <div>
+      <p>Сначала мы с Astra в Codex написали свой движок на JavaScript и WebGL&nbsp;2. По OpenStreetMap расставили здания и проложили улицы. Для обоих барельефов театра взяли рисунок с фотографии, а глубину приблизительно восстановили по яркости снимка.</p>
+      <p>Загляни в лужи у театра. Движок рисует площадь ещё раз, как будто камера смотрит из-под асфальта. Так в воде отражаются даже летящие голуби. А для отражения в стали мы собрали шесть видов города из одной точки у стелы.</p>
+      <details><summary>Что происходит при смене режима</summary>
+       <p>Мы отрисовали 15 секунд полёта 8 раз. Время, положение камеры и птиц в каждом кадре одинаковые. Для этой страницы мы уложили восемь изображений рядом в один видеокадр. При переключении плеер просто открывает другую его часть.</p>
+       <p>В сцене 3&nbsp;349&nbsp;254 треугольника, включая повторяющиеся объекты. Погода, движение птиц и часть соседних зданий — наша интерпретация. Звук взмахов синтезировали по движению крыльев.</p>
+      </details>
+      <div class="credits">
+       <p>Фрагменты фасада и рисунок панно — <a href="https://commons.wikimedia.org/wiki/File:Rostov-on-Don,_Theatre_Square,_Drama_Theatre,_Russia.jpg">© Вячеслав Аргенберг</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Снимок кадрирован и преобразован в материалы и рельеф. Планировка — <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
+       <div><a href="assets/credits.txt">Все источники</a> <a href="assets/geometry-osm.zip" download>Данные карты, ZIP</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body></html>
