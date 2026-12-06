@@ -1,0 +1,36 @@
+{
+  "name": "lab-hairline-outline",
+  "grid": 24,
+  "live": 20,
+  "paint": "stroke",
+  "prefix": "ic",
+  "stroke": { "width": 1.6, "linecap": "round", "linejoin": "round" },
+  "radius": { "outer": 2.5, "inner": 1 },
+  "tones": { "line": { "fallback": "currentColor", "fallbackOpacity": 1 } },
+  "palette": {
+    "light": {
+      "default":  { "line": "#525E52" },
+      "hover":    { "line": "#202820" },
+      "active":   { "line": { "hex": "#24613E", "token": "--accent" } },
+      "disabled": { "line": "#B4BCB4" }
+    },
+    "dark": {
+      "default":  { "line": "#A9B5A9" },
+      "hover":    { "line": "#EEF2EC" },
+      "active":   { "line": { "hex": "#8FD3A8", "token": "--accent" } },
+      "disabled": { "line": "#4C564D" }
+    }
+  },
+  "sizes": [16, 20, 24],
+  "darkMode": "class",
+  "darkSelector": ["[data-scheme=\"dark\"]"],
+  "rendering": "geometricPrecision",
+  "context": { "font": "Inter, system-ui, sans-serif", "radius": 10, "brand": "#24613E", "onBrand": "#FFFFFF",
+               "surface": "#FFFFFF", "sidebar": "#F8F9F6", "text": "#202820", "border": "#D9DED6",
+               "surfaceDark": "#121614", "sidebarDark": "#171B18", "textDark": "#EEF2EC", "borderDark": "#2C332D" },
+  "rationale": [
+    { "decision": "Обводка 1.6 px, скруглённые концы", "because": "страница построена на тонких линиях hairline (0.9 px) и шапке lab.pimenov.ai; 1.6 px читается в 16 px и не спорит с фигурами", "source": "scroll-showcase/ss.css:--line" },
+    { "decision": "Один тон line, активный цвет = акцент", "because": "у lab.pimenov.ai один акцент: зелёный #24613E в светлой теме и #8FD3A8 в тёмной", "source": "lab-chrome/lab-chrome.css:--lab-sw-on-bg" },
+    { "decision": "Тёмная тема по атрибуту data-scheme", "because": "страница сама решает тему (система, светлая, тёмная) и всегда ставит data-scheme", "source": "scroll-showcase/ss.js:applyTheme" }
+  ]
+}

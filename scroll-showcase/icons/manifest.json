@@ -1,0 +1,206 @@
+{
+  "name": "@lab/scroll-showcase-icons",
+  "style": "lab-hairline-outline",
+  "framework": "svg",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "transitions",
+      "label": "Переходы интерфейса",
+      "group": "scenes",
+      "tags": [
+        "transitions.dev"
+      ],
+      "component": "TransitionsIcon"
+    },
+    {
+      "name": "scroll-film",
+      "label": "Скролл-фильм",
+      "group": "scenes",
+      "tags": [
+        "scrolltide"
+      ],
+      "component": "ScrollFilmIcon"
+    },
+    {
+      "name": "motion",
+      "label": "Анимация от скролла",
+      "group": "scenes",
+      "tags": [
+        "oil-motion"
+      ],
+      "component": "MotionIcon"
+    },
+    {
+      "name": "parallax",
+      "label": "Живое фото",
+      "group": "scenes",
+      "tags": [
+        "img-auto-parallax"
+      ],
+      "component": "ParallaxIcon"
+    },
+    {
+      "name": "hairline",
+      "label": "Изометрические линии",
+      "group": "scenes",
+      "tags": [
+        "hairline"
+      ],
+      "component": "HairlineIcon"
+    },
+    {
+      "name": "icon-set",
+      "label": "Свои иконки",
+      "group": "scenes",
+      "tags": [
+        "generate-icons"
+      ],
+      "component": "IconSetIcon"
+    },
+    {
+      "name": "filter",
+      "label": "Фильтр против шаблона",
+      "group": "scenes",
+      "tags": [
+        "unprompted"
+      ],
+      "component": "FilterIcon"
+    },
+    {
+      "name": "moodboard",
+      "label": "Мудборд",
+      "group": "scenes",
+      "tags": [
+        "designtaste"
+      ],
+      "component": "MoodboardIcon"
+    },
+    {
+      "name": "sun",
+      "label": "Светлая тема",
+      "group": "ui",
+      "tags": [
+        "theme"
+      ],
+      "component": "SunIcon"
+    },
+    {
+      "name": "moon",
+      "label": "Тёмная тема",
+      "group": "ui",
+      "tags": [
+        "theme"
+      ],
+      "component": "MoonIcon"
+    },
+    {
+      "name": "system",
+      "label": "Как в системе",
+      "group": "ui",
+      "tags": [
+        "theme"
+      ],
+      "component": "SystemIcon"
+    },
+    {
+      "name": "external",
+      "label": "Открыть",
+      "group": "ui",
+      "tags": [
+        "link"
+      ],
+      "component": "ExternalIcon"
+    },
+    {
+      "name": "close",
+      "label": "Закрыть",
+      "group": "ui",
+      "tags": [
+        "x"
+      ],
+      "component": "CloseIcon"
+    },
+    {
+      "name": "how",
+      "label": "Как это сделано",
+      "group": "ui",
+      "tags": [
+        "info"
+      ],
+      "component": "HowIcon"
+    },
+    {
+      "name": "play",
+      "label": "Пуск",
+      "group": "ui",
+      "tags": [
+        "tour"
+      ],
+      "component": "PlayIcon"
+    },
+    {
+      "name": "pause",
+      "label": "Пауза",
+      "group": "ui",
+      "tags": [
+        "tour"
+      ],
+      "component": "PauseIcon"
+    },
+    {
+      "name": "arrow-down",
+      "label": "Дальше",
+      "group": "ui",
+      "tags": [
+        "scroll"
+      ],
+      "component": "ArrowDownIcon"
+    },
+    {
+      "name": "heart",
+      "label": "В мудборд",
+      "group": "ui",
+      "tags": [
+        "like"
+      ],
+      "component": "HeartIcon"
+    },
+    {
+      "name": "post",
+      "label": "Пост в канале",
+      "group": "ui",
+      "tags": [
+        "telegram"
+      ],
+      "component": "PostIcon"
+    },
+    {
+      "name": "lines",
+      "label": "Линии за курсором",
+      "group": "ui",
+      "tags": [
+        "cursor"
+      ],
+      "component": "LinesIcon"
+    },
+    {
+      "name": "copy",
+      "label": "Скопировать",
+      "group": "ui",
+      "tags": [
+        "clipboard"
+      ],
+      "component": "CopyIcon"
+    },
+    {
+      "name": "check",
+      "label": "Готово",
+      "group": "ui",
+      "tags": [
+        "done"
+      ],
+      "component": "CheckIcon"
+    }
+  ]
+}
