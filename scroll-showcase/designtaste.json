@@ -1,0 +1,484 @@
+{
+ "source": "https://designtaste.wtf/api/mcp/ (search_sites)",
+ "fetchedAt": "2026-12-06",
+ "sets": [
+  {
+   "key": "motion",
+   "label": "Движение",
+   "query": {
+    "tag": "Motion"
+   },
+   "total": 21,
+   "sites": [
+    {
+     "id": "gsap",
+     "name": "GSAP",
+     "url": "https://gsap.com/",
+     "category": "Design tools",
+     "tags": [
+      "Dark",
+      "Motion",
+      "Playful"
+     ],
+     "observation": "Playful dark-mode typography and kinetic scroll demos built with its own engine.",
+     "detailUrl": "https://designtaste.wtf/sites/gsap/",
+     "thumbUrl": "https://designtaste.wtf/images/gsap-thumb.jpg"
+    },
+    {
+     "id": "motion-dev",
+     "name": "Motion",
+     "url": "https://motion.dev/",
+     "category": "Design tools",
+     "tags": [
+      "Dark",
+      "Motion",
+      "Interactive"
+     ],
+     "observation": "High-contrast dark layout with snappy live spring physics and clear API ergonomics.",
+     "detailUrl": "https://designtaste.wtf/sites/motion-dev/",
+     "thumbUrl": "https://designtaste.wtf/images/motion-dev-thumb.jpg"
+    },
+    {
+     "id": "rauno",
+     "name": "Rauno Freiberg",
+     "url": "https://rauno.me/",
+     "category": "Portfolio",
+     "tags": [
+      "Minimal",
+      "Motion",
+      "Editorial"
+     ],
+     "observation": "Pairs restrained neutral spacing with bespoke interactive experiments and essays.",
+     "detailUrl": "https://designtaste.wtf/sites/rauno/",
+     "thumbUrl": "https://designtaste.wtf/images/rauno-thumb.jpg"
+    },
+    {
+     "id": "devouring-details",
+     "name": "Devouring Details",
+     "url": "https://devouringdetails.com/",
+     "category": "Portfolio",
+     "tags": [
+      "Dark",
+      "Motion",
+      "Editorial"
+     ],
+     "observation": "Dark gallery precision turning subtle UI physics into tactile playable lessons.",
+     "detailUrl": "https://designtaste.wtf/sites/devouring-details/",
+     "thumbUrl": "https://designtaste.wtf/images/devouring-details-thumb.jpg"
+    },
+    {
+     "id": "screen-studio",
+     "name": "Screen Studio",
+     "url": "https://screen.studio/",
+     "category": "SaaS",
+     "tags": [
+      "Dark",
+      "Motion",
+      "Product-led"
+     ],
+     "observation": "Rich dark product framing where smooth video showcases demonstrate quality instantly.",
+     "detailUrl": "https://designtaste.wtf/sites/screen-studio/",
+     "thumbUrl": "https://designtaste.wtf/images/screen-studio-thumb.jpg"
+    },
+    {
+     "id": "basement-studio",
+     "name": "Basement Studio",
+     "url": "https://basement.studio/",
+     "category": "Portfolio",
+     "tags": [
+      "Dark",
+      "Bold",
+      "Motion"
+     ],
+     "observation": "Aggressive dark editorial grid with crisp technical metadata and fluid showcase transitions.",
+     "detailUrl": "https://designtaste.wtf/sites/basement-studio/",
+     "thumbUrl": "https://designtaste.wtf/images/basement-studio-thumb.jpg"
+    },
+    {
+     "id": "family",
+     "name": "Family",
+     "url": "https://family.co/",
+     "category": "Product",
+     "tags": [
+      "Light",
+      "Product-led",
+      "Motion"
+     ],
+     "observation": "Polished device mockups, gentle spring motion, and zero visual clutter.",
+     "detailUrl": "https://designtaste.wtf/sites/family/",
+     "thumbUrl": "https://designtaste.wtf/images/family-thumb.jpg"
+    },
+    {
+     "id": "rive",
+     "name": "Rive",
+     "url": "https://rive.app/",
+     "category": "Design tools",
+     "tags": [
+      "Dark",
+      "Interactive",
+      "Motion"
+     ],
+     "observation": "Dark studio layout showcasing live interactive state-machine motion.",
+     "detailUrl": "https://designtaste.wtf/sites/rive/",
+     "thumbUrl": "https://designtaste.wtf/images/rive-thumb.jpg"
+    },
+    {
+     "id": "jitter",
+     "name": "Jitter",
+     "url": "https://jitter.video/",
+     "category": "Design tools",
+     "tags": [
+      "Clean",
+      "Motion",
+      "Product-led"
+     ],
+     "observation": "Bright, airy product framing where motion samples carry the visual weight.",
+     "detailUrl": "https://designtaste.wtf/sites/jitter/",
+     "thumbUrl": "https://designtaste.wtf/images/jitter-thumb.jpg"
+    },
+    {
+     "id": "magic-ui",
+     "name": "Magic UI",
+     "url": "https://magicui.design/",
+     "category": "Design tools",
+     "tags": [
+      "Dark",
+      "Motion",
+      "Product-led"
+     ],
+     "observation": "Sleek dark showcase packed with live interactive component micro-demos.",
+     "detailUrl": "https://designtaste.wtf/sites/magic-ui/",
+     "thumbUrl": "https://designtaste.wtf/images/magic-ui-thumb.jpg"
+    },
+    {
+     "id": "aceternity-ui",
+     "name": "Aceternity UI",
+     "url": "https://ui.aceternity.com/",
+     "category": "Design tools",
+     "tags": [
+      "Dark",
+      "Motion",
+      "Interactive"
+     ],
+     "observation": "High-energy dark component previews highlighting lighting, depth, and motion.",
+     "detailUrl": "https://designtaste.wtf/sites/aceternity-ui/",
+     "thumbUrl": "https://designtaste.wtf/images/aceternity-ui-thumb.jpg"
+    },
+    {
+     "id": "jhey",
+     "name": "Jhey Tompkins",
+     "url": "https://jhey.dev/",
+     "category": "Portfolio",
+     "tags": [
+      "Playful",
+      "Experimental",
+      "Motion"
+     ],
+     "observation": "High-craft playful curiosity where experimental demos sit center stage.",
+     "detailUrl": "https://designtaste.wtf/sites/jhey/",
+     "thumbUrl": "https://designtaste.wtf/images/jhey-thumb.jpg"
+    }
+   ]
+  },
+  {
+   "key": "experimental",
+   "label": "Эксперименты",
+   "query": {
+    "category": "Experimental"
+   },
+   "total": 12,
+   "sites": [
+    {
+     "id": "stripe-press",
+     "name": "Stripe Press",
+     "url": "https://press.stripe.com/",
+     "category": "Experimental",
+     "tags": [
+      "Editorial",
+      "3D",
+      "Bold"
+     ],
+     "observation": "Each book renders with crisp lighting and museum-grade editorial spacing.",
+     "detailUrl": "https://designtaste.wtf/sites/stripe-press/",
+     "thumbUrl": "https://designtaste.wtf/images/stripe-press-thumb.jpg"
+    },
+    {
+     "id": "window-swap",
+     "name": "WindowSwap",
+     "url": "https://www.window-swap.com/",
+     "category": "Experimental",
+     "tags": [
+      "Minimal",
+      "Visual",
+      "Interactive"
+     ],
+     "observation": "Simple, poetic framing that creates quiet global intimacy with a single click.",
+     "detailUrl": "https://designtaste.wtf/sites/window-swap/",
+     "thumbUrl": "https://designtaste.wtf/images/window-swap-thumb.jpg"
+    },
+    {
+     "id": "neal-fun",
+     "name": "Neal.fun",
+     "url": "https://neal.fun/",
+     "category": "Experimental",
+     "tags": [
+      "Playful",
+      "Interactive",
+      "Minimal"
+     ],
+     "observation": "Charmingly simple card index launching some of the internet's most delightful web experiments.",
+     "detailUrl": "https://designtaste.wtf/sites/neal-fun/",
+     "thumbUrl": "https://designtaste.wtf/images/neal-fun-thumb.jpg"
+    },
+    {
+     "id": "nothing-to-watch",
+     "name": "Nothing to Watch",
+     "url": "https://nothing-to-watch.port80.ch/",
+     "category": "Experimental",
+     "tags": [
+      "Dark",
+      "3D",
+      "Playful"
+     ],
+     "observation": "A spherical arrangement of film posters floats against a dark dotted field. A selected film has a distinct title and metadata.",
+     "detailUrl": "https://designtaste.wtf/sites/nothing-to-watch/",
+     "thumbUrl": "https://designtaste.wtf/images/nothing-to-watch-thumb.jpg"
+    },
+    {
+     "id": "poolsuite",
+     "name": "Poolsuite",
+     "url": "https://poolsuite.net/",
+     "category": "Experimental",
+     "tags": [
+      "Playful",
+      "Retro",
+      "Interactive"
+     ],
+     "observation": "Unabashedly tactile retro-OS chrome and nostalgic warmth executed with total commitment.",
+     "detailUrl": "https://designtaste.wtf/sites/poolsuite/",
+     "thumbUrl": "https://designtaste.wtf/images/poolsuite-thumb.jpg"
+    },
+    {
+     "id": "radio-garden",
+     "name": "Radio Garden",
+     "url": "https://radio.garden/",
+     "category": "Experimental",
+     "tags": [
+      "Interactive",
+      "Visual",
+      "Dark"
+     ],
+     "observation": "Immediate spatial delight turning the entire planet into an intuitive audio interface.",
+     "detailUrl": "https://designtaste.wtf/sites/radio-garden/",
+     "thumbUrl": "https://designtaste.wtf/images/radio-garden-thumb.jpg"
+    },
+    {
+     "id": "patatap",
+     "name": "Patatap",
+     "url": "https://patatap.com/",
+     "category": "Experimental",
+     "tags": [
+      "Playful",
+      "Interactive",
+      "Motion"
+     ],
+     "observation": "Zero-chrome full-viewport canvas that rewards curiosity on the very first keypress.",
+     "detailUrl": "https://designtaste.wtf/sites/patatap/",
+     "thumbUrl": "https://designtaste.wtf/images/patatap-thumb.jpg"
+    },
+    {
+     "id": "lusion",
+     "name": "Lusion",
+     "url": "https://lusion.co/",
+     "category": "Experimental",
+     "tags": [
+      "Dark",
+      "WebGL",
+      "Motion"
+     ],
+     "observation": "Boundary-pushing real-time 3D scenes paired with crisp editorial overlays.",
+     "detailUrl": "https://designtaste.wtf/sites/lusion/",
+     "thumbUrl": "https://designtaste.wtf/images/lusion-thumb.jpg"
+    },
+    {
+     "id": "bruno-simon",
+     "name": "Bruno Simon",
+     "url": "https://bruno-simon.com/",
+     "category": "Experimental",
+     "tags": [
+      "Playful",
+      "WebGL",
+      "Interactive"
+     ],
+     "observation": "Playful physics-driven 3D world that redefined what a personal website can be.",
+     "detailUrl": "https://designtaste.wtf/sites/bruno-simon/",
+     "thumbUrl": "https://designtaste.wtf/images/bruno-simon-thumb.jpg"
+    },
+    {
+     "id": "threejs",
+     "name": "Three.js",
+     "url": "https://threejs.org/",
+     "category": "Experimental",
+     "tags": [
+      "Minimal",
+      "Grid",
+      "Visual"
+     ],
+     "observation": "Clean sidebar-and-showcase grid letting hundreds of live 3D demos speak immediately.",
+     "detailUrl": "https://designtaste.wtf/sites/threejs/",
+     "thumbUrl": "https://designtaste.wtf/images/threejs-thumb.jpg"
+    }
+   ]
+  },
+  {
+   "key": "editorial",
+   "label": "Редакционные",
+   "query": {
+    "tag": "Editorial"
+   },
+   "total": 84,
+   "sites": [
+    {
+     "id": "instrument",
+     "name": "Instrument",
+     "url": "https://www.instrument.com/",
+     "category": "Portfolio",
+     "tags": [
+      "Dark",
+      "Editorial",
+      "Visual"
+     ],
+     "observation": "Bold monochrome editorial framing that lets full-bleed case-study visuals breathe.",
+     "detailUrl": "https://designtaste.wtf/sites/instrument/",
+     "thumbUrl": "https://designtaste.wtf/images/instrument-thumb.jpg"
+    },
+    {
+     "id": "the-content-architecture",
+     "name": "The Content Architecture",
+     "url": "https://www.contentarchitecture.dev/",
+     "category": "Developer tools",
+     "tags": [
+      "Light",
+      "Typographic",
+      "Editorial"
+     ],
+     "observation": "A narrow off-white text column sits beside a dense circular composition of white type on black.",
+     "detailUrl": "https://designtaste.wtf/sites/the-content-architecture/",
+     "thumbUrl": "https://designtaste.wtf/images/the-content-architecture-thumb.jpg"
+    },
+    {
+     "id": "stripe-press",
+     "name": "Stripe Press",
+     "url": "https://press.stripe.com/",
+     "category": "Experimental",
+     "tags": [
+      "Editorial",
+      "3D",
+      "Bold"
+     ],
+     "observation": "Each book renders with crisp lighting and museum-grade editorial spacing.",
+     "detailUrl": "https://designtaste.wtf/sites/stripe-press/",
+     "thumbUrl": "https://designtaste.wtf/images/stripe-press-thumb.jpg"
+    },
+    {
+     "id": "rauno",
+     "name": "Rauno Freiberg",
+     "url": "https://rauno.me/",
+     "category": "Portfolio",
+     "tags": [
+      "Minimal",
+      "Motion",
+      "Editorial"
+     ],
+     "observation": "Pairs restrained neutral spacing with bespoke interactive experiments and essays.",
+     "detailUrl": "https://designtaste.wtf/sites/rauno/",
+     "thumbUrl": "https://designtaste.wtf/images/rauno-thumb.jpg"
+    },
+    {
+     "id": "normal-computing",
+     "name": "Normal Computing",
+     "url": "https://www.normalcomputing.com/",
+     "category": "AI tools",
+     "tags": [
+      "Dark",
+      "Photographic",
+      "Editorial"
+     ],
+     "observation": "Dark ocean imagery and a restrained symbol sit behind a large lower-left serif headline.",
+     "detailUrl": "https://designtaste.wtf/sites/normal-computing/",
+     "thumbUrl": "https://designtaste.wtf/images/normal-computing-thumb.jpg"
+    },
+    {
+     "id": "devouring-details",
+     "name": "Devouring Details",
+     "url": "https://devouringdetails.com/",
+     "category": "Portfolio",
+     "tags": [
+      "Dark",
+      "Motion",
+      "Editorial"
+     ],
+     "observation": "Dark gallery precision turning subtle UI physics into tactile playable lessons.",
+     "detailUrl": "https://designtaste.wtf/sites/devouring-details/",
+     "thumbUrl": "https://designtaste.wtf/images/devouring-details-thumb.jpg"
+    },
+    {
+     "id": "resend",
+     "name": "Resend",
+     "url": "https://resend.com/",
+     "category": "Developer tools",
+     "tags": [
+      "Dark",
+      "Editorial",
+      "3D"
+     ],
+     "observation": "A large serif headline contrasts with a dark technical interface; customer logos, integration marks, and code examples follow.",
+     "detailUrl": "https://designtaste.wtf/sites/resend/",
+     "thumbUrl": "https://designtaste.wtf/images/resend-thumb.jpg"
+    },
+    {
+     "id": "new-generation",
+     "name": "New Generation",
+     "url": "https://www.new-gen.ai/",
+     "category": "AI tools",
+     "tags": [
+      "Light",
+      "Editorial",
+      "Photographic"
+     ],
+     "observation": "A spacious split introduction leads into a tightly aligned strip of product and lifestyle photography.",
+     "detailUrl": "https://designtaste.wtf/sites/new-generation/",
+     "thumbUrl": "https://designtaste.wtf/images/new-generation-thumb.jpg"
+    },
+    {
+     "id": "microsoft-ai",
+     "name": "Microsoft AI",
+     "url": "https://microsoft.ai/",
+     "category": "AI tools",
+     "tags": [
+      "Colorful",
+      "Editorial",
+      "Minimal"
+     ],
+     "observation": "A soft orange photographic texture sits behind a large cream serif headline and a quiet navigation strip.",
+     "detailUrl": "https://designtaste.wtf/sites/microsoft-ai/",
+     "thumbUrl": "https://designtaste.wtf/images/microsoft-ai-thumb.jpg"
+    },
+    {
+     "id": "letta",
+     "name": "Letta",
+     "url": "https://www.letta.com/",
+     "category": "AI tools",
+     "tags": [
+      "Dark",
+      "Editorial",
+      "Minimal"
+     ],
+     "observation": "Small left-aligned text, a blue landscape panel and compact technical blocks sit on a dark field.",
+     "detailUrl": "https://designtaste.wtf/sites/letta/",
+     "thumbUrl": "https://designtaste.wtf/images/letta-thumb.jpg"
+    }
+   ]
+  }
+ ]
+}

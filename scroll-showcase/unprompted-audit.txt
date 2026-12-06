@@ -1,0 +1,39 @@
+# Снято 06.12.2026 06:06 МСК: node unprompted/cli audit index.html ss.css slop-demo.css ss.js DESIGN.md
+# unprompted v4.3.3. [WAIVED] — левая половина сцены 07 (slop-demo.css), она шаблонная нарочно; видео ведёт прокрутка; ширина 35rem только на экранах от 1100px.
+# Evidence 0/42: эти проверки требуют ручных доказательств (скриншоты, замеры) и в этот прогон не входили.
+
+==================================================================
+ UNPROMPTED // DIRECTION AUDIT (domain: all)
+==================================================================
+ Files scanned : 5
+ Craft Score   : 52 / 100 (Grade F)
+ Diagnostics   : 3 error(s), 3 warning(s)
+ Automated     : 21/25 PASS
+ Evidence      : 0/42 verified
+ Verdict       : INCOMPLETE
+------------------------------------------------------------------
+ [ERROR] W-01 SLOP-CPY-001 (auto)  index.html:349 [WAIVED]
+   Why : Banned AI marketing cliché detected: "supercharge your".
+   Fix : State the concrete mechanism and measurable outcome in plain prose.
+
+ [WARN] M-07 SLOP-MEDIA-001 (auto)  index.html:211 [WAIVED]
+   Why : `<video>` has no `controls`.
+   Fix : Add visible controls and a poster; never autoplay with sound.
+
+ [WARN] S-10 SLOP-MOB-001 (evidence assist)  ss.css:151 [WAIVED]
+   Why : Unprefixed fixed width >= 500px risks horizontal overflow on 320px–430px phones.
+   Fix : Use `w-full max-w-[...]` or scope wide fixed widths behind `md:` / `lg:` breakpoints.
+
+ [WARN] D-02 SLOP-COL-002 (evidence assist)  slop-demo.css:6 [WAIVED]
+   Why : Overused default AI accent hex (#6366f1 / #8b5cf6 / #a855f7 / #ec4899).
+   Fix : Define semantic OKLCH/hex tokens in CSS custom properties.
+
+ [ERROR] D-02 SLOP-COL-003 (evidence assist)  slop-demo.css:9 [WAIVED]
+   Why : Gradient-clipped transparent heading text detected.
+   Fix : Use solid high-contrast ink unless the direction explicitly defines gradient text.
+
+ [ERROR] D-02 SLOP-COL-001 (evidence assist)  slop-demo.css:12 [WAIVED]
+   Why : Default AI indigo/purple/pink gradient detected.
+   Fix : Use a calibrated surface token or a single domain-specific accent from DESIGN.md.
+
+==================================================================
