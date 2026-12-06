@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="lab-themes" content="light dark">
+<meta name="lab-theme-owner" content="page">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
+<title>Звук из ничего · Лаборатория Сергея Пименова</title>
+<meta name="description" content="Песочница из семи открытых репозиториев: напишите «шаги по гравию» и услышьте звук, разберите песню на дорожки, покрутите пластинку руками. earshot, lumina-sfx, remiqora, stemdeck, sonicator, paper-vinyl, VoiceStudio.">
+<link rel="canonical" href="https://lab.pimenov.ai/sound-from-nothing/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="pimenov.ai">
+<meta property="og:url" content="https://lab.pimenov.ai/sound-from-nothing/">
+<meta property="og:title" content="Звук из ничего: песочница">
+<meta property="og:description" content="Семь открытых репозиториев из подборки НИИ ИИ, которые можно послушать и покрутить руками.">
+<meta property="og:image" content="https://lab.pimenov.ai/sound-from-nothing/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("lab-theme");}catch(_){}
+if(t==="light"||t==="dark")d.dataset.theme=t;
+var dark=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.scheme);})();
+</script>
+<link rel="stylesheet" href="/lab-chrome/lab-chrome.css">
+<link rel="stylesheet" href="./sfn.css?v=1">
+<script src="/lab-chrome/lab-chrome.js" defer></script>
+<script type="module" src="./sfn.js?v=1"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.5v6M12 7.2v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><circle cx="15" cy="15" r="1.4" fill="currentColor"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/><circle cx="9" cy="15" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M20 6.5H8a4 4 0 0 0-4 4v1M7 20.5l-3-3 3-3M4 17.5h12a4 4 0 0 0 4-4v-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sys" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20h7M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M14 3a8.5 8.5 0 1 0 7 12.2A7 7 0 0 1 14 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+<a class="skip" href="#s1">К первой сцене</a>
+<header class="lab-bar" data-lab-header>
+  <a class="lab-bar__brand" href="https://lab.pimenov.ai/">Лаборатория</a>
+  <div class="sfn-theme lab-theme-switch" role="group" aria-label="Тема оформления">
+    <button type="button" data-set-theme="system" aria-pressed="false" title="Как в системе"><svg class="ic" aria-hidden="true"><use href="#i-sys"/></svg><span class="lab-theme-switch__label">Система</span></button>
+    <button type="button" data-set-theme="light" aria-pressed="false" title="Светлая тема"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span class="lab-theme-switch__label">Светлая</span></button>
+    <button type="button" data-set-theme="dark" aria-pressed="false" title="Тёмная тема"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span class="lab-theme-switch__label">Тёмная</span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas class="hero__scope" id="heroScope" aria-hidden="true"></canvas>
+  <div class="hero__in">
+    <p class="kicker">Песочница · 7 открытых репозиториев</p>
+    <h1 class="hero__title"><span>Звук</span> <span>из ничего</span></h1>
+    <p class="hero__lead">Напишите «шаги по гравию» и услышьте их. Нажмите клавишу, и эффект соберётся прямо в браузере. Разберите песню на дорожки и покрутите пластинку пальцем. Каждый звук на странице сделан открытым кодом, без платных сервисов.</p>
+    <div class="hero__cta">
+      <a class="btn btn--big" href="#s1">Начать слушать</a>
+      <span class="hero__note">Звук включается только по вашему нажатию. Громкость и «Стоп» всегда внизу справа.</span>
+    </div>
+    <ol class="toc" aria-label="Сцены">
+      <li><a href="#s1"><b>01</b> earshot <i>звук из слов</i></a></li>
+      <li><a href="#s2"><b>02</b> lumina-sfx <i>клавиатура эффектов</i></a></li>
+      <li><a href="#s3"><b>03</b> remiqora <i>песня из фразы</i></a></li>
+      <li><a href="#s4"><b>04</b> stemdeck <i>дорожки</i></a></li>
+      <li><a href="#s5"><b>05</b> sonicator <i>каталог сэмплов</i></a></li>
+      <li><a href="#s6"><b>06</b> paper-vinyl <i>пластинка</i></a></li>
+      <li><a href="#s7"><b>07</b> VoiceStudio <i>голос</i></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 01 earshot -->
+<section class="scene" id="s1" data-scene="earshot">
+  <header class="scene__head">
+    <p class="scene__n">01 · earshot</p>
+    <h2>Напишите, что услышать</h2>
+    <p class="scene__lead">earshot собирает звук кодом по обычным словам. У него 922 готовых дизайна, и каждый раз он рендерит новый дубль. Мы заранее прогнали через него 36 запросов по три дубля. Напишите своё или нажмите на подсказку.</p>
+    <div class="badges"><span class="badge badge--pre">Сгенерировано заранее earshot</span><button class="how" type="button" data-how="earshot"><svg class="ic"><use href="#i-info"/></svg>Как это сделано</button></div>
+  </header>
+  <div class="es">
+    <form class="es__ask" id="esForm" autocomplete="off">
+      <label class="vh" for="esInput">Что вы хотите услышать</label>
+      <input id="esInput" class="es__input" type="text" placeholder="шаги по гравию" value="шаги по гравию" maxlength="80">
+      <button class="btn btn--big" type="submit"><svg class="ic"><use href="#i-play"/></svg>Сыграть</button>
+    </form>
+    <div class="es__result" id="esResult" aria-live="polite">
+      <div class="es__meta"><p class="es__found" id="esFound">Нажмите «Сыграть»</p><p class="es__cmd"><code id="esCmd">earshot make "footsteps on gravel, walking" --n 3</code></p></div>
+      <canvas class="wave" id="esWave" height="90" aria-hidden="true"></canvas>
+      <div class="es__takes"><button class="btn btn--ghost" type="button" id="esAgain"><svg class="ic"><use href="#i-dice"/></svg>Другой дубль</button><span id="esTake" class="muted"></span></div>
+    </div>
+    <div class="es__chips" id="esChips"></div>
+  </div>
+</section>
+
+<!-- 02 lumina -->
+<section class="scene" id="s2" data-scene="lumina">
+  <header class="scene__head">
+    <p class="scene__n">02 · lumina-sfx</p>
+    <h2>Клавиатура эффектов. Синтез в браузере</h2>
+    <p class="scene__lead">Здесь ничего не скачивается заранее. Движок lumina-sfx и 16 его рецептов весят 32 КБ кода. При каждом ударе браузер заново считает звук с новым зерном случайности, поэтому два одинаковых нажатия звучат по-разному. Крутите ручки: высота, скорость, грязь, расстояние и пространство меняют звук до рендера.</p>
+    <div class="badges"><span class="badge badge--live">Живое: считается в браузере</span><button class="how" type="button" data-how="lumina"><svg class="ic"><use href="#i-info"/></svg>Как это сделано</button></div>
+  </header>
+  <div class="lu">
+    <div class="lu__pads" id="luPads" role="group" aria-label="Пэды эффектов"></div>
+    <div class="lu__side">
+      <div class="lu__knobs" id="luKnobs"></div>
+      <canvas class="wave wave--sm" id="luWave" height="70" aria-hidden="true"></canvas>
+      <p class="lu__stat muted" id="luStat">Нажмите пэд или клавишу на клавиатуре: 1 2 3 4, Q W E R, A S D F, Z X C V</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 remiqora -->
+<section class="scene" id="s3" data-scene="remiqora">
+  <header class="scene__head">
+    <p class="scene__n">03 · remiqora</p>
+    <h2>Песня из одной фразы</h2>
+    <p class="scene__lead">remiqora собирает трек из описания и текста. Внутри неё модель ACE-Step 1.5. Мы запустили ту же версию модели, что закрепляет remiqora, прямо на процессоре сервера, без видеокарты: 90 секунд музыки получились за 128 секунд. Эта песня дальше разбирается на дорожки и крутится на вертушке.</p>
+    <div class="badges"><span class="badge badge--pre">Сгенерировано заранее моделью ACE-Step 1.5</span><button class="how" type="button" data-how="remiqora"><svg class="ic"><use href="#i-info"/></svg>Как это сделано</button></div>
+  </header>
+  <div class="rq">
+    <div class="rq__prompt">
+      <p class="label">Описание, которое получила модель</p>
+      <p class="rq__caption">progressive house, deep and driving, 124 bpm, four-on-the-floor punchy kick, rolling analog bassline, open hi-hats, warm detuned pads, plucked synth arpeggio, female vocal, club mix, vinyl warmth</p>
+      <p class="label">Текст</p>
+      <ol class="rq__lyrics" id="rqLyrics">
+        <li data-t0="0.1" data-t1="4.4">Из тишины рождается звук</li>
+        <li data-t0="4.4" data-t1="11.9">Шаг по гравию, сердца стук</li>
+        <li data-t0="11.9" data-t1="19.5">Ночь крутится, как винил</li>
+        <li data-t0="20.9" data-t1="23.3">Ритм нас снова закружил</li>
+        <li data-t0="24.6" data-t1="30.2">Звук из ничего, слышишь, это волна</li>
+        <li data-t0="30.2" data-t1="35.1">Звук из ничего, музыка до утра</li>
+      </ol>
+      <dl class="facts">
+        <div><dt>Модель</dt><dd>ACE-Step 1.5 turbo, 8 шагов</dd></div>
+        <div><dt>Железо</dt><dd>CPU, 8 ядер, без GPU</dd></div>
+        <div><dt>Просили</dt><dd>124 BPM, ля минор</dd></div>
+        <div><dt>Измерили</dt><dd id="rqMeasured">≈126 BPM, ля минор</dd></div>
+      </dl>
+    </div>
+    <div class="rq__player">
+      <button class="play" type="button" id="rqPlay" aria-label="Слушать песню"><svg class="ic"><use href="#i-play"/></svg></button>
+      <div class="rq__wavebox"><canvas class="wave wave--song" id="rqWave" height="120" aria-label="Волна песни, нажмите, чтобы перейти"></canvas><p class="rq__time muted"><span id="rqTime">0:00</span> / 1:30 · строки подсвечиваются по таймингу, который Whisper нашёл в дорожке вокала</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 stemdeck -->
+<section class="scene" id="s4" data-scene="stemdeck">
+  <header class="scene__head">
+    <p class="scene__n">04 · stemdeck</p>
+    <h2>Разберите песню на шесть дорожек</h2>
+    <p class="scene__lead">stemdeck раскладывает трек моделью Demucs htdemucs_6s: вокал, барабаны, бас, гитара, клавиши и всё остальное. Мы разложили песню из прошлой сцены той же моделью. Сводит дорожки ваш браузер: глушите, оставляйте одну, замедляйте, зацикливайте такт. Кнопка «Караоке» убирает голос.</p>
+    <div class="badges"><span class="badge badge--pre">Дорожки разложены заранее Demucs</span><span class="badge badge--live">Сведение живое</span><button class="how" type="button" data-how="stemdeck"><svg class="ic"><use href="#i-info"/></svg>Как это сделано</button></div>
+  </header>
+  <div class="sd" id="sd">
+    <div class="sd__bar">
+      <button class="play" type="button" id="sdPlay" aria-label="Играть дорожки"><svg class="ic"><use href="#i-play"/></svg></button>
+      <div class="sd__btns">
+        <button class="btn btn--ghost" type="button" id="sdKaraoke" aria-pressed="false">Караоке</button>
+        <button class="btn btn--ghost" type="button" id="sdAcap" aria-pressed="false">Только голос</button>
+        <button class="btn btn--ghost" type="button" id="sdLoop" aria-pressed="false"><svg class="ic"><use href="#i-loop"/></svg>Петля 4 такта</button>
+      </div>
+      <label class="sd__tempo"><span>Скорость <b id="sdRateV">100%</b></span><input type="range" id="sdRate" min="50" max="100" value="100" step="1"></label>
+      <span class="muted sd__size" id="sdState">6 дорожек, 5,9 МБ, грузятся по первому нажатию</span>
+    </div>
+    <div class="sd__rows" id="sdRows"></div>
+  </div>
+</section>
+
+<!-- 05 sonicator -->
+<section class="scene" id="s5" data-scene="sonicator">
+  <header class="scene__head">
+    <p class="scene__n">05 · sonicator</p>
+    <h2>Все звуки страницы в одном каталоге</h2>
+    <p class="scene__lead">sonicator превращает папку сэмплов в библиотеку с поиском: тип, темп, тональность, длительность и поиск похожих по звучанию. Мы повторили его рецепт для 61 звука этой страницы и посчитали признаки заранее. Попробуйте запросы <code>type:kick</code>, <code>bpm:120-130</code>, <code>dur:&lt;1</code>, <code>key:Am</code> или просто слово.</p>
+    <div class="badges"><span class="badge badge--recipe">Рецепт повторён, признаки посчитаны заранее</span><button class="how" type="button" data-how="sonicator"><svg class="ic"><use href="#i-info"/></svg>Как это сделано</button></div>
+  </header>
+  <div class="so">
+    <div class="so__search">
+      <label class="vh" for="soQ">Поиск по каталогу</label>
+      <input id="soQ" class="so__input" type="search" placeholder="type:kick | bpm:120-130 | dur:<1 | дождь" spellcheck="false">
+      <div class="so__hints" id="soHints"></div>
+    </div>
+    <div class="so__grid">
+      <div class="so__mapbox"><canvas id="soMap" class="so__map" height="420" aria-label="Карта звуков: по горизонтали яркость, по вертикали длительность"></canvas><p class="muted so__axis">← темнее · ярче → · вверх длиннее</p></div>
+      <div class="so__tablebox"><table class="so__table"><thead><tr><th>Звук</th><th>Тип</th><th>Длит.</th><th>BPM</th><th>Тон</th><th>Яркость</th><th></th></tr></thead><tbody id="soBody"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 paper-vinyl -->
+<section class="scene" id="s6" data-scene="paper-vinyl">
+  <header class="scene__head">
+    <p class="scene__n">06 · paper-vinyl</p>
+    <h2>Пластинка, которая слушается</h2>
+    <p class="scene__lead">paper-vinyl строит на вращающейся пластинке маленький мир, и один его предмет двигается ровно на акцентах музыки. Мы дали генератору paper-vinyl 11 секунд дропа нашей песни и таблицу ударов, посчитанную по бочке. Сцена на Three.js рендерится вашим браузером.</p>
+    <div class="badges"><span class="badge badge--live">Живое: Three.js в браузере</span><button class="how" type="button" data-how="paper-vinyl"><svg class="ic"><use href="#i-info"/></svg>Как это сделано</button></div>
+  </header>
+  <div class="pv">
+    <div class="pv__stage" id="pvStage">
+      <img class="pv__poster" id="pvPoster" src="./media/paper-vinyl-poster.webp" alt="Кадр диорамы paper-vinyl: проигрыватель с колоколом на пластинке" width="1280" height="720" loading="lazy">
+      <button class="btn btn--big pv__start" type="button" id="pvStart"><svg class="ic"><use href="#i-play"/></svg>Запустить диораму · 0,9 МБ</button>
+    </div>
+    <div class="pv__ctl"><button class="btn btn--ghost" type="button" id="pvToggle" disabled>Пауза</button><span class="muted" id="pvNote">Молоточек бьёт в колокол на сильных долях: 11 ударов за 11,4 секунды.</span></div>
+  </div>
+
+  <div class="dj" id="dj">
+    <header class="dj__head">
+      <h3>Вертушка: скретч, тормоз и сведение в такт</h3>
+      <p>Это уже не paper-vinyl, а честная вертушка для этой страницы. На пластинке 20 тактов той же песни. Темп сетки 126,0 BPM мы измерили по бочке и басу. Хватайте пластинку мышью или пальцем и скретчите. «Старт/стоп» тормозит и разгоняет пластину, как мотор. Включите мастер-бит и сведите трек в такт: питчем подгоните темп, кнопками ‹ › подтолкните фазу. Или нажмите SYNC.</p>
+    </header>
+    <div class="dj__deck">
+      <div class="dj__platterbox">
+        <canvas class="dj__platter" id="djPlatter" width="640" height="640" aria-label="Пластинка. Перетаскивайте, чтобы скретчить" role="img"></canvas>
+        <p class="dj__hint muted" id="djHint">Звук включится по кнопке «Старт» или по касанию пластинки</p>
+      </div>
+      <div class="dj__panel">
+        <div class="dj__row">
+          <button class="dj__start" type="button" id="djStart" aria-pressed="false">Старт / стоп</button>
+          <button class="dj__sync" type="button" id="djSync" aria-pressed="false">SYNC</button>
+        </div>
+        <div class="dj__bpm"><div><span class="label">Трек</span><b id="djBpm">126,0</b><small>BPM</small></div><div><span class="label">Питч</span><b id="djPitchV">0,0%</b></div><div><span class="label">Мастер</span><b id="djMaster">124,0</b><small>BPM</small></div></div>
+        <div class="dj__phase" aria-label="Фазометр"><div class="dj__beats" id="djBeatsM"><span></span><span></span><span></span><span></span></div><div class="dj__beats dj__beats--deck" id="djBeatsD"><span></span><span></span><span></span><span></span></div><div class="dj__offset"><i id="djOffset"></i></div><p class="muted" id="djPhaseTxt">Фаза: включите мастер-бит</p></div>
+        <div class="dj__row dj__row--wrap">
+          <button class="btn btn--ghost" type="button" id="djMetro" aria-pressed="false">Мастер-бит</button>
+          <button class="btn btn--ghost" type="button" id="djMasterDown" aria-label="Мастер медленнее">−</button>
+          <button class="btn btn--ghost" type="button" id="djMasterUp" aria-label="Мастер быстрее">+</button>
+          <button class="btn btn--ghost" type="button" id="djNudgeL" aria-label="Подтолкнуть назад">‹ притормозить</button>
+          <button class="btn btn--ghost" type="button" id="djNudgeR" aria-label="Подтолкнуть вперёд">подогнать ›</button>
+        </div>
+        <label class="dj__fader"><span class="label">Питч-фейдер <button type="button" class="dj__range" id="djRange">±8%</button></span><input type="range" id="djPitch" min="-8" max="8" step="0.02" value="0" aria-label="Питч, проценты"></label>
+        <div class="dj__knobs">
+          <label><span class="label">Тормоз <b id="djBrakeV">0,8 с</b></span><input type="range" id="djBrake" min="0.05" max="3" step="0.05" value="0.8"></label>
+          <label><span class="label">Разгон <b id="djSpinV">0,25 с</b></span><input type="range" id="djSpin" min="0.05" max="1.5" step="0.05" value="0.25"></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 VoiceStudio -->
+<section class="scene" id="s7" data-scene="voicestudio">
+  <header class="scene__head">
+    <p class="scene__n">07 · VoiceStudio</p>
+    <h2>Голос из текста</h2>
+    <p class="scene__lead">VoiceStudio умеет клонировать голос, придумывать новый и дублировать видео. Один из его движков, sherpa-onnx, говорит голосами Piper. Две фразы ниже мы озвучили заранее этим движком. А ещё тот же голос можно запустить прямо у вас в браузере: модель весит 63 МБ и скачивается один раз по кнопке.</p>
+    <div class="badges"><span class="badge badge--pre">Заранее: sherpa-onnx + Piper</span><span class="badge badge--live">Живое: Piper в браузере, 63 МБ</span><button class="how" type="button" data-how="voicestudio"><svg class="ic"><use href="#i-info"/></svg>Как это сделано</button></div>
+  </header>
+  <div class="vo">
+    <div class="vo__pre">
+      <button class="vo__clip" type="button" data-voice="intro"><svg class="ic"><use href="#i-play"/></svg><span>«Из тишины рождается звук. Шаг по гравию, сердца стук…»</span></button>
+      <button class="vo__clip" type="button" data-voice="dj"><svg class="ic"><use href="#i-play"/></svg><span>«Внимание, танцпол. Сейчас будет звук из ничего.»</span></button>
+      <label class="vo__duck"><input type="checkbox" id="voDuck"> Объявить поверх дропа песни, музыка приглушается под голос</label>
+    </div>
+    <div class="vo__live">
+      <label class="label" for="voText">Ваш текст для живого голоса</label>
+      <textarea id="voText" rows="3" maxlength="240">Звук из ничего. Лаборатория Сергея Пименова.</textarea>
+      <div class="vo__row"><button class="btn btn--big" type="button" id="voGo">Загрузить голос и озвучить · 63 МБ</button><span class="muted" id="voState">Модель придёт с Hugging Face и сохранится в браузере</span></div>
+      <div class="vo__prog" aria-hidden="true"><i id="voProg"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="finale" id="finale">
+  <h2>Семь репозиториев, один вечер звука</h2>
+  <p class="finale__lead">Всё на этой странице взято из подборки «Звук из ничего» в канале НИИ ИИ. Звёзды на GitHub проверены <span id="starsDate">7 декабря 2026</span>.</p>
+  <div class="finale__tablebox"><table class="finale__table"><thead><tr><th>Репозиторий</th><th>Что на странице</th><th>Как работает здесь</th><th>Лицензия</th><th>Звёзды</th></tr></thead><tbody id="finBody"></tbody></table></div>
+  <a class="btn btn--big finale__post" href="https://t.me/ai_rostov/2101" target="_blank" rel="noopener">Читать подборку в канале НИИ ИИ</a>
+  <p class="muted finale__lic">Звуки: earshot и lumina-sfx разрешают использовать то, что они рендерят; песня сгенерирована открытой моделью ACE-Step 1.5; голос Piper denis обучен на датасете CC0. Чужих треков под авторским правом здесь нет.</p>
+</section>
+</main>
+
+<div class="rack" id="rack" role="region" aria-label="Пульт звука">
+  <canvas class="rack__meter" id="rackMeter" width="120" height="28" aria-hidden="true"></canvas>
+  <label class="rack__vol"><svg class="ic"><use href="#i-vol"/></svg><span class="vh">Громкость</span><input type="range" id="vol" min="0" max="100" value="70" aria-label="Громкость"></label>
+  <button class="rack__stop" type="button" id="stopAll"><svg class="ic"><use href="#i-stop"/></svg>Стоп</button>
+</div>
+
+<dialog class="howcard" id="how">
+  <form method="dialog"><button class="howcard__x" aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button></form>
+  <div id="howBody"></div>
+</dialog>
+</body>
+</html>

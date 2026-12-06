@@ -1,0 +1,794 @@
+[
+{
+"key": "gravel",
+"ru": "шаги по гравию",
+"en": "footsteps on gravel, walking",
+"domain": "foley",
+"sound": "step/pebbles",
+"also": [
+"step/gravel",
+"step/floorboard",
+"step/heels"
+],
+"takes": [
+3.9,
+3.52,
+3.83
+],
+"member": [
+"recording 5 of 9",
+"recording 4 of 9",
+"recording 5 of 9"
+]
+},
+{
+"key": "snow",
+"ru": "шаги по снегу",
+"en": "footsteps on snow",
+"domain": "foley",
+"sound": "step/powder",
+"also": [
+"step/snow",
+"step/floorboard",
+"step/heels"
+],
+"takes": [
+4.33,
+4.75,
+3.88
+],
+"member": [
+"recording 1 of 3",
+"recording 1 of 3",
+"recording 1 of 3"
+]
+},
+{
+"key": "floor",
+"ru": "шаги по деревянному полу",
+"en": "footsteps on a wooden floor",
+"domain": "foley",
+"sound": "step/floorboard",
+"also": [
+"step/wood",
+"step/heels",
+"step/tile"
+],
+"takes": [
+3.89,
+3.88,
+3.9
+],
+"member": [
+"recording 3 of 7",
+"recording 3 of 7",
+"recording 3 of 7"
+]
+},
+{
+"key": "door",
+"ru": "скрип двери",
+"en": "a creaking door opening slowly",
+"domain": "foley",
+"sound": "door/creak",
+"also": [
+"door/open",
+"door/opening",
+"door/shut"
+],
+"takes": [
+0.87,
+2.31,
+3.0
+],
+"member": [
+"recording 3 of 3",
+"recording 2 of 3",
+"recording 1 of 3"
+]
+},
+{
+"key": "knock",
+"ru": "стук в дверь",
+"en": "three knocks on a wooden door",
+"domain": "foley",
+"sound": "door/knock",
+"also": [
+"knock/door",
+"knock/soft",
+"tock/wood"
+],
+"takes": [
+0.86,
+0.82,
+0.83
+],
+"member": [
+"recording 2 of 4",
+"recording 2 of 4",
+"recording 2 of 4"
+]
+},
+{
+"key": "keys",
+"ru": "набор на клавиатуре",
+"en": "typing on a mechanical keyboard",
+"domain": "foley",
+"sound": "keyboard/mechanical",
+"also": [
+"keyboard/desktop",
+"keyboard/laptop",
+"keyboard/space"
+],
+"takes": [
+2.83,
+3.74,
+2.56
+],
+"member": [
+"recording 2 of 2",
+"recording 2 of 2",
+"recording 1 of 2"
+]
+},
+{
+"key": "shutter",
+"ru": "щелчок фотоаппарата",
+"en": "a camera shutter click",
+"domain": "foley",
+"sound": "camera/shutter",
+"also": [
+"shutter/dslr",
+"shutter/film",
+"shutter/mirror"
+],
+"takes": [
+0.49,
+0.41,
+0.72
+],
+"member": [
+"recording 5 of 5",
+"recording 1 of 5",
+"recording 2 of 5"
+]
+},
+{
+"key": "glass",
+"ru": "разбитое стекло",
+"en": "glass breaking",
+"domain": "foley",
+"sound": "glass/break",
+"also": [
+"break/glass",
+"break/crate",
+"break/rock"
+],
+"takes": [
+0.65,
+0.77,
+0.81
+],
+"member": [
+"recording 1 of 2",
+"recording 2 of 2",
+"recording 1 of 2"
+]
+},
+{
+"key": "drip",
+"ru": "капли воды",
+"en": "water dripping",
+"domain": "foley",
+"sound": "water/drop",
+"also": [
+"water/pour",
+"water/sizzle",
+"water/plop"
+],
+"takes": [
+0.29,
+0.29,
+0.31
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "clock",
+"ru": "тиканье часов",
+"en": "a clock ticking",
+"domain": "foley",
+"sound": "clock/mechanical",
+"also": [
+"clock/tick",
+"clock/ticktock",
+"tick/soft"
+],
+"takes": [
+0.46,
+0.46,
+0.46
+],
+"member": [
+"recording 1 of 1",
+"recording 1 of 1",
+"recording 1 of 1"
+]
+},
+{
+"key": "heart",
+"ru": "сердцебиение",
+"en": "a heartbeat",
+"domain": "foley",
+"sound": "heart/beat",
+"also": [
+"heartbeat/pulse",
+"kick/soft",
+"person/fall"
+],
+"takes": [
+3.43,
+3.53,
+3.51
+],
+"member": [
+"recording 1 of 1",
+"recording 1 of 1",
+"recording 1 of 1"
+]
+},
+{
+"key": "rain",
+"ru": "дождь",
+"en": "steady rain ambience",
+"domain": "ambience",
+"sound": "rain/street",
+"also": [
+"rain/window",
+"rain/leaves",
+"rain/roof"
+],
+"takes": [
+6.0,
+6.0,
+6.0
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "thunder",
+"ru": "гром вдали",
+"en": "distant thunder rumble",
+"domain": "ambience",
+"sound": "thunder/distant",
+"also": [
+"thunder/roll",
+"thunder/crack",
+"explosion/distant"
+],
+"takes": [
+7.68,
+7.96,
+7.96
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "wind",
+"ru": "ветер",
+"en": "wind howling ambience",
+"domain": "ambience",
+"sound": "wind/window",
+"also": [
+"wind/gale",
+"wind/mountain",
+"wind/open"
+],
+"takes": [
+6.0,
+6.0,
+6.0
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "sea",
+"ru": "морской прибой",
+"en": "ocean waves on a beach",
+"domain": "ambience",
+"sound": "waves/sand",
+"also": [
+"waves/pebbles",
+"waves/rocks",
+"break/rock"
+],
+"takes": [
+6.0,
+6.0,
+6.0
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "fire",
+"ru": "костёр",
+"en": "a crackling campfire",
+"domain": "ambience",
+"sound": "fire/camp",
+"also": [
+"fire/large",
+"crackle/vinyl",
+"fire/whoosh"
+],
+"takes": [
+6.0,
+6.0,
+6.0
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "birds",
+"ru": "птицы утром",
+"en": "birds singing in the morning",
+"domain": "ambience",
+"sound": "forest/morning",
+"also": [
+"jungle/night",
+"rain/wood",
+"rain/leaves"
+],
+"takes": [
+6.0,
+6.0,
+6.0
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "city",
+"ru": "город ночью",
+"en": "city traffic at night ambience",
+"domain": "ambience",
+"sound": "city/distant",
+"also": [
+"city/street",
+"rain/street",
+"night/crickets"
+],
+"takes": [
+6.0,
+6.0,
+6.0
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "success",
+"ru": "звук успеха",
+"en": "a soft success sound",
+"domain": "ui",
+"sound": "success/shutter",
+"also": [
+"complete/shutter",
+"success/click",
+"complete/chop"
+],
+"takes": [
+0.38,
+0.37,
+0.36
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "error",
+"ru": "звук ошибки",
+"en": "an error sound",
+"domain": "ui",
+"sound": "error/knock",
+"also": [
+"error/chop",
+"glitch/short",
+"error/fall"
+],
+"takes": [
+0.56,
+0.56,
+0.56
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "notify",
+"ru": "уведомление",
+"en": "a gentle notification",
+"domain": "ui",
+"sound": "notify/knock",
+"also": [
+"notify/pop",
+"notify/pair",
+"pop/soft"
+],
+"takes": [
+0.42,
+0.41,
+0.42
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "toggle",
+"ru": "переключатель",
+"en": "a toggle switch click",
+"domain": "ui",
+"sound": "toggle/key_down",
+"also": [
+"switch/small",
+"switch/light",
+"switch/push"
+],
+"takes": [
+0.24,
+0.23,
+0.23
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "coin",
+"ru": "монетка в игре",
+"en": "a coin pickup in a game",
+"domain": "game",
+"sound": "coin/bright",
+"also": [
+"coin/soft",
+"coin/drop",
+"coin/flip"
+],
+"takes": [
+0.7,
+0.7,
+0.68
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "jump",
+"ru": "прыжок, 8 бит",
+"en": "an 8-bit jump",
+"domain": "game",
+"sound": "jump/chip",
+"also": [
+"jump/chip_double",
+"jump/spring",
+"jump/heavy"
+],
+"takes": [
+0.35,
+0.33,
+0.34
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "laser",
+"ru": "лазерный выстрел",
+"en": "a laser shot",
+"domain": "game",
+"sound": "zap/laser",
+"also": [
+"laser/pulse",
+"laser/beam",
+"shot/pistol"
+],
+"takes": [
+0.54,
+0.54,
+0.52
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "explosion",
+"ru": "взрыв",
+"en": "an explosion",
+"domain": "game",
+"sound": "explosion/far",
+"also": [
+"explosion/near",
+"explosion/huge",
+"explosion/big"
+],
+"takes": [
+2.5,
+4.27,
+2.24
+],
+"member": [
+"recording 2 of 4",
+"recording 3 of 4",
+"recording 4 of 4"
+]
+},
+{
+"key": "powerup",
+"ru": "усиление в игре",
+"en": "a power up",
+"domain": "game",
+"sound": "power_up/rise",
+"also": [
+"power_up/synth",
+"level_up/fanfare",
+"laser/beam"
+],
+"takes": [
+2.81,
+2.82,
+2.82
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "whoosh",
+"ru": "свист перехода",
+"en": "a fast whoosh transition",
+"domain": "motion",
+"sound": "whoosh/fast",
+"also": [
+"whoosh/blade",
+"whoosh/soft",
+"whoosh/pass"
+],
+"takes": [
+0.24,
+0.27,
+0.31
+],
+"member": [
+"recording 2 of 3",
+"recording 3 of 3",
+"recording 1 of 3"
+]
+},
+{
+"key": "riser",
+"ru": "нарастание",
+"en": "a tension riser",
+"domain": "motion",
+"sound": "rise/tension",
+"also": [
+"riser/tone",
+"rise/air",
+"rise/reverse"
+],
+"takes": [
+3.96,
+4.08,
+4.7
+],
+"member": [
+"recording 2 of 2",
+"recording 1 of 2",
+"recording 2 of 2"
+]
+},
+{
+"key": "impact",
+"ru": "кинематографичный удар",
+"en": "a deep cinematic impact",
+"domain": "motion",
+"sound": "boom/deep",
+"also": [
+"explosion/huge",
+"impact/suck",
+"slam/title"
+],
+"takes": [
+0.36,
+0.37,
+0.37
+],
+"member": [
+"recording 2 of 2",
+"recording 1 of 2",
+"recording 2 of 2"
+]
+},
+{
+"key": "kick",
+"ru": "бочка",
+"en": "a punchy kick drum",
+"domain": "music",
+"sound": "kick/punch",
+"also": [
+"kick/soft",
+"kick/deep",
+"kick/electro"
+],
+"takes": [
+0.78,
+0.97,
+0.73
+],
+"member": [
+"recording 6 of 8",
+"recording 5 of 8",
+"recording 7 of 8"
+]
+},
+{
+"key": "snare",
+"ru": "малый барабан",
+"en": "a snare drum hit",
+"domain": "music",
+"sound": "snare/tight",
+"also": [
+"snare/brush",
+"snare/fat",
+"snare/electro"
+],
+"takes": [
+0.63,
+0.66,
+0.64
+],
+"member": [
+"recording 4 of 6",
+"recording 5 of 6",
+"recording 6 of 6"
+]
+},
+{
+"key": "hat",
+"ru": "хай-хэт",
+"en": "a closed hi-hat",
+"domain": "music",
+"sound": "hat/closed",
+"also": [
+"close/drawer",
+"hat/pedal",
+"hat/electro"
+],
+"takes": [
+0.84,
+0.85,
+0.68
+],
+"member": [
+"recording 5 of 8",
+"recording 3 of 8",
+"recording 6 of 8"
+]
+},
+{
+"key": "loop",
+"ru": "музыкальная петля",
+"en": "a short music loop",
+"domain": "music",
+"sound": "bed/warm",
+"also": [
+"bed/playful",
+"bed/creak",
+"keys/jingle"
+],
+"takes": [
+22.86,
+22.86,
+22.86
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "bell",
+"ru": "колокол",
+"en": "a church bell",
+"domain": "foley",
+"sound": "note/church_bell",
+"also": [
+"note/electric_piano",
+"note/grand_piano",
+"note/hand_bell"
+],
+"takes": [
+6.3,
+6.31,
+6.31
+],
+"member": [
+null,
+null,
+null
+]
+},
+{
+"key": "train",
+"ru": "поезд проезжает",
+"en": "a train passing by",
+"domain": "ambience",
+"sound": "train/pass",
+"also": [
+"pass/air",
+"whoosh/pass",
+"whoosh/deep"
+],
+"takes": [
+4.96,
+5.03,
+5.05
+],
+"member": [
+"recording 1 of 2",
+"recording 2 of 2",
+"recording 1 of 2"
+]
+}
+]
