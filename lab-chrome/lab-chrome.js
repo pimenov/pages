@@ -66,6 +66,27 @@
       buttons[i].setAttribute("aria-pressed", String(buttons[i].getAttribute("data-theme-id") === t));
     }
   }
+  function ensureFavicon() {
+    if (document.querySelector('link[rel="icon"], link[rel="shortcut icon"]')) return;
+    var head = document.head || document.getElementsByTagName("head")[0];
+    if (!head) return;
+    function add(rel, href, attrs) {
+      var l = document.createElement("link");
+      l.rel = rel;
+      l.href = href;
+      if (attrs) {
+        for (var k in attrs) l.setAttribute(k, attrs[k]);
+      }
+      head.appendChild(l);
+    }
+    add("icon", "/favicon.svg", { type: "image/svg+xml" });
+    add("icon", "/favicon.ico", { sizes: "32x32" });
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+      add("apple-touch-icon", "/apple-touch-icon.png", { sizes: "180x180" });
+    }
+  }
+  ensureFavicon();
+
   // Тема до отрисовки, если скрипт стоит в <head>.
   apply(current());
   if (PAGE_OWNED) {
