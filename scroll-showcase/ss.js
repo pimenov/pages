@@ -10,11 +10,13 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reducedMQ = matchMedia('(prefers-reduced-motion: reduce)');
 const REDUCED = reducedMQ.matches;
 const coarse = matchMedia('(hover: none)').matches;
+// Safari и все браузеры iOS (у них один движок WebKit): navigator.vendor у них всегда Apple
+const IS_WEBKIT = navigator.vendor === 'Apple Computer, Inc.';
 
 /* ---------- Данные о репозиториях (README и GitHub, 06.12.2026) ---------- */
 const REPOS = {
   transitions: {
-    scene: 'Сцена 01', name: 'Jakubantalik/transitions.dev', url: 'https://github.com/Jakubantalik/transitions.dev', stars: 6715,
+    scene: 'Set 01 · 22:00', name: 'Jakubantalik/transitions.dev', url: 'https://github.com/Jakubantalik/transitions.dev', stars: 6715,
     license: 'своя лицензия: свободно в любых проектах, нельзя перепродавать как библиотеку; CLI и Refine под MIT',
     what: 'Коллекция из 43+ продуманных переходов интерфейса и навык для агента: меню, смена экранов, кнопки и модальные окна двигаются так, как будто их делал моушн-дизайнер. У каждого перехода готовый CSS с защитой prefers-reduced-motion.',
     cmd: 'npx transitions-dev add modal\nnpx skills add Jakubantalik/transitions.dev',
@@ -23,7 +25,7 @@ const REPOS = {
     short: 'Панель приложения и карточка «Как это сделано»',
   },
   scrolltide: {
-    scene: 'Сцена 02', name: 'scrolltide/ai-studio-skill', url: 'https://github.com/scrolltide/ai-studio-skill', stars: 651,
+    scene: 'Set 02 · 23:00', name: 'scrolltide/ai-studio-skill', url: 'https://github.com/scrolltide/ai-studio-skill', stars: 651,
     license: 'MIT для навыка и паттернов; сборки из library/ — © Scrolltide',
     what: 'Бесплатный навык для Claude, с которым сайт «играет» при прокрутке: камера едет за скроллом, слои параллакса расходятся, линия рисует сама себя. Основан на исходниках настоящих сборок Scrolltide; результат проверяется скриншотами в контрольных точках на компьютере и телефоне.',
     cmd: '/plugin marketplace add scrolltide/ai-studio-skill\n/plugin install ai-studio@scrolltide',
@@ -32,7 +34,7 @@ const REPOS = {
     short: 'Слоёная сцена, путь, межтитры и проверка scrollshot',
   },
   oilmotion: {
-    scene: 'Сцена 03', name: 'oil-oil/oil-motion', url: 'https://github.com/oil-oil/oil-motion', stars: 3233,
+    scene: 'Set 03 · 00:00', name: 'oil-oil/oil-motion', url: 'https://github.com/oil-oil/oil-motion', stars: 3233,
     license: 'MIT',
     what: 'Навык для Claude Code и Codex, который делает анимации, послушные скроллу и мышке: продумывает движение, генерирует непрерывный ролик, чистит кадры, выбирает формат доставки и подключает его к странице. Инструмент для главного момента, а не для каждой кнопки.',
     cmd: 'npx skills add oil-oil/oil-motion',
@@ -41,7 +43,7 @@ const REPOS = {
     short: 'Проигрыватель, который разбирается по скроллу',
   },
   iap: {
-    scene: 'Сцена 04', name: 'antfu/img-auto-parallax', url: 'https://github.com/antfu/img-auto-parallax', stars: 915,
+    scene: 'Set 04 · 01:00', name: 'antfu/img-auto-parallax', url: 'https://github.com/antfu/img-auto-parallax', stars: 915,
     license: 'MIT; модель глубины — Apache-2.0',
     what: 'Веб-компонент вместо тега img: обычное фото получает глубину и параллакс, всё считается прямо на устройстве. Вставляется вместо обычной картинки; карту глубины можно посчитать заранее, тогда браузеру не нужна модель.',
     cmd: 'pnpm add img-auto-parallax\nimport "img-auto-parallax/define"',
@@ -50,7 +52,7 @@ const REPOS = {
     short: 'Три объёмных фото и карта глубины',
   },
   hairline: {
-    scene: 'Сцена 05', name: 'lucasmarkes/hairline', url: 'https://github.com/lucasmarkes/hairline', stars: 4547,
+    scene: 'Set 05 · 02:00', name: 'lucasmarkes/hairline', url: 'https://github.com/lucasmarkes/hairline', stars: 4547,
     license: 'MIT',
     what: 'Тридцать три тонкие изометрические фигуры, которые отвечают курсору. Живая графика вместо стоковых картинок: без зависимостей, для React и для любого сайта.',
     cmd: 'npm i @lucasmarkes/hairline',
@@ -59,7 +61,7 @@ const REPOS = {
     short: 'Шесть живых фигур',
   },
   icons: {
-    scene: 'Сцена 06', name: 'sergiobanhos/generate-icons', url: 'https://github.com/sergiobanhos/generate-icons', stars: 257,
+    scene: 'Set 06 · 03:00', name: 'sergiobanhos/generate-icons', url: 'https://github.com/sergiobanhos/generate-icons', stars: 257,
     license: 'MIT; нарисованные иконки принадлежат вам',
     what: 'Навык, который рисует собственный набор иконок под стиль вашего сайта вместо одинаковых для всех. Сначала читает дизайн-систему и показывает пробу, потом рисует весь набор. Выгружает для React, Vue, Svelte, React Native и в SVG.',
     cmd: 'git clone https://github.com/sergiobanhos/generate-icons ~/.claude/skills/generate-icons',
@@ -68,7 +70,7 @@ const REPOS = {
     short: 'Все 22 иконки страницы',
   },
   unprompted: {
-    scene: 'Сцена 07', name: 'mocasus/unprompted', url: 'https://github.com/mocasus/unprompted', stars: 684,
+    scene: 'Set 07 · 04:00', name: 'mocasus/unprompted', url: 'https://github.com/mocasus/unprompted', stars: 684,
     license: 'MIT',
     what: 'Фильтр против ИИ-шаблонности: задаёт сайту арт-дирекцию по архетипу, проверяет вёрстку по правилам и сам исправляет найденное. Есть MCP-сервер и экспорт в Tailwind v4 и shadcn. В версии 4.3 семь архетипов и 67 проверок.',
     cmd: 'npx github:mocasus/unprompted audit ./src --strict',
@@ -77,7 +79,7 @@ const REPOS = {
     short: 'До и после, семь архетипов и отчёт audit',
   },
   designtaste: {
-    scene: 'Сцена 08', name: 'ethanplusai/designtaste', url: 'https://github.com/ethanplusai/designtaste', stars: 125,
+    scene: 'Set 08 · 05:00', name: 'ethanplusai/designtaste', url: 'https://github.com/ethanplusai/designtaste', stars: 125,
     license: 'MIT',
     what: 'Галерея отобранных красивых сайтов и открытый MCP-сервер к ней без ключей: агент сам ищет референсы, смотрит скриншоты и собирает мудборды, которыми можно поделиться.',
     cmd: 'claude mcp add --transport http designtaste https://designtaste.wtf/api/mcp/',
@@ -122,16 +124,21 @@ function loop(time) { lenis?.raf(time); subscribers.forEach((fn) => fn(time)); r
 requestAnimationFrame(loop);
 const onFrame = (fn) => { subscribers.add(fn); return () => subscribers.delete(fn); };
 const barH = () => parseFloat(getComputedStyle(doc).getPropertyValue('--lab-bar-h')) || 56;
+// Высоту кадра берём у самого прикреплённого блока (100svh): в Safari на iPhone innerHeight
+// меняется, когда прячется адресная строка, а svh нет, и прогресс сцены «убегал» вперёд.
+const pinEls = new WeakMap();
 function pinProgress(el) {
   const rect = el.getBoundingClientRect();
-  const vh = window.innerHeight - barH();
+  if (!pinEls.has(el)) pinEls.set(el, el.querySelector('.stage__pin, .cut__pin'));
+  const pin = pinEls.get(el);
+  const vh = (pin && pin.clientHeight) || window.innerHeight - barH();
   return { p: clamp(-(rect.top - barH()) / Math.max(1, rect.height - vh)), rect, vh };
 }
 function drive(section, render) {
   let last = -1;
   return onFrame(() => {
     const { p, rect, vh } = pinProgress(section);
-    if (rect.bottom < 0 || rect.top > vh + barH()) return;
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
     if (Math.abs(p - last) < 0.00005) return;
     last = p; render(p, rect, vh);
   });
@@ -180,6 +187,7 @@ const chapterLinks = $$('.reel__list a');
 const chapterTargets = chapterLinks.map((a) => document.querySelector(a.getAttribute('href')));
 const tc = $('[data-tc]'); const tcScene = $('[data-tc-scene]');
 let lastChapter = -1;
+const tocLinks = $$('.toc a');
 onFrame(() => {
   const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const y = window.scrollY; const p = clamp(y / max);
@@ -191,7 +199,9 @@ onFrame(() => {
   if (ch !== lastChapter) {
     lastChapter = ch;
     chapterLinks.forEach((a, i) => a.setAttribute('aria-current', String(i === ch)));
-    tcScene.textContent = `сцена ${String(ch).padStart(2, '0')}`;
+    tcScene.textContent = `set ${String(ch).padStart(2, '0')}`;
+    doc.dataset.chapter = String(ch);
+    tocLinks.forEach((a, i) => a.setAttribute('aria-current', String(i === ch - 1)));
   }
 });
 
@@ -210,8 +220,9 @@ addEventListener('pointermove', (e) => setPointer(e.clientX, e.clientY), { passi
 addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) setPointer(t.clientX, t.clientY); }, { passive: true });
 const heroEl = $('#top');
 let lineColor = '#24613e';
-themeListeners.add(() => { lineColor = getComputedStyle(doc).getPropertyValue('--accent').trim() || '#24613e'; });
-lineColor = getComputedStyle(doc).getPropertyValue('--accent').trim() || lineColor;
+const trailColor = () => { const cs = getComputedStyle(doc); return (cs.getPropertyValue('--trail') || cs.getPropertyValue('--accent')).trim() || '#24613e'; };
+themeListeners.add(() => { lineColor = trailColor(); });
+lineColor = trailColor();
 let fade = 0;
 onFrame((time) => {
   if (!linesOn) return;
@@ -315,7 +326,10 @@ const dropdown = $('.app__dropdown'); const menuBtn = $('[data-menu-btn]');
 function openDropdown() { dropdown.classList.remove('is-closing'); dropdown.classList.add('is-open'); menuBtn.setAttribute('aria-expanded', 'true'); }
 function closeDropdown() { if (!dropdown.classList.contains('is-open')) return; dropdown.classList.remove('is-open'); dropdown.classList.add('is-closing'); menuBtn.setAttribute('aria-expanded', 'false'); setTimeout(() => dropdown.classList.remove('is-closing'), cssMs('--dropdown-close-dur', 150)); }
 menuBtn.addEventListener('click', (e) => { e.stopPropagation(); dropdown.classList.contains('is-open') ? closeDropdown() : openDropdown(); });
-document.addEventListener('click', (e) => { if (!e.target.closest('.app__menu')) closeDropdown(); });
+// pointerdown вместо одного click: на iPhone тап по пустому месту не отправляет click в document
+const outsideClose = (e) => { if (!e.target.closest('.app__menu')) closeDropdown(); };
+document.addEventListener('click', outsideClose);
+document.addEventListener('pointerdown', outsideClose, { passive: true });
 
 const toast = $('.app__toast'); const toastText = $('[data-toast-text]'); let toastTimer = 0;
 function showToast(text) { toastText.textContent = text; toast.classList.add('is-open'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('is-open'), 2200); }
@@ -423,6 +437,7 @@ $$('[data-motion-set]').forEach((b) => b.addEventListener('click', () => {
   const FRAMES = 193, FPS = 24;
   const small = Math.min(screen.width, innerWidth) < 760;
   if (!REDUCED) { video.src = small ? 'media/turntable-mobile.mp4' : 'media/turntable-desktop.mp4'; video.load(); } else { video.remove(); }
+  video.setAttribute('webkit-playsinline', ''); // старые iOS: без этого ролик уходит в полноэкранный плеер
   let want = 0, shown = -1, manual = false;
   const STATES = [[0, 'Собран'], [30, 'Пластинка поднимается'], [80, 'Диск следом'], [130, 'Детали расходятся'], [175, 'Разобран']];
   const label = (f) => { let s = STATES[0][1]; STATES.forEach(([at, t]) => { if (f >= at) s = t; }); return s; };
@@ -432,9 +447,32 @@ $$('[data-motion-set]').forEach((b) => b.addEventListener('click', () => {
     frameOut.textContent = String(f + 1).padStart(3, '0');
     const l = label(f); if (stateOut.textContent !== l) stateOut.textContent = l;
     range_.value = String(f);
-    if (video.readyState >= 1) { try { video.currentTime = (f + 0.5) / FPS; } catch {} }
+    seek((f + 0.5) / FPS);
   }
-  video.addEventListener('loadedmetadata', () => { const f = shown; shown = -1; show(Math.max(0, f)); });
+  // Safari теряет кадр, если перемотку просят, пока предыдущая не закончилась: держим одну очередь на последний кадр.
+  // В Chrome поведение прежнее (перемотка сразу).
+  let pendingT = -1;
+  function seek(t) {
+    if (video.readyState < 1) return;
+    if (IS_WEBKIT && video.seeking) { pendingT = t; return; }
+    try { video.currentTime = t; } catch {}
+  }
+  video.addEventListener('seeked', () => { if (pendingT >= 0) { const t = pendingT; pendingT = -1; try { video.currentTime = t; } catch {} } });
+  const resync = () => { const f = shown; shown = -1; show(Math.max(0, f)); };
+  video.addEventListener('loadedmetadata', resync);
+  video.addEventListener('loadeddata', resync);
+  // iPhone (режим экономии энергии, «Не загружать видео») не грузит ролик, пока его не запустили. Заводим его беззвучно на долю секунды.
+  if (IS_WEBKIT && !REDUCED) {
+    const prime = () => {
+      if (video.readyState >= 2) return;
+      const pr = video.play();
+      if (pr && pr.then) pr.then(() => video.pause()).catch(() => {}); else video.pause();
+    };
+    const primeIO = new IntersectionObserver((en) => { if (en[0].isIntersecting) { primeIO.disconnect(); setTimeout(prime, 400); } }, { rootMargin: '600px' });
+    primeIO.observe(stage);
+    ['touchstart', 'pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, prime, { once: true, passive: true }));
+    video.addEventListener('playing', () => video.pause());
+  }
   if (!REDUCED) drive(stage, (p) => { if (!manual) { want = range(p, 0.04, 0.92) * (FRAMES - 1); show(want); } });
   range_.addEventListener('input', () => { manual = true; show(Number(range_.value)); clearTimeout(range_._t); range_._t = setTimeout(() => { manual = false; }, 1500); });
   if (REDUCED) { stateOut.textContent = 'Разобран'; frameOut.textContent = '193'; range_.disabled = true; }
@@ -451,6 +489,8 @@ $$('[data-motion-set]').forEach((b) => b.addEventListener('click', () => {
   import('./vendor/iap/iap-entry.js').then(() => customElements.whenDefined('img-auto-parallax')).then(() => { photos[0].addEventListener('parallax-ready', report); setTimeout(report, 2500); })
     .catch(() => { status.textContent = 'Компонент не загрузился, показаны обычные фото'; });
   if (coarse) photos.forEach((el) => el.setAttribute('idle', 'sway'));
+  // В Safari 26 уже есть WebGPU, но карты глубины тут готовые, а проверенный путь для них WebGL.
+  if (IS_WEBKIT) photos.forEach((el) => el.setAttribute('renderer', 'webgl'));
   strength.addEventListener('input', () => photos.forEach((el) => el.setAttribute('strength', strength.value)));
   $$('[data-iap-view]').forEach((b) => b.addEventListener('click', () => {
     $$('[data-iap-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -583,6 +623,7 @@ $('[data-ledger]').innerHTML = ORDER.map((k) => { const r = REPOS[k]; return `<t
     $('[data-h-cmd]', modal).textContent = r.cmd;
     const badge = $('[data-h-badge]', modal); badge.textContent = r.badge; badge.dataset.kind = r.kind;
     $('[data-h-here]', modal).textContent = r.here;
+    $('[data-h-set]', modal).textContent = r.scene.split(' · ')[0];
     modal.hidden = false; scrim.hidden = false;
     lenis?.stop();
     requestAnimationFrame(() => { modal.classList.remove('is-closing'); modal.classList.add('is-open'); scrim.classList.add('is-open'); $('[data-modal-close]', modal).focus(); });
@@ -594,6 +635,8 @@ $('[data-ledger]').innerHTML = ORDER.map((k) => { const r = REPOS[k]; return `<t
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-how]'); if (b) { e.preventDefault(); open(b.dataset.how); } });
   $('[data-modal-close]', modal).addEventListener('click', close); scrim.addEventListener('click', close);
+  // iOS Safari не блокирует прокрутку страницы под окном: гасим жест на подложке
+  scrim.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
   document.addEventListener('keydown', (e) => {
     if (modal.hidden) return;
     if (e.key === 'Escape') close();
