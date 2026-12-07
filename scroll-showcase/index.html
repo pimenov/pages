@@ -6,8 +6,8 @@
 <meta name="lab-themes" content="light dark">
 <meta name="lab-theme-owner" content="page">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f9f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9e6dc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
 <title>Сайт, который хочется листать · Лаборатория Сергея Пименова</title>
 <meta name="description" content="Живая витрина восьми репозиториев, которые снимают с сайта «ИИ-шаблон»: transitions.dev, scrolltide, oil-motion, img-auto-parallax, hairline, generate-icons, unprompted, designtaste. Каждый эффект можно нажать и узнать, как он сделан.">
 <link rel="canonical" href="https://lab.pimenov.ai/scroll-showcase/">
@@ -18,7 +18,9 @@
 <meta property="og:image" content="https://lab.pimenov.ai/scroll-showcase/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
 (function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("lab-theme");}catch(_){}
 if(t==="light"||t==="dark")d.dataset.theme=t;
@@ -26,13 +28,15 @@ var dark=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").ma
 d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.scheme);})();
 </script>
 <link rel="stylesheet" href="/lab-chrome/lab-chrome.css">
-<link rel="stylesheet" href="./transitions.css?v=1">
-<link rel="stylesheet" href="./icons/icons.css?v=1">
-<link rel="stylesheet" href="./ss.css?v=1">
-<link rel="stylesheet" href="./slop-demo.css?v=1">
+<link rel="stylesheet" href="./transitions.css?v=2">
+<link rel="stylesheet" href="./icons/icons.css?v=2">
+<link rel="stylesheet" href="./ss.css?v=2">
+<link rel="stylesheet" href="./slop-demo.css?v=2">
+<link rel="preload" href="./fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./rave.css?v=2">
 <link rel="modulepreload" href="./vendor/hairline.js">
 <script src="/lab-chrome/lab-chrome.js" defer></script>
-<script type="module" src="./ss.js?v=1"></script>
+<script type="module" src="./ss.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#s1">К первой сцене</a>
@@ -49,65 +53,76 @@ d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.
 
 <nav class="reel" aria-label="Сцены страницы">
   <div class="reel__bar" aria-hidden="true"><span class="reel__fill"></span></div>
+  <p class="reel__h" aria-hidden="true">Line-up</p>
   <ol class="reel__list">
-    <li><a href="#top" data-chapter="0"><span class="reel__n">00</span><span class="reel__t">Вступление</span></a></li>
-    <li><a href="#s1" data-chapter="1"><span class="reel__n">01</span><span class="reel__t">transitions.dev</span></a></li>
-    <li><a href="#s2" data-chapter="2"><span class="reel__n">02</span><span class="reel__t">scrolltide</span></a></li>
-    <li><a href="#s3" data-chapter="3"><span class="reel__n">03</span><span class="reel__t">oil-motion</span></a></li>
-    <li><a href="#s4" data-chapter="4"><span class="reel__n">04</span><span class="reel__t">img-auto-parallax</span></a></li>
-    <li><a href="#s5" data-chapter="5"><span class="reel__n">05</span><span class="reel__t">hairline</span></a></li>
-    <li><a href="#s6" data-chapter="6"><span class="reel__n">06</span><span class="reel__t">generate-icons</span></a></li>
-    <li><a href="#s7" data-chapter="7"><span class="reel__n">07</span><span class="reel__t">unprompted</span></a></li>
-    <li><a href="#s8" data-chapter="8"><span class="reel__n">08</span><span class="reel__t">designtaste</span></a></li>
-    <li><a href="#end" data-chapter="9"><span class="reel__n">09</span><span class="reel__t">Финал</span></a></li>
+    <li><a href="#top" data-chapter="0"><span class="reel__n">00</span><span class="reel__time">21:00</span><span class="reel__t">Двери</span></a></li>
+    <li><a href="#s1" data-chapter="1"><span class="reel__n">01</span><span class="reel__time">22:00</span><span class="reel__t">transitions.dev</span></a></li>
+    <li><a href="#s2" data-chapter="2"><span class="reel__n">02</span><span class="reel__time">23:00</span><span class="reel__t">scrolltide</span></a></li>
+    <li><a href="#s3" data-chapter="3"><span class="reel__n">03</span><span class="reel__time">00:00</span><span class="reel__t">oil-motion</span></a></li>
+    <li><a href="#s4" data-chapter="4"><span class="reel__n">04</span><span class="reel__time">01:00</span><span class="reel__t">img-auto-parallax</span></a></li>
+    <li><a href="#s5" data-chapter="5"><span class="reel__n">05</span><span class="reel__time">02:00</span><span class="reel__t">hairline</span></a></li>
+    <li><a href="#s6" data-chapter="6"><span class="reel__n">06</span><span class="reel__time">03:00</span><span class="reel__t">generate-icons</span></a></li>
+    <li><a href="#s7" data-chapter="7"><span class="reel__n">07</span><span class="reel__time">04:00</span><span class="reel__t">unprompted</span></a></li>
+    <li><a href="#s8" data-chapter="8"><span class="reel__n">08</span><span class="reel__time">05:00</span><span class="reel__t">designtaste</span></a></li>
+    <li><a href="#end" data-chapter="9"><span class="reel__n">09</span><span class="reel__time">06:00</span><span class="reel__t">Финал</span></a></li>
   </ol>
   <div class="reel__tools">
     <button type="button" class="tool" data-tour aria-pressed="false" title="Автопрокрутка всей страницы"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#play"/></svg><span class="tool__label">Автопрокрутка</span></button>
     <button type="button" class="tool" data-lines aria-pressed="true" title="Линии за курсором"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#lines"/></svg><span class="tool__label">Линии</span></button>
   </div>
-  <p class="reel__tc" aria-hidden="true"><span data-tc>00:00</span> · <span data-tc-scene>сцена 00</span></p>
+  <p class="reel__tc" aria-hidden="true"><span data-tc>00:00</span> · <span data-tc-scene>set 00</span></p>
 </nav>
 
 <main id="main">
 
 <!-- 00 · Вступление -->
 <section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true"><span class="hero__burst"></span><span class="disco"></span><span class="beams"></span><span class="checker checker--a"></span><span class="checker checker--b"></span><span class="crowd"></span></div>
   <div class="hero__pin">
-    <p class="kicker t-stagger hero__k"><span class="t-stagger-line t-stagger-line--1">Лаборатория · НИИ ИИ · подборка от 05.12.2026</span></p>
-    <h1 id="hero-title" class="hero__title t-stagger">
-      <span class="t-stagger-line t-stagger-line--1">Сайт,</span>
-      <span class="t-stagger-line t-stagger-line--2">который хочется</span>
-      <span class="t-stagger-line t-stagger-line--3"><em>листать</em></span>
-    </h1>
-    <p class="hero__lede t-stagger"><span class="t-stagger-line t-stagger-line--4">Восемь репозиториев, которые снимают с сайта «ИИ-шаблон». Пост о них рассказывает, эта страница их показывает: каждая сцена ниже сделана самим инструментом или по его рецепту. Нажмите «Как это сделано» в любой сцене, чтобы узнать, какой это репозиторий и как его подключить.</span></p>
-    <div class="hero__actions">
-      <a class="btn btn--accent" href="#s1" aria-label="Листать к первой сцене"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#arrow-down"/></svg>Листать</a>
-      <button type="button" class="btn" data-tour aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#play"/></svg><span>Автопрокрутка</span></button>
+    <div class="hero__main">
+      <p class="kicker hero__k t-stagger"><span class="t-stagger-line t-stagger-line--1">Лаборатория · НИИ ИИ · подборка от 05.12.2026</span></p>
+      <h1 id="hero-title" class="hero__title t-stagger">
+        <span class="t-stagger-line t-stagger-line--1"><span class="chrome" data-t="Сайт,">Сайт,</span></span>
+        <span class="t-stagger-line t-stagger-line--2"><span class="chrome" data-t="который">который</span></span>
+        <span class="t-stagger-line t-stagger-line--3"><span class="chrome" data-t="хочется">хочется</span></span>
+        <span class="t-stagger-line t-stagger-line--4"><span class="chrome" data-t="листать">листать</span></span>
+      </h1>
+      <p class="starburst"><b>8</b><span>репозиториев</span></p>
+      <div class="hero__actions">
+        <a class="plate plate--go" href="#s1" aria-label="Листать к первой сцене">Листать<svg class="plate__arr" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 2l9 8-9 8M16 2l9 8-9 8"/></svg></a>
+        <button type="button" class="plate plate--door" data-tour aria-pressed="false"><b>Вход свободный</b><span class="tool__label">Автопрокрутка</span></button>
+      </div>
+      <p class="hero__lede t-stagger"><span class="t-stagger-line t-stagger-line--4">Восемь репозиториев, которые снимают с сайта «ИИ-шаблон». Пост о них рассказывает, эта страница их показывает: каждая сцена ниже сделана самим инструментом или по его рецепту. Нажмите «Как это сделано» в любой сцене, чтобы узнать, какой это репозиторий и как его подключить.</span></p>
     </div>
-    <ol class="toc" aria-label="Восемь репозиториев">
-      <li><a href="#s1"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#transitions"/></svg><span>01</span>transitions.dev</a></li>
-      <li><a href="#s2"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#scroll-film"/></svg><span>02</span>scrolltide</a></li>
-      <li><a href="#s3"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#motion"/></svg><span>03</span>oil-motion</a></li>
-      <li><a href="#s4"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#parallax"/></svg><span>04</span>img-auto-parallax</a></li>
-      <li><a href="#s5"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#hairline"/></svg><span>05</span>hairline</a></li>
-      <li><a href="#s6"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#icon-set"/></svg><span>06</span>generate-icons</a></li>
-      <li><a href="#s7"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#filter"/></svg><span>07</span>unprompted</a></li>
-      <li><a href="#s8"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#moodboard"/></svg><span>08</span>designtaste</a></li>
-    </ol>
-    <p class="hero__hint" aria-hidden="true"><span class="hint-desk">Проведите мышью: линии идут за курсором.</span><span class="hint-touch">Проведите пальцем: линии идут за касанием.</span></p>
+    <aside class="lineup" aria-label="Line-up: восемь репозиториев по сетам">
+      <p class="lineup__h" aria-hidden="true">Line-up</p>
+      <ol class="toc">
+        <li><a href="#s1"><span class="toc__n">01</span><span class="toc__name">transitions.dev</span><span class="toc__time">22:00</span></a></li>
+        <li><a href="#s2"><span class="toc__n">02</span><span class="toc__name">scrolltide</span><span class="toc__time">23:00</span></a></li>
+        <li><a href="#s3"><span class="toc__n">03</span><span class="toc__name">oil-motion</span><span class="toc__time">00:00</span></a></li>
+        <li><a href="#s4"><span class="toc__n">04</span><span class="toc__name">img-auto-parallax</span><span class="toc__time">01:00</span></a></li>
+        <li><a href="#s5"><span class="toc__n">05</span><span class="toc__name">hairline</span><span class="toc__time">02:00</span></a></li>
+        <li><a href="#s6"><span class="toc__n">06</span><span class="toc__name">generate-icons</span><span class="toc__time">03:00</span></a></li>
+        <li><a href="#s7"><span class="toc__n">07</span><span class="toc__name">unprompted</span><span class="toc__time">04:00</span></a></li>
+        <li><a href="#s8"><span class="toc__n">08</span><span class="toc__name">designtaste</span><span class="toc__time">05:00</span></a></li>
+      </ol>
+      <p class="lineup__foot" aria-hidden="true">22:00 — 05:00 · вход свободный</p>
+    </aside>
   </div>
+  <p class="hero__hint" aria-hidden="true"><span class="hint-desk">Проведите мышью: линии идут за курсором.</span><span class="hint-touch">Проведите пальцем: линии идут за касанием.</span></p>
 </section>
 
 <!-- Межтитр 01 -->
-<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__n">01</span><span class="cut__name">transitions.dev</span><span class="cut__what">переходы интерфейса</span></div></div></section>
+<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__set">Set</span><span class="cut__n"><span class="chrome" data-t="01">01</span></span><span class="cut__time">22:00</span><span class="cut__name">transitions.dev</span><span class="cut__what">переходы интерфейса</span></div></div></section>
 
 <!-- 01 · transitions.dev -->
 <section class="scene" id="s1" data-scene="1" aria-labelledby="s1-title">
   <div class="scene__head reveal t-stagger">
-    <p class="kicker t-stagger-line t-stagger-line--1"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#transitions"/></svg>Сцена 01 · Jakubantalik/transitions.dev</p>
+    <p class="kicker set t-stagger-line t-stagger-line--1"><span class="set__n">Set 01</span><span class="set__time">22:00</span><span class="set__repo">Jakubantalik/transitions.dev</span></p>
+    <p class="set__name t-stagger-line t-stagger-line--1" aria-hidden="true" style="--len:15"><span class="chrome" data-t="transitions.dev">transitions.dev</span></p>
     <h2 id="s1-title" class="t-stagger-line t-stagger-line--2">Интерфейс двигается, как будто его делал моушн-дизайнер</h2>
     <p class="lede t-stagger-line t-stagger-line--3">Библиотека из 43+ переходов и навык для агента. Десять бесплатных переходов ниже взяты командой <code>npx transitions-dev add</code> и работают на настоящих кнопках. Переключите «Без переходов», чтобы увидеть ту же панель, какой её обычно отдаёт агент.</p>
-    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="transitions"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#how"/></svg>Как это сделано</button>
+    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="transitions"><span class="how__txt">Как это сделано</span><span class="how__stub" aria-hidden="true">билет</span></button>
   </div>
   <div class="scene__demo">
     <div class="app" id="app" data-motion="on">
@@ -160,15 +175,16 @@ d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.
 </section>
 
 <!-- Межтитр 02 -->
-<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__n">02</span><span class="cut__name">scrolltide</span><span class="cut__what">скролл-фильм</span></div></div></section>
+<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__set">Set</span><span class="cut__n"><span class="chrome" data-t="02">02</span></span><span class="cut__time">23:00</span><span class="cut__name">scrolltide</span><span class="cut__what">скролл-фильм</span></div></div></section>
 
 <!-- 02 · scrolltide -->
 <section class="scene scene--film" id="s2" data-scene="2" aria-labelledby="s2-title">
   <div class="scene__head reveal t-stagger">
-    <p class="kicker t-stagger-line t-stagger-line--1"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#scroll-film"/></svg>Сцена 02 · scrolltide/ai-studio-skill</p>
+    <p class="kicker set t-stagger-line t-stagger-line--1"><span class="set__n">Set 02</span><span class="set__time">23:00</span><span class="set__repo">scrolltide/ai-studio-skill</span></p>
+    <p class="set__name t-stagger-line t-stagger-line--1" aria-hidden="true" style="--len:10"><span class="chrome" data-t="scrolltide">scrolltide</span></p>
     <h2 id="s2-title" class="t-stagger-line t-stagger-line--2">Камера едет за скроллом, слои расходятся, линия рисует сама себя</h2>
     <p class="lede t-stagger-line t-stagger-line--3">Бесплатный навык для Claude с исходниками настоящих сборок Scrolltide. Ниже его паттерны из папки <code>patterns/</code>: один цикл прокрутки на всю страницу, слоёная сцена и путь, который рисует сам себя. Листайте медленно.</p>
-    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="scrolltide"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#how"/></svg>Как это сделано</button>
+    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="scrolltide"><span class="how__txt">Как это сделано</span><span class="how__stub" aria-hidden="true">билет</span></button>
   </div>
   <div class="stage" id="stage-layers" aria-label="Слоёная сцена: холмы, река и маршрут, которые двигаются с прокруткой">
     <div class="stage__pin">
@@ -195,20 +211,21 @@ d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.
 </section>
 
 <!-- Межтитр 03 -->
-<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__n">03</span><span class="cut__name">oil-motion</span><span class="cut__what">движение по скроллу</span></div></div></section>
+<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__set">Set</span><span class="cut__n"><span class="chrome" data-t="03">03</span></span><span class="cut__time">00:00</span><span class="cut__name">oil-motion</span><span class="cut__what">движение по скроллу</span></div></div></section>
 
 <!-- 03 · oil-motion -->
 <section class="scene" id="s3" data-scene="3" aria-labelledby="s3-title">
   <div class="scene__head reveal t-stagger">
-    <p class="kicker t-stagger-line t-stagger-line--1"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#motion"/></svg>Сцена 03 · oil-oil/oil-motion</p>
+    <p class="kicker set t-stagger-line t-stagger-line--1"><span class="set__n">Set 03</span><span class="set__time">00:00</span><span class="set__repo">oil-oil/oil-motion</span></p>
+    <p class="set__name t-stagger-line t-stagger-line--1" aria-hidden="true" style="--len:10"><span class="chrome" data-t="oil-motion">oil-motion</span></p>
     <h2 id="s3-title" class="t-stagger-line t-stagger-line--2">Главный момент страницы слушается скролла</h2>
     <p class="lede t-stagger-line t-stagger-line--3">Навык для Claude Code и Codex: придумывает движение, генерирует непрерывный ролик, чистит кадры и подключает их к прокрутке или мыши. Это инструмент для одного главного момента, а не для каждой кнопки. Ролик проигрывателя сгенерирован, а затем собран скриптами навыка.</p>
-    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="oilmotion"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#how"/></svg>Как это сделано</button>
+    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="oilmotion"><span class="how__txt">Как это сделано</span><span class="how__stub" aria-hidden="true">билет</span></button>
   </div>
   <div class="stage stage--motion" id="stage-motion" aria-label="Проигрыватель раскладывается на детали по мере прокрутки">
     <div class="stage__pin motion">
       <div class="motion__frame">
-        <video class="motion__video" muted playsinline preload="auto" poster="media/turntable-poster.webp" aria-hidden="true"></video><!-- @unprompted-waive M-07 scope:line reason:"видео без звука ведёт прокрутка и ползунок рядом: это кадры, а не плеер" expires:2027-06-30 -->
+        <video class="motion__video" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="auto" poster="media/turntable-poster.webp" aria-hidden="true"></video><!-- @unprompted-waive M-07 scope:line reason:"видео без звука ведёт прокрутка и ползунок рядом: это кадры, а не плеер" expires:2027-06-30 -->
         <img class="motion__poster" src="media/turntable-poster.webp" alt="Проигрыватель винила на светлом фоне, разложенный на детали: пластинка, диск и корпус друг над другом" width="960" height="528" loading="lazy">
       </div>
       <div class="motion__hud">
@@ -222,15 +239,16 @@ d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.
 </section>
 
 <!-- Межтитр 04 -->
-<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__n">04</span><span class="cut__name">img-auto-parallax</span><span class="cut__what">живые фото</span></div></div></section>
+<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__set">Set</span><span class="cut__n"><span class="chrome" data-t="04">04</span></span><span class="cut__time">01:00</span><span class="cut__name">img-auto-parallax</span><span class="cut__what">живые фото</span></div></div></section>
 
 <!-- 04 · img-auto-parallax -->
 <section class="scene" id="s4" data-scene="4" aria-labelledby="s4-title">
   <div class="scene__head reveal t-stagger">
-    <p class="kicker t-stagger-line t-stagger-line--1"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#parallax"/></svg>Сцена 04 · antfu/img-auto-parallax</p>
+    <p class="kicker set t-stagger-line t-stagger-line--1"><span class="set__n">Set 04</span><span class="set__time">01:00</span><span class="set__repo">antfu/img-auto-parallax</span></p>
+    <p class="set__name t-stagger-line t-stagger-line--1" aria-hidden="true" style="--len:17"><span class="chrome" data-t="img-auto-parallax">img-auto-parallax</span></p>
     <h2 id="s4-title" class="t-stagger-line t-stagger-line--2">Обычное фото становится объёмным</h2>
     <p class="lede t-stagger-line t-stagger-line--3">Веб-компонент вместо тега <code>&lt;img&gt;</code>: у фото появляются глубина и параллакс, всё считается на устройстве. Ведите курсором по фото, на телефоне наклоняйте его или листайте. Карты глубины здесь посчитаны заранее командой <code>img-auto-parallax-build</code>, поэтому модель не скачивается.</p>
-    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="iap"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#how"/></svg>Как это сделано</button>
+    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="iap"><span class="how__txt">Как это сделано</span><span class="how__stub" aria-hidden="true">билет</span></button>
   </div>
   <div class="scene__demo">
     <div class="photos" data-photos>
@@ -260,15 +278,16 @@ d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.
 </section>
 
 <!-- Межтитр 05 -->
-<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__n">05</span><span class="cut__name">hairline</span><span class="cut__what">линии, которые отвечают курсору</span></div></div></section>
+<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__set">Set</span><span class="cut__n"><span class="chrome" data-t="05">05</span></span><span class="cut__time">02:00</span><span class="cut__name">hairline</span><span class="cut__what">линии, которые отвечают курсору</span></div></div></section>
 
 <!-- 05 · hairline -->
 <section class="scene" id="s5" data-scene="5" aria-labelledby="s5-title">
   <div class="scene__head reveal t-stagger">
-    <p class="kicker t-stagger-line t-stagger-line--1"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#hairline"/></svg>Сцена 05 · lucasmarkes/hairline</p>
+    <p class="kicker set t-stagger-line t-stagger-line--1"><span class="set__n">Set 05</span><span class="set__time">02:00</span><span class="set__repo">lucasmarkes/hairline</span></p>
+    <p class="set__name t-stagger-line t-stagger-line--1" aria-hidden="true" style="--len:8"><span class="chrome" data-t="hairline">hairline</span></p>
     <h2 id="s5-title" class="t-stagger-line t-stagger-line--2">Живая графика вместо стоковых картинок</h2>
     <p class="lede t-stagger-line t-stagger-line--3">Тонкие изометрические фигуры, которые реагируют на курсор. Без зависимостей, для React и для любого сайта. Шесть фигур ниже из npm-пакета <code>@lucasmarkes/hairline</code>; ползунок меняет их параметр <code>intensity</code>, подписи пишет сама фигура.</p>
-    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="hairline"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#how"/></svg>Как это сделано</button>
+    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="hairline"><span class="how__txt">Как это сделано</span><span class="how__stub" aria-hidden="true">билет</span></button>
   </div>
   <div class="scene__demo">
     <div class="figs" data-figs>
@@ -290,15 +309,16 @@ d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.
 </section>
 
 <!-- Межтитр 06 -->
-<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__n">06</span><span class="cut__name">generate-icons</span><span class="cut__what">свой набор иконок</span></div></div></section>
+<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__set">Set</span><span class="cut__n"><span class="chrome" data-t="06">06</span></span><span class="cut__time">03:00</span><span class="cut__name">generate-icons</span><span class="cut__what">свой набор иконок</span></div></div></section>
 
 <!-- 06 · generate-icons -->
 <section class="scene" id="s6" data-scene="6" aria-labelledby="s6-title">
   <div class="scene__head reveal t-stagger">
-    <p class="kicker t-stagger-line t-stagger-line--1"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#icon-set"/></svg>Сцена 06 · sergiobanhos/generate-icons</p>
+    <p class="kicker set t-stagger-line t-stagger-line--1"><span class="set__n">Set 06</span><span class="set__time">03:00</span><span class="set__repo">sergiobanhos/generate-icons</span></p>
+    <p class="set__name t-stagger-line t-stagger-line--1" aria-hidden="true" style="--len:14"><span class="chrome" data-t="generate-icons">generate-icons</span></p>
     <h2 id="s6-title" class="t-stagger-line t-stagger-line--2">Свои иконки под стиль сайта, а не одинаковые для всех</h2>
     <p class="lede t-stagger-line t-stagger-line--3">Навык читает дизайн-систему, записывает стиль в <code>icon-style.json</code>, показывает пробу и только потом рисует весь набор в SVG. Все 22 иконки этой страницы нарисованы по этому процессу и собраны его скриптами <code>build.py</code> и <code>validate.py</code>: спрайт, CSS состояний, тёмная тема и каталог.</p>
-    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="icons"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#how"/></svg>Как это сделано</button>
+    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="icons"><span class="how__txt">Как это сделано</span><span class="how__stub" aria-hidden="true">билет</span></button>
   </div>
   <div class="scene__demo">
     <div class="iconlab">
@@ -330,15 +350,16 @@ d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.
 </section>
 
 <!-- Межтитр 07 -->
-<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__n">07</span><span class="cut__name">unprompted</span><span class="cut__what">фильтр против шаблона</span></div></div></section>
+<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__set">Set</span><span class="cut__n"><span class="chrome" data-t="07">07</span></span><span class="cut__time">04:00</span><span class="cut__name">unprompted</span><span class="cut__what">фильтр против шаблона</span></div></div></section>
 
 <!-- 07 · unprompted -->
 <section class="scene" id="s7" data-scene="7" aria-labelledby="s7-title">
   <div class="scene__head reveal t-stagger">
-    <p class="kicker t-stagger-line t-stagger-line--1"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#filter"/></svg>Сцена 07 · mocasus/unprompted</p>
+    <p class="kicker set t-stagger-line t-stagger-line--1"><span class="set__n">Set 07</span><span class="set__time">04:00</span><span class="set__repo">mocasus/unprompted</span></p>
+    <p class="set__name t-stagger-line t-stagger-line--1" aria-hidden="true" style="--len:10"><span class="chrome" data-t="unprompted">unprompted</span></p>
     <h2 id="s7-title" class="t-stagger-line t-stagger-line--2">Фильтр против ИИ-шаблонности</h2>
     <p class="lede t-stagger-line t-stagger-line--3">Задаёт сайту арт-дирекцию, проверяет вёрстку по правилам и сам исправляет найденное. Сейчас в репозитории версия 4.3: семь архетипов, 67 проверок (25 автоматических и 42 по доказательствам), экспорт в Tailwind v4 и shadcn, MCP-сервер. Тяните разделитель: слева типичный первый экран от агента, справа тот же экран с направлением.</p>
-    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="unprompted"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#how"/></svg>Как это сделано</button>
+    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="unprompted"><span class="how__txt">Как это сделано</span><span class="how__stub" aria-hidden="true">билет</span></button>
   </div>
   <div class="scene__demo">
     <div class="compare" data-compare style="--split:50%">
@@ -383,15 +404,16 @@ d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.
 </section>
 
 <!-- Межтитр 08 -->
-<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__n">08</span><span class="cut__name">designtaste</span><span class="cut__what">референсы для агента</span></div></div></section>
+<section class="cut" data-cut aria-hidden="true"><div class="cut__pin"><div class="cut__plate"><span class="cut__set">Set</span><span class="cut__n"><span class="chrome" data-t="08">08</span></span><span class="cut__time">05:00</span><span class="cut__name">designtaste</span><span class="cut__what">референсы для агента</span></div></div></section>
 
 <!-- 08 · designtaste -->
 <section class="scene" id="s8" data-scene="8" aria-labelledby="s8-title">
   <div class="scene__head reveal t-stagger">
-    <p class="kicker t-stagger-line t-stagger-line--1"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#moodboard"/></svg>Сцена 08 · ethanplusai/designtaste</p>
+    <p class="kicker set t-stagger-line t-stagger-line--1"><span class="set__n">Set 08</span><span class="set__time">05:00</span><span class="set__repo">ethanplusai/designtaste</span></p>
+    <p class="set__name t-stagger-line t-stagger-line--1" aria-hidden="true" style="--len:11"><span class="chrome" data-t="designtaste">designtaste</span></p>
     <h2 id="s8-title" class="t-stagger-line t-stagger-line--2">Агент сам подсматривает референсы, а вы собираете мудборд</h2>
     <p class="lede t-stagger-line t-stagger-line--3">Галерея отобранных сайтов и открытый MCP-сервер без ключей. Карточки ниже получены через этот сервер 06.12.2026 вызовом <code>search_sites</code>: в галерее тогда был 281 сайт. Отметьте понравившиеся, и страница соберёт промпт для агента.</p>
-    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="designtaste"><svg class="ic" aria-hidden="true"><use href="icons/sprite.svg#how"/></svg>Как это сделано</button>
+    <button type="button" class="how t-stagger-line t-stagger-line--4" data-how="designtaste"><span class="how__txt">Как это сделано</span><span class="how__stub" aria-hidden="true">билет</span></button>
   </div>
   <div class="scene__demo">
     <div class="t-tabs board__tabs" role="tablist" aria-label="Подборки DesignTaste" data-board-tabs><span class="t-tabs-pill" aria-hidden="true"></span></div>
@@ -406,6 +428,7 @@ d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.
 
 <!-- 09 · Финал -->
 <section class="finale" id="end" aria-labelledby="end-title">
+  <div class="finale__crowd" aria-hidden="true"></div>
   <div class="finale__in reveal t-stagger">
     <p class="kicker t-stagger-line t-stagger-line--1">Финал</p>
     <h2 id="end-title" class="t-stagger-line t-stagger-line--2">Пост рассказывает. Страница показывает.</h2>
@@ -442,6 +465,7 @@ d.dataset.scheme=dark?"dark":"light";d.setAttribute("data-lab-scheme",d.dataset.
   <p class="how-card__label">Что сделано на этой странице</p>
   <p class="how-card__status"><span class="badge" data-h-badge></span></p>
   <p class="how-card__here" data-h-here></p>
+  <div class="how-card__stub" aria-hidden="true"><span class="how-card__admit">Вход свободный</span><span class="barcode"></span><span class="how-card__no" data-h-set>Set 01</span></div>
 </div>
 </body>
 </html>

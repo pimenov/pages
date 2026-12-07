@@ -101,7 +101,7 @@ html[data-lines="off"] .trail { display: none; }
 .tool .ic { width: 15px; height: 15px; }
 .reel__tc { margin: 0; color: var(--faint); font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 @media (max-width: 900px) {
-  .reel { top: auto; bottom: 10px; right: 10px; left: 10px; transform: none; flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(8px); }
+  .reel { top: auto; bottom: 10px; right: 10px; left: 10px; transform: none; flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .reel__list { display: none; }
   .reel__tools { flex-direction: row; order: 2; }
   .tool__label { display: none; }
@@ -326,7 +326,7 @@ html[data-lines="off"] .trail { display: none; }
 .board__heart .ic { width: 18px; height: 18px; }
 .board__heart[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
 .board__heart[aria-pressed="true"] .ic { --ic-line: var(--accent-ink); }
-.tray { position: sticky; bottom: 14px; z-index: 4; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; padding: 12px 12px 12px 18px; border: 1px solid var(--line-2); border-radius: 999px; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(8px); box-shadow: var(--shadow); }
+.tray { position: sticky; bottom: 14px; z-index: 4; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; padding: 12px 12px 12px 18px; border: 1px solid var(--line-2); border-radius: 999px; background: color-mix(in srgb, var(--surface) 94%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: var(--shadow); }
 .tray p { margin: 0; display: inline-flex; align-items: center; gap: 8px; }
 .tray__names { flex: 1; min-width: 0; color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block !important; }
 @media (max-width: 900px) { .tray { bottom: 70px; border-radius: 18px; } }
@@ -358,7 +358,7 @@ html[data-lines="off"] .trail { display: none; }
 /* Карточка «Как это сделано» (Modal из transitions.dev) */
 .modal-scrim { position: fixed; inset: 0; z-index: 2400; background: rgba(10, 14, 11, .45); opacity: 0; transition: opacity .25s cubic-bezier(.22,1,.36,1); }
 .modal-scrim.is-open { opacity: 1; }
-.how-card { position: fixed; z-index: 2500; left: 50%; top: 50%; width: min(560px, calc(100vw - 28px)); max-height: calc(100svh - 40px); overflow: auto; margin: 0; translate: -50% -50%; padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.3); }
+.how-card { overscroll-behavior: contain; position: fixed; z-index: 2500; left: 50%; top: 50%; width: min(560px, calc(100vw - 28px)); max-height: calc(100svh - 40px); overflow: auto; margin: 0; translate: -50% -50%; padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.3); }
 .how-card[hidden] { display: none; }
 .how-card__x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); cursor: pointer; color: var(--ink); }
 .how-card__k { margin: 0 0 8px; color: var(--muted); font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
@@ -388,3 +388,18 @@ html[data-lines="off"] .trail { display: none; }
   .btn, .how, .board li, .iconlab__grid svg, .toc a { transition: none; }
 }
 @media (max-width: 760px) { .stage-title { font: 400 12vw/.9 var(--serif); top: 14%; } }
+
+
+/* Safari: запасные значения для старых версий */
+/* до 16: нет overflow: clip, горизонтальную полосу гасим на html (body не трогаем, иначе ломается sticky) */
+@supports not (overflow-x: clip) { html { overflow-x: hidden; } }
+/* до 16.2: нет color-mix(), берём обычные цвета палитры */
+@supports not (color: color-mix(in srgb, red 50%, transparent)) {
+  .reel:hover, .reel:focus-within { background: var(--bg); }
+  @media (max-width: 900px) { .reel { background: var(--surface); } }
+  .hud__checks li { border-color: var(--line-2); }
+  .step, .board__heart, .tray { background: var(--surface); }
+  .arch__card { border-color: var(--line); }
+  .arch__sw span { border-color: var(--line-2); }
+  .badge[data-kind="recipe"] { background: var(--accent-soft); }
+}
