@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="lab-themes" content="light dark" />
+  <meta name="description" content="Интерактивный калькулятор: какие задачи отдавать Grok-ботам, какие DOT в Codex, а какие запускать в связке. Эфир «Перезагрузка» 13 декабря 2026." />
+  <title>Grok-боты или DOT (Codex)? — Калькулятор маршрутизации · lab.pimenov.ai</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/lab-chrome/lab-chrome.css" />
+  <script src="/lab-chrome/lab-chrome.js" defer></script>
+  <style>
+    :root {
+      --bg: #F6F8FB;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-soft: #64748B;
+
+      --blue: #3562E6;
+      --blue-soft: rgba(53, 98, 230, 0.10);
+      --blue-border: rgba(53, 98, 230, 0.30);
+
+      --emerald: #0D9488;
+      --emerald-soft: rgba(13, 148, 136, 0.10);
+      --emerald-border: rgba(13, 148, 136, 0.32);
+
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.11);
+      --amber-border: rgba(217, 119, 6, 0.35);
+
+      --red: #DC2626;
+      --red-soft: rgba(220, 38, 38, 0.08);
+      --red-border: rgba(220, 38, 38, 0.25);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B111E;
+      --surface: #121A2B;
+      --surface-subtle: #192338;
+      --border: #24314A;
+      --border-strong: #334566;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-soft: #64748B;
+
+      --blue: #8AA6F5;
+      --blue-soft: rgba(138, 166, 245, 0.14);
+      --blue-border: rgba(138, 166, 245, 0.34);
+
+      --emerald: #2DD4BF;
+      --emerald-soft: rgba(45, 212, 191, 0.13);
+      --emerald-border: rgba(45, 212, 191, 0.32);
+
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.13);
+      --amber-border: rgba(251, 191, 36, 0.32);
+
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.11);
+      --red-border: rgba(248, 113, 113, 0.28);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 40px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #3562E6;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .brand-mark {
+      background: #2749B3;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    /* Presets */
+    .presets-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .presets-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .preset-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .preset-btn.active {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue);
+    }
+
+    .preset-btn.ghost {
+      color: var(--text-muted);
+      background: transparent;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-title {
+        font-size: 18px;
+      }
+    }
+
+    /* Questions */
+    .questions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .q-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .q-card.on[data-kind="bots"] {
+      border-color: var(--blue-border);
+      background: linear-gradient(180deg, var(--blue-soft), var(--surface) 90%);
+    }
+
+    .q-card.on[data-kind="dot"] {
+      border-color: var(--emerald-border);
+      background: linear-gradient(180deg, var(--emerald-soft), var(--surface) 90%);
+    }
+
+    .q-card.on[data-kind="hybrid"] {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, var(--amber-soft), var(--surface) 90%);
+    }
+
+    .q-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .q-weight {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .q-weight.bots {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .q-weight.dot {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .q-weight.hybrid {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .q-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .q-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Switch */
+    .switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .switch-state {
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 26px;
+      text-align: right;
+      color: var(--text-soft);
+    }
+
+    .q-card.on .switch-state {
+      color: var(--text);
+    }
+
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: background-color 0.18s ease;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 0.18s ease;
+    }
+
+    .q-card.on .switch::after {
+      transform: translateX(20px);
+    }
+
+    .q-card.on[data-kind="bots"] .switch {
+      background: var(--blue);
+    }
+
+    .q-card.on[data-kind="dot"] .switch {
+      background: var(--emerald);
+    }
+
+    .q-card.on[data-kind="hybrid"] .switch {
+      background: var(--amber);
+    }
+
+    /* Result Panel */
+    .result-card {
+      position: sticky;
+      top: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .result-card[data-verdict="bots"] {
+      border-color: var(--blue-border);
+    }
+
+    .result-card[data-verdict="dot"] {
+      border-color: var(--emerald-border);
+    }
+
+    .result-card[data-verdict="hybrid"] {
+      border-color: var(--amber-border);
+    }
+
+    .verdict-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+
+    .result-card[data-verdict="bots"] .verdict-badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .result-card[data-verdict="dot"] .verdict-badge {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .result-card[data-verdict="hybrid"] .verdict-badge {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .verdict-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .verdict-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Score Bars */
+    .scores {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+    }
+
+    .score-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .score-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .score-meta span:last-child {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.bots {
+      background: var(--blue);
+    }
+
+    .bar-fill.dot {
+      background: var(--emerald);
+    }
+
+    /* Pipeline */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-pill {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .step-arrow {
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+
+    /* Example Box */
+    .example-box {
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .example-box strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Copy Action */
+    .copy-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .copy-btn:hover {
+      opacity: 0.9;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.99);
+    }
+
+    .copy-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Red Button Footer */
+    .red-button-banner {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--red-border);
+      background: var(--red-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .red-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 780px;
+    }
+
+    .red-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px var(--red-soft);
+      flex-shrink: 0;
+    }
+
+    .red-text {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .red-text strong {
+      color: var(--red);
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="18" r="7" fill="#FFFFFF"/>
+            <circle cx="18" cy="44" r="7" fill="#FFFFFF"/>
+            <circle cx="46" cy="44" r="7" fill="#FFFFFF"/>
+            <path d="M32 18L18 44M32 18L46 44M18 44L46 44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-kicker">lab.pimenov.ai · команда ботов</span>
+          <h1 class="brand-title">Куда отдать задачу: Grok-боты или DOT (Codex)?</h1>
+        </div>
+      </div>
+
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Переключить тему">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        <span id="themeLabel">Тема</span>
+      </button>
+    </header>
+
+    <section class="presets-bar" aria-label="Готовые сценарии">
+      <span class="presets-label">Примеры с эфира:</span>
+      <button class="preset-btn active" type="button" data-preset="seo">SEO-правка статьи</button>
+      <button class="preset-btn" type="button" data-preset="voice">Озвучка на Mac mini</button>
+      <button class="preset-btn" type="button" data-preset="digest">Мониторинг и дайджест</button>
+      <button class="preset-btn ghost" type="button" data-preset="clear">Сбросить</button>
+    </section>
+
+    <main class="grid">
+      <div class="questions" id="questionsList">
+        <div class="q-card" role="switch" tabindex="0" aria-checked="false" data-id="q1" data-kind="bots">
+          <div class="q-body">
+            <div class="q-top">
+              <span class="q-num">1</span>
+              <span class="q-weight bots">+2 Grok-боты</span>
+            </div>
+            <div class="q-title">Нужны внешние сервисы (Notion, Drive, Search Console, поиск, календарь)?</div>
+            <div class="q-hint">Боты работают через живые коннекторы, читают базы и собирают контекст без ручной выгрузки.</div>
+          </div>
+          <div class="switch-wrap">
+            <span class="switch-state">Нет</span>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <div class="q-card" role="switch" tabindex="0" aria-checked="false" data-id="q2" data-kind="dot">
+          <div class="q-body">
+            <div class="q-top">
+              <span class="q-num">2</span>
+              <span class="q-weight dot">+3 DOT (Codex)</span>
+            </div>
+            <div class="q-title">Нужно трогать код, репозиторий, сборку сайта или открыть черновой PR?</div>
+            <div class="q-hint">DOT правит файлы в ветке, проверяет сборку и приносит готовый дифф на проверку.</div>
+          </div>
+          <div class="switch-wrap">
+            <span class="switch-state">Нет</span>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <div class="q-card" role="switch" tabindex="0" aria-checked="false" data-id="q3" data-kind="dot">
+          <div class="q-body">
+            <div class="q-top">
+              <span class="q-num">3</span>
+              <span class="q-weight dot">+3 DOT (Codex)</span>
+            </div>
+            <div class="q-title">Нужно локальное железо (Mac mini, локальная озвучка, FFmpeg, тяжёлые скрипты)?</div>
+            <div class="q-hint">Всё, что требует локальных моделей, GPU/CPU домашнего Mac mini или долгого рендера.</div>
+          </div>
+          <div class="switch-wrap">
+            <span class="switch-state">Нет</span>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <div class="q-card" role="switch" tabindex="0" aria-checked="false" data-id="q4" data-kind="bots">
+          <div class="q-body">
+            <div class="q-top">
+              <span class="q-num">4</span>
+              <span class="q-weight bots">+2 Grok-боты</span>
+            </div>
+            <div class="q-title">Задача регулярная (рутина, мониторинг) или нужен быстрый разбор в чате?</div>
+            <div class="q-hint">Расписания, ежедневные проверки, фактчек, сводки и координация в командном чате.</div>
+          </div>
+          <div class="switch-wrap">
+            <span class="switch-state">Нет</span>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <div class="q-card" role="switch" tabindex="0" aria-checked="false" data-id="q5" data-kind="hybrid">
+          <div class="q-body">
+            <div class="q-top">
+              <span class="q-num">5</span>
+              <span class="q-weight hybrid">Перевес в связку</span>
+            </div>
+            <div class="q-title">Нужны и разведка / редактура, и правка кода на выходе?</div>
+            <div class="q-hint">Боты формулируют точное ТЗ и проверяют результат, а DOT делает техническую часть в PR.</div>
+          </div>
+          <div class="switch-wrap">
+            <span class="switch-state">Нет</span>
+            <div class="switch"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="result-card" id="resultCard" data-verdict="empty" aria-live="polite">
+        <div class="verdict-header">
+          <span class="verdict-badge" id="verdictBadge">Маршрут</span>
+          <h2 class="verdict-title" id="verdictTitle">Выберите параметры задачи</h2>
+          <p class="verdict-desc" id="verdictDesc">Включите хотя бы один переключатель слева или нажмите на готовый сценарий сверху.</p>
+        </div>
+
+        <div class="scores">
+          <div class="score-row">
+            <div class="score-meta">
+              <span>Grok-боты</span>
+              <span id="botsPoints">0 / 4</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill bots" id="botsBar"></div>
+            </div>
+          </div>
+          <div class="score-row">
+            <div class="score-meta">
+              <span>DOT в Codex</span>
+              <span id="dotPoints">0 / 6</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill dot" id="dotBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">Рекомендуемый маршрут</div>
+          <div class="steps" id="pipelineSteps"></div>
+        </div>
+
+        <div class="example-box" id="exampleBox"></div>
+
+        <button class="copy-btn" id="copyBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copyLabel">Скопировать маршрут для постановки задачи</span>
+        </button>
+      </aside>
+    </main>
+
+    <footer class="red-button-banner">
+      <div class="red-left">
+        <span class="red-dot" aria-hidden="true"></span>
+        <p class="red-text">
+          <strong>Правило красной кнопки:</strong> финальное «Одобряю / Merge» всегда жмёт человек — без твоего прямого «да» никто ничего не публикует и не деплоит.
+        </p>
+      </div>
+      <div class="footer-meta">Эфир «Перезагрузка» · 13.12.2026</div>
+    </footer>
+  </div>
+
+  <script>
+    const state = { q1: false, q2: false, q3: false, q4: false, q5: false };
+
+    const PRESETS = {
+      seo:    { q1: true,  q2: true,  q3: false, q4: false, q5: true  },
+      voice:  { q1: false, q2: false, q3: true,  q4: false, q5: false },
+      digest: { q1: true,  q2: false, q3: false, q4: true,  q5: false },
+      clear:  { q1: false, q2: false, q3: false, q4: false, q5: false }
+    };
+
+    const VERDICTS = {
+      bots: {
+        badge: "Рекомендация · Grok-боты",
+        title: "Отдать в Grok-боты",
+        desc: "Здесь главная работа — разведка, фактчек, рутины, работа в Notion/Drive/Plane и быстрый разбор в чате. Код и локальное железо не нужны.",
+        steps: ["Запрос в чат", "Grok-бот с коннекторами", "Результат в Notion / Drive"],
+        example: "<strong>Пример с эфира:</strong> живой SEO-аудит через Search Console, фактчек и сборка пакетов для статей в Notion."
+      },
+      dot: {
+        badge: "Рекомендация · DOT в Codex",
+        title: "Отдать в DOT (Codex)",
+        desc: "Задача упирается в код, сборку, пакетную обработку или локальные ресурсы Mac mini. Быстрее и надёжнее сразу ставить её DOT.",
+        steps: ["Чёткое ТЗ", "DOT в Codex / Mac mini", "Черновой PR или файл"],
+        example: "<strong>Пример с эфира:</strong> синтез голоса Сергея локально на домашнем Mac mini за 40 секунд и готовый MP3 в чат."
+      },
+      hybrid: {
+        badge: "Рекомендация · Связка",
+        title: "Связка: Боты → DOT → Проверка",
+        desc: "Нужны обе стороны: Grok-боты находят проблему, собирают контекст и ставят точное ТЗ, DOT вносит правки в черновой PR, а боты проверяют дифф.",
+        steps: ["Разведка ботами", "Черновой PR в DOT", "Ревью ботами", "Красная кнопка"],
+        example: "<strong>Пример с эфира:</strong> SEO-демо по GPT-6.3 Astra — аудит от SEO-бота, PR #226 от DOT, проверка SEO + 103 Writer."
+      },
+      empty: {
+        badge: "Маршрут не выбран",
+        title: "Выберите параметры задачи",
+        desc: "Включите хотя бы один переключатель слева или нажмите на готовый сценарий сверху, чтобы увидеть рекомендацию.",
+        steps: ["1. Отметьте критерии", "2. Получите маршрут"],
+        example: "<strong>Подсказка:</strong> попробуйте сценарий «SEO-правка статьи» — это реальный кейс сегодняшнего вебинара."
+      }
+    };
+
+    const cards = Array.from(document.querySelectorAll(".q-card"));
+    const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
+    const resultCard = document.getElementById("resultCard");
+    const verdictBadge = document.getElementById("verdictBadge");
+    const verdictTitle = document.getElementById("verdictTitle");
+    const verdictDesc = document.getElementById("verdictDesc");
+    const botsPoints = document.getElementById("botsPoints");
+    const dotPoints = document.getElementById("dotPoints");
+    const botsBar = document.getElementById("botsBar");
+    const dotBar = document.getElementById("dotBar");
+    const pipelineSteps = document.getElementById("pipelineSteps");
+    const exampleBox = document.getElementById("exampleBox");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyLabel = document.getElementById("copyLabel");
+
+    function computeVerdict() {
+      const bots = (state.q1 ? 2 : 0) + (state.q4 ? 2 : 0);
+      const dot = (state.q2 ? 3 : 0) + (state.q3 ? 3 : 0);
+      const anyOn = Object.values(state).some(Boolean);
+
+      let kind = "empty";
+      if (!anyOn) {
+        kind = "empty";
+      } else if (state.q5 || (bots > 0 && dot > 0)) {
+        kind = "hybrid";
+      } else if (bots > 0) {
+        kind = "bots";
+      } else {
+        kind = "dot";
+      }
+
+      return { kind, bots, dot };
+    }
+
+    function render() {
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        const on = state[id];
+        card.classList.toggle("on", on);
+        card.setAttribute("aria-checked", String(on));
+        card.querySelector(".switch-state").textContent = on ? "Да" : "Нет";
+      });
+
+      const { kind, bots, dot } = computeVerdict();
+      const info = VERDICTS[kind];
+
+      resultCard.dataset.verdict = kind;
+      verdictBadge.textContent = info.badge;
+      verdictTitle.textContent = info.title;
+      verdictDesc.textContent = info.desc;
+
+      botsPoints.textContent = `${bots} / 4`;
+      dotPoints.textContent = `${dot} / 6`;
+      botsBar.style.width = `${(bots / 4) * 100}%`;
+      dotBar.style.width = `${(dot / 6) * 100}%`;
+
+      pipelineSteps.innerHTML = info.steps
+        .map((step, idx) =>
+          (idx > 0 ? '<span class="step-arrow" aria-hidden="true">→</span>' : "") +
+          `<span class="step-pill">${step}</span>`
+        )
+        .join("");
+
+      exampleBox.innerHTML = info.example;
+      copyBtn.disabled = kind === "empty";
+
+      // Highlight matching preset if any
+      presetBtns.forEach((btn) => {
+        const key = btn.dataset.preset;
+        const p = PRESETS[key];
+        const match = key !== "clear" && Object.keys(state).every((k) => state[k] === p[k]);
+        btn.classList.toggle("active", match);
+      });
+    }
+
+    cards.forEach((card) => {
+      const toggle = () => {
+        const id = card.dataset.id;
+        state[id] = !state[id];
+        render();
+      };
+      card.addEventListener("click", toggle);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.dataset.preset];
+        Object.assign(state, p);
+        render();
+      });
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const { kind, bots, dot } = computeVerdict();
+      if (kind === "empty") return;
+      const info = VERDICTS[kind];
+      const text = [
+        `Маршрут задачи: ${info.title}`,
+        `Баллы: Grok-боты ${bots}/4, DOT (Codex) ${dot}/6`,
+        `Этапы: ${info.steps.join(" → ")}`,
+        `Правило: финальное «Одобряю / Merge» всегда подтверждает человек.`
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        copyLabel.textContent = "Маршрут скопирован";
+        setTimeout(() => {
+          copyLabel.textContent = "Скопировать маршрут для постановки задачи";
+        }, 1800);
+      } catch {
+        copyLabel.textContent = "Не удалось скопировать";
+      }
+    });
+
+    // Theme management (defaults to system)
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      if (theme === "dark") {
+        themeLabel.textContent = "Светлая тема";
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      } else {
+        themeLabel.textContent = "Тёмная тема";
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+    }
+
+    const savedTheme = localStorage.getItem("lab-theme");
+    const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme || (systemDark ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("lab-theme", next);
+      applyTheme(next);
+    });
+
+    // Default to live webinar SEO preset so the page opens alive
+    Object.assign(state, PRESETS.seo);
+    render();
+  </script>
+</body>
+</html>
