@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="lab-themes" content="light dark">
+<meta name="description" content="Магазин «Ромашка» как чертёж: 16 шагов 152-ФЗ и логарифмическая линейка штрафов по КоАП ст. 13.11 на 13.12.2026. Не юридическая консультация.">
+<title>152-ФЗ для малого бизнеса · lab.pimenov.ai</title>
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://lab.pimenov.ai/fz-152-checklist/">
+<meta property="og:title" content="152-ФЗ для малого бизнеса"><meta property="og:description" content="Чертёж магазина «Ромашка» и линейка штрафов. Справка на 13.12.2026.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:url" content="https://lab.pimenov.ai/fz-152-checklist/">
+<meta property="og:image" content="https://lab.pimenov.ai/fz-152-checklist/og.jpg">
+<link rel="stylesheet" href="/lab-chrome/lab-chrome.css"><script src="/lab-chrome/lab-chrome.js" defer></script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");var t=null;try{t=localStorage.getItem("lab-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=t==="cyberpunk"?"dark":"light";r.setAttribute("data-theme",t);r.setAttribute("data-lab-scheme",t==="dark"?"dark":"light");r.style.colorScheme=t==="dark"?"dark":"light";})();</script>
+<style>
+@font-face{font-family:Jura;font-weight:500;font-display:swap;src:url(fonts/jura-cyrillic-500.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Jura;font-weight:500;font-display:swap;src:url(fonts/jura-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Jura;font-weight:600;font-display:swap;src:url(fonts/jura-cyrillic-600.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Jura;font-weight:600;font-display:swap;src:url(fonts/jura-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"PT Mono";font-weight:400;font-display:swap;src:url(fonts/ptmono-cyrillic-400.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"PT Mono";font-weight:400;font-display:swap;src:url(fonts/ptmono-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--blue:#0B3A63;--line:#E8F1FA;--cyan:#7FD0FF;--bad:#FF5C5C}
+[data-theme="dark"]{--blue:#071E36;--line:#D5E6F7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blue) url(art/blueprint-grid-bg-1024.webp) center/cover;color:var(--line);font-family:Jura,sans-serif}
+.scene{position:relative;margin:8px 0 18px}
+.cut{margin:8px 0 22px}
+.cut img{width:min(100%,920px);height:auto;display:block}
+.cut figcaption{font-size:.85rem;margin-top:6px}
+.scene .shot{width:100%;height:auto;display:block}
+.on-print{position:absolute;left:1.2%;top:4%;width:21%;color:#E8F1FA;z-index:2}
+.on-print h1{font-size:clamp(1rem,1.8vw,1.45rem);margin:6px 0}
+.on-print .big90{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.on-print .stamp{font-size:.62rem;line-height:1.3}
+.shop-sign{position:absolute;left:36%;top:61%;width:17%;text-align:center;margin:0;font-size:clamp(.9rem,1.6vw,1.3rem);color:#E8F1FA}
+svg[hidden]{display:none !important}
+.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid #E8F1FA;background:rgba(11,58,99,.35);color:#E8F1FA;font-family:"PT Mono",monospace;font-size:.75rem;cursor:pointer;padding:0}
+.pin[aria-pressed="true"]{background:#7FD0FF;color:#062033}
+.tower{position:absolute;right:1%;top:6%;width:16%;height:auto;pointer-events:none}
+.beam{position:absolute;right:10%;top:10%;width:22%;height:28%;background:linear-gradient(115deg,rgba(127,208,255,.45),transparent 70%);clip-path:polygon(88% 8%, 0 55%, 8% 78%, 100% 18%);pointer-events:none}
+.sheet{max-width:1100px;margin:0 auto;padding:16px 14px 64px;background-image:linear-gradient(rgba(127,208,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(127,208,255,.08) 1px,transparent 1px);background-size:28px 28px}
+.stamp{border:2px solid var(--cyan);display:inline-block;padding:6px 10px;letter-spacing:.04em;font-family:"PT Mono",monospace;font-size:.85rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1;margin:10px 0}
+.big90{font-family:"PT Mono",monospace;font-size:clamp(4rem,12vw,7rem);line-height:.85;color:var(--cyan);margin:0}
+.big90 small{display:block;font-size:.22em;letter-spacing:.04em;color:var(--line)}
+.layout{display:grid;grid-template-columns:1fr .9fr;gap:16px}
+svg{width:100%;height:auto;background:rgba(0,0,0,.15)}
+.flow{stroke:#7FD0FF;stroke-dasharray:3 6;fill:none;stroke-width:2}
+.dot{fill:#7FD0FF}
+.callouts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.callouts button{text-align:left;background:transparent;color:var(--line);border:1px solid rgba(127,208,255,.4);font-family:"PT Mono",monospace;font-size:.78rem;padding:6px;cursor:pointer}
+.callouts button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+.ruler{position:relative;height:54px;margin:14px 0;border-bottom:2px solid var(--line)}
+.tag{position:absolute;top:0;transform:translateX(-50%);background:var(--bad);color:#fff;font-family:"PT Mono",monospace;font-size:.72rem;padding:2px 4px;max-width:120px}
+.sum{font-size:clamp(2rem,6vw,3.2rem);font-family:"PT Mono",monospace;margin:8px 0}
+.who button{background:transparent;color:var(--line);border:1px solid var(--cyan);border-radius:999px;padding:6px 12px;margin-right:6px;cursor:pointer;font-family:Jura,sans-serif}
+.who button[aria-pressed="true"]{background:var(--cyan);color:#062033}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+a{color:var(--cyan)}
+.fine-list{font-family:"PT Mono",monospace;font-size:.85rem}
+.bar{height:8px;background:rgba(232,241,250,.2);border-radius:99px}
+.bar span{display:block;height:100%;background:var(--cyan);width:0}
+.shot-wrap{position:relative}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.callouts{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .scene{display:flex;flex-direction:column}
+  .on-print{position:relative;left:auto;top:auto;width:auto;margin:0 0 10px;order:-1}
+  .on-print .stamp{display:block;width:100%;font-size:.78rem;line-height:1.35;padding:8px 10px}
+  .on-print h1{font-size:1.5rem}
+  .on-print .big90{font-size:2.8rem}
+}
+</style></head><body>
+<div class="sheet">
+  <div class="scene">
+        <div class="on-print">
+          <p class="stamp" role="note">Справочный разбор на 13.12.2026, не юридическая консультация. Нормы меняются быстро (в 2025–2026 вышло несколько законов): проверьте актуальную редакцию и при необходимости обратитесь к юристу по персональным данным.</p>
+          <h1>152-ФЗ для малого бизнеса</h1>
+          <p class="big90">~90%<small>из ~160 тыс. сайтов — признаки нарушений, самоотчёт РКН, 14.08.2026</small></p>
+        </div>
+        <div class="shot-wrap">
+        <picture>
+          <source media="(max-width: 700px)" srcset="art/blueprint-scene-mobile.webp">
+          <img class="shot" src="art/blueprint-scene.webp" srcset="art/blueprint-scene-1024.webp 1024w, art/blueprint-scene.webp 2048w" sizes="(max-width: 1100px) 100vw, 1100px" alt="Чертёж магазина «Ромашка»: офис, зал, касса, серверный шкаф и красное окно">
+        </picture>
+        <p class="shop-sign">Ромашка</p>
+        <button type="button" class="pin" style="left:35.6%;top:30.7%" data-step="1" aria-pressed="false">1</button>
+        <button type="button" class="pin" style="left:64%;top:23.8%" data-step="8" aria-pressed="false">8</button>
+        <button type="button" class="pin" style="left:90%;top:17.7%" data-step="11" aria-pressed="false">11</button>
+        <button type="button" class="pin" style="left:93%;top:85%" data-step="3" aria-pressed="false">3</button>
+        <button type="button" class="pin" style="left:36.9%;top:95%" data-step="6" aria-pressed="false">6</button>
+        <button type="button" class="pin" style="left:61%;top:95%" data-step="7" aria-pressed="false">7</button>
+        <img class="tower" src="art/tower-object.webp" alt="Вышка с камерой автомониторинга РКН" width="280" height="988">
+        <span class="beam" aria-hidden="true"></span>
+        </div>
+      </div>
+  <p>Чертёж магазина «Ромашка». Допущение: «иные» персональные данные меньше чем у 100&nbsp;000 клиентов, без спецкатегорий и биометрии, угрозы 3-го типа, 4-й уровень, не КИИ. Иначе меры и штрафы выше.</p>
+  <div class="layout">
+    <div>
+      <p id="progress-text" aria-live="polite">Отмечено 0 из 16</p>
+      <div class="bar" role="progressbar" id="progress" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><span id="progress-fill"></span></div>
+      <ol class="callouts" id="steps"><li><button type="button" data-step="1" aria-pressed="false">1. Составить карту данных: какие ПДн собираете (имя, телефон, email, адрес, платежи), откуда, где хранятся, кто имеет дост…</button><p>Норма: ст. 5, 18.1; ПП 1119 п. 5. Сложность: низкая — оценка исследователя. Кто: сам. Цена: 0 ₽.</p></li>
+<li><button type="button" data-step="2" aria-pressed="false">2. Определить цели обработки, правовое основание для каждой, состав данных, сроки хранения и уничтожения (30 дней после до…</button><p>Норма: ст. 5, 6, 21. Сложность: средняя — оценка исследователя. Кто: сам, юрист по желанию. Цена: в пакете документов 18 600–36 800 ₽.</p></li>
+<li><button type="button" data-step="3" aria-pressed="false">3. Локализация: хранить базы клиентов на серверах в РФ; заменить Google Analytics и иные зарубежные сервисы, собирающие да…</button><p>Норма: ст. 18 ч. 5; письмо Минцифры 12.05.2025. Сложность: средняя — оценка исследователя. Кто: сам или IT-подрядчик. Цена: облако в РФ от примерно 1 000 до 10 0… (хвост обрезан, нет данных).</p></li>
+<li><button type="button" data-step="4" aria-pressed="false">4. Подать уведомление в РКН до начала обработки (если сайт уже работает, подать сейчас)</button><p>Норма: ст. 22; КоАП 13.11 ч. 10. Сложность: низкая — оценка исследователя. Кто: сам (через Госуслуги). Цена: 0 ₽ (ст. 22 ч. 5).</p></li>
+<li><button type="button" data-step="5" aria-pressed="false">5. Если есть передача за рубеж: проверить страну по перечню адекватной защиты и подать уведомление о трансграничной переда…</button><p>Норма: ст. 12 ч. 3; ФЗ 265-ФЗ. Сложность: средняя — оценка исследователя. Кто: сам или юрист. Цена: 0 ₽ госпошлины нет; юрист по прайсу.</p></li>
+<li><button type="button" data-step="6" aria-pressed="false">6. Опубликовать политику обработки ПДн на сайте (доступна с каждой страницы, где собираются данные), соответствующую реаль…</button><p>Норма: ст. 18.1 ч. 2; КоАП 13.11 ч. 3. Сложность: средняя — оценка исследователя. Кто: шаблон + сам. Цена: 0–несколько тыс. ₽.</p></li>
+<li><button type="button" data-step="7" aria-pressed="false">7. Согласия: отдельной формой/чекбоксом, не в оферте и не в пользовательском соглашении; пустая галочка; отдельно для расс…</button><p>Норма: ст. 9 ч. 1; ФЗ 156-ФЗ с 01.09.2025. Сложность: средняя — оценка исследователя. Кто: сам по шаблону. Цена: входит в пакет документов.</p></li>
+<li><button type="button" data-step="8" aria-pressed="false">8. Ответственный за организацию обработки: юрлицо обязано назначить приказом; ИП по закону не обязан, но в уведомлении всё…</button><p>Норма: ст. 22.1 ч. 1; ст. 22 ч. 3 п. 7.1. Сложность: низкая — оценка исследователя. Кто: сам. Цена: 0 ₽.</p></li>
+<li><button type="button" data-step="9" aria-pressed="false">9. Оценка вреда актом по Приказу РКН № 178</button><p>Норма: ст. 18.1 ч. 1 п. 5; приказ 178. Сложность: низкая — оценка исследователя. Кто: сам (ответственный или комиссия). Цена: в пакете.</p></li>
+<li><button type="button" data-step="10" aria-pressed="false">10. Определить актуальные угрозы (документ «модель угроз» по методике ФСТЭК 2021 или упрощённый), тип угроз и уровень защищ…</button><p>Норма: ст. 19 ч. 2 п. 1; ПП 1119 п. 6–8, 12. Сложность: средняя-высокая для новичка — оценка исследователя. Кто: сам по шаблону или подрядчик (самый трудоёмкий шаг). Цена: пакет 18 600–36 800 ₽; аудит с внедре… (хвост обрезан, нет данных).</p></li>
+<li><button type="button" data-step="11" aria-pressed="false">11. Меры 4-го уровня: ПП 1119 п. 13 (помещения, носители, список допущенных, СЗИ) и базовые 27 мер приказа 21 (учётные запи…</button><p>Норма: ПП 1119 п. 13; приказ ФСТЭК 21. Сложность: средняя — оценка исследователя. Кто: сам, если есть админ; иначе IT-подрядчик. Цена: зависит от инфраструктуры; точной цен… (хвост обрезан, нет данных).</p></li>
+<li><button type="button" data-step="12" aria-pressed="false">12. Договоры поручения с подрядчиками, обрабатывающими данные: CRM, рассылка, колл-центр, хостинг, аналитика, маркетолог</button><p>Норма: ст. 6 ч. 3; ПП 1119 п. 3. Сложность: средняя — оценка исследователя. Кто: шаблон + юрист. Цена: в пакете или разовая правка юристом.</p></li>
+<li><button type="button" data-step="13" aria-pressed="false">13. Регламент реагирования на утечку: кто и как за 24 часа подаёт уведомление, 72 часа на отчёт, кто контакт для РКН</button><p>Норма: ст. 21 ч. 3.1; ст. 19 ч. 12. Сложность: низкая — оценка исследователя. Кто: сам. Цена: в пакете.</p></li>
+<li><button type="button" data-step="14" aria-pressed="false">14. Обращения субъектов, отзыв согласия (прекратить и уничтожить в течение 30 дней), уничтожение по достижении цели</button><p>Норма: ст. 21 ч. 4–5. Сложность: низкая — оценка исследователя. Кто: сам. Цена: 0 ₽.</p></li>
+<li><button type="button" data-step="15" aria-pressed="false">15. Обучение/ознакомление работников, которые обрабатывают ПДн (для юрлиц обязательная мера ст. 18.1 ч. 1 п. 6); журнал озн…</button><p>Норма: ст. 18.1 ч. 1 п. 6. Сложность: низкая — оценка исследователя. Кто: сам. Цена: 0 ₽.</p></li>
+<li><button type="button" data-step="16" aria-pressed="false">16. Внутренний контроль раз в год и по проверочному листу РКН № 253; оценка эффективности мер не реже раза в 3 года; при пр…</button><p>Норма: ст. 18.1 ч. 1 п. 4; приказ ФСТЭК 21 п. 6; приказ РКН № 253. Сложность: низкая — оценка исследователя. Кто: сам. Цена: 0 ₽.</p></li></ol>
+    </div>
+    <div>
+      <h2>Калькулятор штрафа</h2>
+      <p>КоАП РФ ст. 13.11 (КонсультантПлюс), 13.12.2026. ИП по ч. 8–18 отвечает как юрлицо. Ст. 4.1.2 здесь не применяется. Ч. 15 и 18 — проценты, в сумму не входят. Ч. 2 для ИП отдельной строки нет.</p>
+      <div class="who" role="group" aria-label="Кто привлекается">
+        <button type="button" data-who="ip" aria-pressed="false">ИП</button>
+        <button type="button" data-who="org" aria-pressed="false">Юрлицо</button>
+      </div>
+      <p class="sum" id="fine-live" aria-live="polite">Выберите, кто привлекается</p>
+      <div class="ruler" id="ruler" aria-hidden="true"></div>
+      <p id="fine-notes"></p>
+      <ul class="fine-list" id="fines"><li><label><input type="checkbox" data-id="10" data-kind="range" data-ip-min="100000" data-ip-max="300000" data-org-min="100000" data-org-max="300000"> Не подано уведомление в РКН (ч. 10)</label> <span class="note"></span></li>
+<li><label><input type="checkbox" data-id="3" data-kind="range" data-ip-min="10000" data-ip-max="20000" data-org-min="30000" data-org-max="60000"> Нет политики (ч. 3)</label> <span class="note"></span></li>
+<li><label><input type="checkbox" data-id="4" data-kind="range" data-ip-min="20000" data-ip-max="30000" data-org-min="40000" data-org-max="80000"> Не предоставлена информация субъекту (ч. 4)</label> <span class="note"></span></li>
+<li><label><input type="checkbox" data-id="2" data-kind="range" data-ip="none" data-org-min="300000" data-org-max="700000"> Нет согласия, когда оно нужно, или нарушение состава сведений (ч. 2)</label> <span class="note">для ИП отдельной строки нет</span></li>
+<li><label><input type="checkbox" data-id="2.1" data-kind="range" data-ip-min="500000" data-ip-max="1000000" data-org-min="1000000" data-org-max="1500000"> То же, повторно (ч. 2.1)</label> <span class="note"></span></li>
+<li><label><input type="checkbox" data-id="8" data-kind="range" data-ip-min="1000000" data-ip-max="6000000" data-org-min="1000000" data-org-max="6000000"> Нарушение локализации (ч. 8)</label> <span class="note">ИП — как юрлицо (примечание 1 к ст. 13.11)</span></li>
+<li><label><input type="checkbox" data-id="9" data-kind="range" data-ip-min="6000000" data-ip-max="18000000" data-org-min="6000000" data-org-max="18000000"> То же, повторно (ч. 9)</label> <span class="note">ИП — как юрлицо</span></li>
+<li><label><input type="checkbox" data-id="11" data-kind="range" data-ip-min="1000000" data-ip-max="3000000" data-org-min="1000000" data-org-max="3000000"> Не уведомили РКН об инциденте (ч. 11)</label> <span class="note">ИП — как юрлицо</span></li>
+<li><label><input type="checkbox" data-id="12" data-kind="range" data-ip-min="3000000" data-ip-max="5000000" data-org-min="3000000" data-org-max="5000000"> Утечка от 1 000 до 10 000 субъектов (ч. 12)</label> <span class="note">ИП — как юрлицо</span></li>
+<li><label><input type="checkbox" data-id="13" data-kind="range" data-ip-min="5000000" data-ip-max="10000000" data-org-min="5000000" data-org-max="10000000"> Утечка от 10 000 до 100 000 (ч. 13)</label> <span class="note">ИП — как юрлицо</span></li>
+<li><label><input type="checkbox" data-id="14" data-kind="range" data-ip-min="10000000" data-ip-max="15000000" data-org-min="10000000" data-org-max="15000000"> Утечка более 100 000 (ч. 14)</label> <span class="note">ИП — как юрлицо</span></li>
+<li><label><input type="checkbox" data-id="16" data-kind="range" data-ip-min="10000000" data-ip-max="15000000" data-org-min="10000000" data-org-max="15000000"> Спецкатегории (ч. 16)</label> <span class="note">ИП — как юрлицо</span></li>
+<li><label><input type="checkbox" data-id="17" data-kind="range" data-ip-min="15000000" data-ip-max="20000000" data-org-min="15000000" data-org-max="20000000"> Биометрия (ч. 17)</label> <span class="note">ИП — как юрлицо</span></li>
+<li><label><input type="checkbox" data-id="15" data-kind="text" data-text="1–3 % выручки за прошлый год, не менее 20 млн ₽ и не более 500 млн ₽. В сумму не входит."> Повторная утечка (ч. 15)</label> <span class="note">1–3 % выручки за прошлый год, не менее 20 млн ₽ и не более 500 млн ₽. В сумму не входит.</span></li>
+<li><label><input type="checkbox" data-id="18" data-kind="text" data-text="1–3 % выручки, не менее 25 млн ₽ и не более 500 млн ₽. В сумму не входит."> Повторная утечка спецкатегорий или биометрии (ч. 18)</label> <span class="note">1–3 % выручки, не менее 25 млн ₽ и не более 500 млн ₽. В сумму не входит.</span></li></ul>
+    </div>
+  </div>
+  <figure class="cut">
+    <img src="art/shop-object.webp" alt="Линейный разрез магазина «Ромашка»: зал, касса и серверная на серой подложке" width="1200" height="756" loading="lazy">
+    <figcaption>Линейный разрез того же магазина. Другой ракурс слоя, не второй объект и не источник цифр.</figcaption>
+  </figure>
+  <h2>Источник и оговорки</h2>
+  <p>152-ФЗ в редакции от 26.07.2026, КоАП ст. 13.11 в редакции до 30.11.2026. Ссылки, открытые 13.12.2026: <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/d996966e22e1320c9de1ab82d9f6be12c3d9d765/">ст. 22</a>, <a href="https://bazanpa.ru/fz-o-persdannyh/glava4/statya18/">ст. 18</a>, <a href="https://bazanpa.ru/fz-o-persdannyh/glava4/statya19/">ст. 19</a>, <a href="https://bazanpa.ru/fz-o-persdannyh/glava2/statya6/">ст. 6</a>, <a href="http://kremlin.ru/acts/bank/52029">156-ФЗ</a>, <a href="http://www.kremlin.ru/acts/bank/53487/print">265-ФЗ</a>, <a href="https://base.garant.ru/70252506/">ПП 1119</a>, <a href="https://meganorm.ru/mega_doc/dop_norm_update_01032025/gost_r_71704-2024_natsionalnyy_standart_rossiyskoy/0/prikaz_fstek_rossii_ot_18_02_2013_N_21_red_ot_14_05_2020_ob.html">приказ ФСТЭК 21</a>. Позиция РКН по согласию при оферте, цена мер 4-го уровня, практика локальных актов для ИП без сотрудников и сайт pd.rkn.gov.ru — нет данных. Хвосты нескольких шагов в брифе обрезаны.</p>
+  <p class="stamp" role="note">Справочный разбор на 13.12.2026, не юридическая консультация. Нормы меняются быстро (в 2025–2026 вышло несколько законов): проверьте актуальную редакцию и при необходимости обратитесь к юристу по персональным данным.</p>
+  <h2>Как это сделано</h2>
+  <p>Чертёж — слой иллюстрации, текст и цифры поверх. Выноски чек-листа не равны штрафам: закрыть шаг подготовки и выбрать статью КоАП — разные действия. Линейка логарифмическая от 10 тыс. до 500 млн ₽, чтобы диапазоны разных порядков стояли на одном чертеже. Шрифты Jura и PT Mono локальные, OFL. Отметки шагов хранятся в этом браузере. Без скрипта список шагов и статьи читаются как текст.</p>
+</div>
+<script>
+(function(){
+  var KEY="lab-fz152-checks";
+  var buttons=document.querySelectorAll("#steps button");
+  var fill=document.getElementById("progress-fill");
+  var bar=document.getElementById("progress");
+  var text=document.getElementById("progress-text");
+  function paint(){
+    var n=0; buttons.forEach(function(b){if(b.getAttribute("aria-pressed")==="true") n++;});
+    document.querySelectorAll(".pin").forEach(function(p){var b=document.querySelector('#steps button[data-step="'+p.getAttribute("data-step")+'"]'); p.setAttribute("aria-pressed", b&&b.getAttribute("aria-pressed")==="true"?"true":"false");});
+    fill.style.width=(n/16*100)+"%"; bar.setAttribute("aria-valuenow",String(n));
+    text.textContent="Отмечено "+n+" из 16";
+    try{var ids=[]; buttons.forEach(function(b){if(b.getAttribute("aria-pressed")==="true") ids.push(b.getAttribute("data-step"));}); localStorage.setItem(KEY,ids.join(","));}catch(e){}
+  }
+  buttons.forEach(function(b){b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true"); paint();});});
+  document.querySelectorAll(".pin").forEach(function(p){p.addEventListener("click",function(){var b=document.querySelector('#steps button[data-step="'+p.getAttribute("data-step")+'"]'); if(b) b.click();});});
+  try{var raw=localStorage.getItem(KEY)||""; var set={}; raw.split(",").forEach(function(id){if(id) set[id]=1;}); buttons.forEach(function(b){if(set[b.getAttribute("data-step")]) b.setAttribute("aria-pressed","true");});}catch(e){}
+  paint();
+  var who="", whoBtns=document.querySelectorAll(".who button"), boxes=document.querySelectorAll("#fines input"), live=document.getElementById("fine-live"), notes=document.getElementById("fine-notes"), ruler=document.getElementById("ruler");
+  function fmtPart(n){if(n%1000000===0) return {v:n/1000000,u:"млн"}; if(n>=1000000) return {v:Math.round(n/100000)/10,u:"млн"}; if(n%1000===0) return {v:n/1000,u:"тыс."}; return {v:n,u:"₽"};}
+  function num(v){return Math.abs(v-Math.round(v))<1e-9?String(Math.round(v)):v.toFixed(1).replace(".",",");}
+  function one(x){return x.u==="₽"?num(x.v)+" ₽":num(x.v)+" "+x.u;}
+  function fmtRange(a,b){var A=fmtPart(a),B=fmtPart(b); if(A.u===B.u&&A.u!=="₽") return num(A.v)+"–"+num(B.v)+" "+A.u+" ₽"; return one(A)+" – "+one(B)+" ₽";}
+  function logPos(v){var a=Math.log(10000), b=Math.log(500000000); return Math.max(0, Math.min(100, (Math.log(v)-a)/(b-a)*100));}
+  function calc(){
+    if(!who){live.textContent="Выберите, кто привлекается"; notes.textContent=""; ruler.innerHTML=""; return;}
+    var min=0,max=0,any=false,extra=[],tags="";
+    boxes.forEach(function(el){
+      if(!el.checked) return;
+      if(el.getAttribute("data-kind")==="text"){extra.push(el.getAttribute("data-text")); return;}
+      if(who==="ip"&&el.getAttribute("data-ip")==="none"){extra.push("для ИП отдельной строки нет"); return;}
+      var a=Number(el.getAttribute(who==="ip"?"data-ip-min":"data-org-min"));
+      var b=Number(el.getAttribute(who==="ip"?"data-ip-max":"data-org-max"));
+      min+=a; max+=b; any=true;
+      var label=el.parentNode.textContent.trim().slice(0,42);
+      tags+='<span class="tag" style="left:'+logPos(a)+'%">'+label+'</span>';
+    });
+    ruler.innerHTML=tags;
+    live.textContent=any?fmtRange(min,max):"Сумма в рублях не складывается";
+    notes.textContent=extra.join(" ");
+  }
+  whoBtns.forEach(function(b){b.addEventListener("click",function(){who=b.getAttribute("data-who"); whoBtns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");}); calc();});});
+  boxes.forEach(function(b){b.addEventListener("change",calc);});
+})();
+</script></body></html>

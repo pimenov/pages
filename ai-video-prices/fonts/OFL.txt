@@ -1,0 +1,6 @@
+These fonts are licensed under the SIL Open Font License, Version 1.1.
+Onest (Timur Kiyamov), JetBrains Mono (JetBrains), Russo One, Share Tech Mono,
+IBM Plex Sans, IBM Plex Mono (IBM), Oswald, Courier Prime, Jura, PT Sans,
+PT Mono (ParaType), Pixelify Sans.
+The full OFL text is the standard SIL license: https://openfontlicense.org
+Files are stored locally. Pages do not request a font CDN.

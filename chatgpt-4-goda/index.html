@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="lab-themes" content="light dark">
+<meta name="description" content="Четыре года ChatGPT как одна переписка: от серого окна 30.11.2022 до агентного чата 2026. Обещания Альтмана получают вердикт. Цифры аудитории — самоотчёт.">
+<title>ChatGPT: 4 года · lab.pimenov.ai</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://lab.pimenov.ai/chatgpt-4-goda/">
+<meta property="og:title" content="ChatGPT: 4 года">
+<meta property="og:description" content="Чат, который взрослеет: хроника 30.11.2022–23.11.2026 и вердикты по высказываниям Альтмана.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://lab.pimenov.ai/chatgpt-4-goda/">
+<meta property="og:image" content="https://lab.pimenov.ai/chatgpt-4-goda/og.jpg">
+<link rel="stylesheet" href="/lab-chrome/lab-chrome.css">
+<script src="/lab-chrome/lab-chrome.js" defer></script>
+<script>
+(function(){var r=document.documentElement;r.classList.add("js");var t=null;try{t=localStorage.getItem("lab-theme")}catch(e){}
+if(t!=="light"&&t!=="dark")t=t==="cyberpunk"?"dark":"light";r.setAttribute("data-theme",t);r.setAttribute("data-lab-scheme",t==="dark"?"dark":"light");r.style.colorScheme=t==="dark"?"dark":"light";})();
+</script>
+<style>
+
+@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/jetbrains-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--paper:#F4F4F1;--ink:#1C1E21;--cyan:#00A3B4;--grey22:#D9D9D6;--yes:#2E8B57;--part:#D9A21B;--no:#8A8F86;--muted:#5C6168}
+[data-theme="dark"]{--paper:#121416;--ink:#F4F4F1;--cyan:#3DCFDE;--grey22:#2A2E33;--yes:#3DDC8A;--part:#E0B34A;--no:#A7ADA4;--muted:#A0A6AD}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Onest,system-ui,sans-serif;line-height:1.5}
+main{max-width:1080px;margin:0 auto;padding:8px 18px 80px}
+.chatwin{position:relative;min-height:0}
+.eras img{width:100%;height:auto;display:none}
+.chatwin[data-skin="2022"] .y2022,.chatwin[data-skin="2023"] .y2023,.chatwin[data-skin="2024"] .y2024,.chatwin[data-skin="2025"] .y2025,.chatwin[data-skin="2026"] .y2026{display:block}
+.chatwin[data-skin="2025"] .chatface,.chatwin[data-skin="2026"] .chatface{color:#F4F4F1}
+.chatwin[data-skin="2025"] .launch,.chatwin[data-skin="2026"] .launch{background:rgba(0,0,0,.45);color:#F4F4F1}
+.chatwin[data-skin="2025"] .bubble,.chatwin[data-skin="2026"] .bubble{background:#121416;color:#F4F4F1}
+.chatface{position:absolute;left:7%;right:12%;top:18%;bottom:11%;color:#1C1E21;display:flex;flex-direction:column;background:transparent;overflow:auto;overscroll-behavior:contain}
+h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.88;letter-spacing:-.05em;margin:0;font-weight:750}
+.sub{font-size:clamp(1.3rem,3vw,2rem);margin:6px 0 16px}
+.launch{background:rgba(208,208,204,.38);border-radius:22px;padding:16px;max-width:460px}
+.hero-row{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:end;flex:0 0 auto;min-height:92%}
+[data-theme="dark"] .launch{color:#F4F4F1}
+.who,.meta{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.02em}
+.bubble{display:inline-block;background:#fff;color:#1C1E21;border-radius:16px;padding:10px 14px;margin:8px 0;font-family:"JetBrains Mono",ui-monospace,monospace}
+.likes{font-family:"JetBrains Mono",ui-monospace,monospace}
+.scrollcurve{position:absolute;right:2%;top:14%;bottom:8%;width:64px}
+.scrollcurve svg{width:100%;height:100%}
+.thumb{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(0,163,180,.25);top:78%}
+.hint{margin:8px 0 0;color:var(--cyan);font-weight:700;text-align:center}
+.years{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;position:relative;z-index:5;padding:8px 0}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:var(--ink);padding:8px 14px}
+button[aria-pressed="true"]{background:var(--cyan);color:#062126;border-color:var(--cyan)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.thread{border-radius:0;padding:8px 4px 28px;background:transparent;color:inherit;transition:color .35s}
+.thread[data-skin="2023"]{background:#ECEAE4}
+.thread[data-skin="2024"]{background:#F7F6F2;box-shadow:inset 0 0 0 1px var(--cyan)}
+.thread[data-skin="2025"],.thread[data-skin="2026"]{background:#1C1E21;color:#F4F4F1}
+.thread[data-skin="2026"] .msg,.thread[data-skin="2025"] .msg{border-color:#2E3940}
+.year h2{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;margin:18px 0 8px}
+.msg{border-top:1px solid rgba(28,30,33,.12);padding:12px 0}
+.msg time{font-family:"JetBrains Mono",monospace;font-size:12px}
+.msg a{color:var(--cyan);word-break:break-all}
+.tag{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px dashed currentColor;border-radius:999px;padding:1px 6px}
+.promise{margin:14px 0;padding:12px;border-radius:18px;background:rgba(255,255,255,.45)}
+.thread[data-skin="2025"] .promise,.thread[data-skin="2026"] .promise{background:#12181c;border:1px solid var(--cyan)}
+.ask p{font-size:1.15rem;font-weight:650;margin:4px 0}
+.reply{margin-top:8px}
+.js .reply{max-height:0;overflow:hidden;opacity:0}
+.js .reply.in{max-height:16rem;opacity:1;transition:max-height .45s ease,opacity .45s ease}
+.stamp{display:inline-block;font-weight:800;letter-spacing:.04em;padding:4px 8px;border-radius:8px}
+.stamp-yes{background:#2E8B57;color:#fff}
+.stamp-part{background:#D9A21B;color:#1C1E21}
+.stamp-no{background:#5C6560;color:#fff}
+.stamp-self,.stamp-point,.stamp-point{background:transparent;border:1px solid currentColor}
+.study{margin-top:36px}
+.study h2{font-size:1.4rem;letter-spacing:-.03em}
+.caveat{border-left:4px solid var(--part);padding:8px 12px}
+ul{padding-left:1.1rem}
+@media(max-width:800px){
+  .chatwin,.hero-row{grid-template-columns:1fr}
+  .scrollcurve{min-height:120px;height:120px}
+  main{padding:8px 12px 64px}
+  main > .meta{font-size:11px;line-height:1.35}
+  .hero-row{min-height:0}
+  h1{font-size:1.85rem}
+  .sub{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reply{max-height:none;opacity:1;overflow:visible}
+  .thread{transition:none}
+}
+
+</style>
+</head>
+<body>
+<main>
+<div class="chatwin" id="chatwin" data-skin="2022">
+  <div class="eras">
+    <img class="era y2022" src="art/era-2022-bg.webp" srcset="art/era-2022-bg-1024.webp 1024w, art/era-2022-bg.webp 2048w" sizes="100vw" alt="Серое окно чата 2022 года">
+    <img class="era y2023" src="art/era-2023-bg.webp" srcset="art/era-2023-bg-1024.webp 1024w, art/era-2023-bg.webp 2048w" sizes="100vw" alt="Рамка чата 2023 года" loading="lazy">
+    <img class="era y2024" src="art/era-2024-bg.webp" srcset="art/era-2024-bg-1024.webp 1024w, art/era-2024-bg.webp 2048w" sizes="100vw" alt="Стеклянные панели чата 2024 года" loading="lazy">
+    <img class="era y2025" src="art/era-2025-bg.webp" srcset="art/era-2025-bg-1024.webp 1024w, art/era-2025-bg.webp 2048w" sizes="100vw" alt="Тёмное поле чата 2025 года" loading="lazy">
+    <img class="era y2026" src="art/era-2026-bg.webp" srcset="art/era-2026-bg-1024.webp 1024w, art/era-2026-bg.webp 2048w" sizes="100vw" alt="Панель агентного чата 2026 года" loading="lazy">
+  </div>
+  <div class="chatface" tabindex="0">
+    <div class="hero-row">
+      <div>
+        <h1>ChatGPT:<br>4 года</h1>
+        <p class="sub">Чат, который взрослеет</p>
+      </div>
+      <article class="launch">
+        <p class="who">@sama · 30.11.2022 · 22:38 МСК</p>
+        <p class="bubble">today we launched ChatGPT. try talking with it here:</p>
+        <p class="likes">115 339 ♥</p>
+        <p class="meta">ещё 13 913 репостов, 13 278 цитат, 4 987 ответов, 45 353 закладки. X API, 29.11.2026. <a href="https://x.com/sama/status/1598038815599661056">твит</a></p>
+      </article>
+    </div>
+    <p class="hint">↓ Листайте внутри окна</p>
+    <p id="year-live" aria-live="polite">Окно 2022 года. Серый research preview.</p>
+<div class="thread" id="thread" data-skin="2022">
+<section class="year" id="y2022" data-year="2022"><h2>2022</h2><article class="msg"><time>30.11.2022</time><p>Запуск: бесплатный research preview на GPT-3.5 + RLHF.</p><a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">openai.com/index/chatgpt/</a></article><article class="msg"><time>30.11.2022, 22:38 МСК</time><p>Твит: «today we launched ChatGPT» и тред про помощников и агентов.</p><a href="https://x.com/sama/status/1598038815599661056" target="_blank" rel="noopener">x.com/sama/status/1598038815599661056</a></article><article class="msg"><time>03.12.2022</time><p>«это AGI» — «obviously not close, lol»; «trust the exponential».</p><a href="https://x.com/sama/status/1599111626191294464" target="_blank" rel="noopener">x.com/sama/status/1599111626191294464</a></article><article class="msg"><time>05.12.2022</time><p>«today it crossed 1 million users!» за 5 дней. <span class="tag tag-self">самоотчёт</span></p><a href="https://x.com/sama/status/1599668808285028353" target="_blank" rel="noopener">x.com/sama/status/1599668808285028353</a></article></section>
+<section class="year" id="y2023" data-year="2023"><h2>2023</h2><article class="msg"><time>23.01.2023</time><p>Партнёрство с Microsoft продлено: «multi-year, multi-billion dollar». Суммы нет.</p><a href="https://openai.com/index/openai-and-microsoft-extend-partnership/" target="_blank" rel="noopener">openai.com/index/openai-and-microsoft-extend-partnership/</a></article><article class="msg"><time>01.02.2023</time><p>ChatGPT Plus, $20 в месяц.</p><a href="https://openai.com/index/chatgpt-plus/" target="_blank" rel="noopener">openai.com/index/chatgpt-plus/</a></article><article class="msg"><time>14.03.2023</time><p>GPT-4: на входе текст и изображения.</p><a href="https://openai.com/index/gpt-4-research/" target="_blank" rel="noopener">openai.com/index/gpt-4-research/</a></article><article class="msg"><time>06.11.2023</time><p>DevDay, GPTs. 100 млн недельных пользователей — первое официальное WAU. <span class="tag tag-self">самоотчёт</span></p><a href="https://openai.com/index/introducing-gpts/" target="_blank" rel="noopener">openai.com/index/introducing-gpts/</a></article><article class="msg"><time>17.11.2023</time><p>Совет директоров смещает Альтмана. 29.11.2023 он снова CEO.</p><a href="https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/" target="_blank" rel="noopener">openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/</a></article></section>
+<section class="year" id="y2024" data-year="2024"><h2>2024</h2><article class="msg"><time>10.01.2024</time><p>GPT Store. Пользователи создали более 3 млн GPT.</p><a href="https://openai.com/index/introducing-the-gpt-store/" target="_blank" rel="noopener">openai.com/index/introducing-the-gpt-store/</a></article><article class="msg"><time>13.05.2024</time><p>GPT-4o: текст, аудио и изображение в одной модели. Ответ на голос ~320 мс.</p><a href="https://openai.com/index/hello-gpt-4o/" target="_blank" rel="noopener">openai.com/index/hello-gpt-4o/</a></article><article class="msg"><time>12.09.2024</time><p>o1-preview и o1-mini: модели, которые «думают» до ответа.</p><a href="https://openai.com/index/introducing-openai-o1-preview/" target="_blank" rel="noopener">openai.com/index/introducing-openai-o1-preview/</a></article><article class="msg"><time>04.12.2024</time><p>DealBook: более 300 млн WAU и более 1 млрд сообщений в день. <span class="tag tag-self">самоотчёт</span></p><a href="https://theverge.com/2024/12/4/24313097/chatgpt-300-million-weekly-users" target="_blank" rel="noopener">theverge.com/2024/12/4/24313097/chatgpt-300-million-weekly-users</a></article><article class="msg"><time>05.12.2024</time><p>ChatGPT Pro, $200 в месяц.</p><a href="https://openai.com/index/introducing-chatgpt-pro/" target="_blank" rel="noopener">openai.com/index/introducing-chatgpt-pro/</a></article></section>
+<section class="year" id="y2025" data-year="2025"><h2>2025</h2><article class="msg"><time>21.01.2025</time><p>Stargate: намерение вложить $500 млрд за 4 года. Это план, не потраченные деньги.</p><a href="https://openai.com/index/announcing-the-stargate-project/" target="_blank" rel="noopener">openai.com/index/announcing-the-stargate-project/</a></article><article class="msg"><time>23.01.2025</time><p>Operator: агент со своим браузером. Сначала Pro, США.</p><a href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener">openai.com/index/introducing-operator/</a></article><article class="msg"><time>02.02.2025</time><p>deep research: многошаговое исследование в сети, отчёт с цитатами.</p><a href="https://openai.com/index/introducing-deep-research/" target="_blank" rel="noopener">openai.com/index/introducing-deep-research/</a></article><article class="msg"><time>17.07.2025</time><p>ChatGPT agent объединил Operator и deep research.</p><a href="https://openai.com/index/introducing-chatgpt-agent/" target="_blank" rel="noopener">openai.com/index/introducing-chatgpt-agent/</a></article><article class="msg"><time>04.08.2025</time><p>700 млн WAU «на этой неделе». 500 млн — к концу марта. Со слов компании через TechCrunch. <span class="tag tag-self">самоотчёт</span></p><a href="https://techcrunch.com/2025/08/04/openai-says-chatgpt-is-on-track-to-reach-700m-weekly-users/" target="_blank" rel="noopener">techcrunch.com/2025/08/04/openai-says-chatgpt-is-on-track-to-reach-700m-weekly-users/</a></article><article class="msg"><time>07.08.2025</time><p>GPT-5: быстрый ответ, режим thinking и роутер.</p><a href="https://openai.com/index/introducing-gpt-5/" target="_blank" rel="noopener">openai.com/index/introducing-gpt-5/</a></article><article class="msg"><time>06.10.2025</time><p>DevDay: 800 млн WAU, 4 млн разработчиков, приложения внутри ChatGPT. <span class="tag tag-self">самоотчёт</span></p><a href="https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/" target="_blank" rel="noopener">techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/</a></article><article class="msg"><time>28.10.2025</time><p>Рекапитализация: OpenAI Foundation и OpenAI Group PBC. Доля фонда ~$130 млрд — слова председателя совета.</p><a href="https://openai.com/index/built-to-benefit-everyone/" target="_blank" rel="noopener">openai.com/index/built-to-benefit-everyone/</a></article></section>
+<section class="year" id="y2026" data-year="2026"><h2>2026</h2><article class="msg"><time>16.01.2026</time><p>ChatGPT Go по миру, $8 в месяц в США. Тарифы: Go $8, Plus $20, Pro $200.</p><a href="https://openai.com/index/introducing-chatgpt-go/" target="_blank" rel="noopener">openai.com/index/introducing-chatgpt-go/</a></article><article class="msg"><time>27.02.2026</time><p>Официально: более 900 млн WAU, более 50 млн потребительских подписчиков, 9 млн платящих бизнес-пользователей. Раунд $110 млрд при $730 млрд pre-money. <span class="tag tag-self">самоотчёт</span></p><a href="https://openai.com/index/scaling-ai-for-everyone/" target="_blank" rel="noopener">openai.com/index/scaling-ai-for-everyone/</a></article><article class="msg"><time>31.03.2026</time><p>Раунд закрыт: $122 млрд committed, $852 млрд post-money. «now generating $2B in revenue per month» — заявление компании. <span class="tag tag-self">самоотчёт</span></p><a href="https://openai.com/index/accelerating-the-next-phase-ai/" target="_blank" rel="noopener">openai.com/index/accelerating-the-next-phase-ai/</a></article><article class="msg"><time>26.04.2026</time><p>Веб и приложения Sora отключены. API Sora — 24.09.2026.</p><a href="https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation" target="_blank" rel="noopener">help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation</a></article><article class="msg"><time>09.07.2026</time><p>ChatGPT Work и бета ChatGPT Sites. Сворачивание Atlas и групповых чатов.</p><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">help.openai.com/en/articles/6825453-chatgpt-release-notes</a></article><article class="msg"><time>03.09.2026</time><p>GPT-6 Astra, по release notes.</p><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">help.openai.com/en/articles/6825453-chatgpt-release-notes</a></article><article class="msg"><time>29.09.2026</time><p>DevDay 2026: «collective 1.2B weekly users». <span class="tag tag-self">самоотчёт</span></p><a href="https://openai.com/index/devday-2026-recap/" target="_blank" rel="noopener">openai.com/index/devday-2026-recap/</a></article><article class="msg"><time>07.10.2026</time><p>GPT-6 и Intelligent UI «для всех»: «more than 1.2 billion people who use ChatGPT each week». <span class="tag tag-self">самоотчёт</span></p><a href="https://openai.com/index/gpt-6-for-everyone/" target="_blank" rel="noopener">openai.com/index/gpt-6-for-everyone/</a></article><article class="msg"><time>23.11.2026</time><p>GPT-6.2 для Plus, Pro, Business и Enterprise.</p><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">help.openai.com/en/articles/6825453-chatgpt-release-notes</a></article></section>
+<h2>Обещания, которые ждали ответа</h2>
+<article class="promise" data-kind="point">
+          <div class="ask"><span class="who">@sama · 30.11.2022</span><p>today we launched ChatGPT</p></div>
+          <div class="reply"><p class="stamp stamp-point">ТОЧКА ОТСЧЁТА</p><p>Старт хроники, не прогноз.</p><a href="https://x.com/sama/status/1598038815599661056" target="_blank" rel="noopener">твит запуска</a></div>
+        </article>
+<article class="promise" data-kind="yes">
+          <div class="ask"><span class="who">@sama · 30.11.2022</span><p>something that goes off and does tasks for you</p></div>
+          <div class="reply"><p class="stamp stamp-yes">СБЫЛОСЬ</p><p>Сбылось как продуктовая линия: Operator (23.01.2025), ChatGPT agent (17.07.2025), ChatGPT Work (09.07.2026).</p><a href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener">Operator</a></div>
+        </article>
+<article class="promise" data-kind="no">
+          <div class="ask"><span class="who">@sama · 30.11.2022</span><p>discovers new knowledge</p></div>
+          <div class="reply"><p class="stamp stamp-no">НЕ ПОДТВЕРЖДЕНО</p><p>deep research (02.02.2025) синтезирует уже опубликованные источники.</p><a href="https://openai.com/index/introducing-deep-research/" target="_blank" rel="noopener">deep research</a></div>
+        </article>
+<article class="promise" data-kind="part">
+          <div class="ask"><span class="who">@sama · 03.12.2022</span><p>trust the exponential</p></div>
+          <div class="reply"><p class="stamp stamp-part">ЧАСТИЧНО</p><p>Рост иллюстрирует тезис. Это риторика, не закон. Полная фраза: «trust the exponential. flat looking backwards, vertical looking forwards».</p><a href="https://x.com/sama/status/1599111626191294464" target="_blank" rel="noopener">твит 03.12.2022</a></div>
+        </article>
+<article class="promise" data-kind="no">
+          <div class="ask"><span class="who">@sama · 03.12.2022</span><p>this is AGI (obviously not close, lol)</p></div>
+          <div class="reply"><p class="stamp stamp-no">НЕ ПОДТВЕРЖДЕНО</p><p>Компания позже говорит о пути к AGI. Достигнут ли он — не подтверждено.</p><a href="https://x.com/sama/status/1599111626191294464" target="_blank" rel="noopener">твит 03.12.2022</a></div>
+        </article>
+<article class="promise" data-kind="self">
+          <div class="ask"><span class="who">@sama · 05.12.2022</span><p>today it crossed 1 million users!</p></div>
+          <div class="reply"><p class="stamp stamp-self">САМООТЧЁТ</p><p>Аудита нет. Цифра стала канонической, компания её не отыгрывала.</p><a href="https://x.com/sama/status/1599668808285028353" target="_blank" rel="noopener">твит 05.12.2022</a></div>
+        </article>
+</div>
+  </div>
+  <div class="scrollcurve" aria-hidden="true">
+    <svg viewBox="0 0 80 420" preserveAspectRatio="none">
+      <path d="M18 400 C 20 320, 24 240, 36 150 S 62 40, 68 12" fill="none" stroke="#00A3B4" stroke-width="4"/>
+      <circle cx="18" cy="400" r="5" fill="#00A3B4"/>
+      <circle cx="68" cy="12" r="5" fill="#00A3B4"/>
+    </svg>
+    <span class="thumb" id="thumb"></span>
+  </div>
+</div>
+<p class="meta">Кривая справа — самоотчёт: 1 млн пользователей 05.12.2022 и более 1,2 млрд недельной аудитории 07.10.2026. Это не отдельный график и не аудит. Переписка и вердикты — внутри окна, их можно прокрутить и без скрипта.</p>
+<div class="years" role="group" aria-label="Год, с которого смотреть переписку">
+  <button type="button" data-year="2022" aria-pressed="true">2022</button>
+  <button type="button" data-year="2023" aria-pressed="false">2023</button>
+  <button type="button" data-year="2024" aria-pressed="false">2024</button>
+  <button type="button" data-year="2025" aria-pressed="false">2025</button>
+  <button type="button" data-year="2026" aria-pressed="false">2026</button>
+</div>
+<section class="study">
+  <h2>Оговорка к цифрам</h2>
+  <p class="caveat">Аудитория, выручка и оценка — заявления OpenAI или Альтмана либо пересказ прессы, не независимый аудит. «Более 50 млн подписчиков» — из сообщения 31.03.2026 и может устареть. Более свежего WAU, чем 07.10.2026, и более свежего числа подписчиков, чем 31.03.2026, в данных нет. 2026 год в источнике сжат.</p>
+  <h2>Что сказано про рост</h2>
+  <ul>
+    <li>1 млн пользователей за 5 дней — 05.12.2022, твит Альтмана, самоотчёт.</li>
+    <li>100 млн WAU — 06.11.2023, DevDay, самоотчёт через вторичный репортаж.</li>
+    <li>Более 300 млн WAU и более 1 млрд сообщений в день — 04.12.2024, DealBook, The Verge.</li>
+    <li>500 млн к концу марта и «on track» 700 млн — 04.08.2025, TechCrunch со слов Nick Turley.</li>
+    <li>800 млн WAU и 4 млн разработчиков — 06.10.2025, DevDay.</li>
+    <li>Более 900 млн WAU и более 50 млн consumer subscribers — 27.02.2026 и ещё 31.03.2026.</li>
+    <li>Более 1,2 млрд — 29.09.2026 и 07.10.2026.</li>
+    <li>Тарифы США: Free, Go $8, Plus $20, Pro $200. Go — 16.01.2026, Plus — с 01.02.2023, Pro — с 05.12.2024.</li>
+    <li>Выручка по заявлению компании на 31.03.2026: $1 млрд за первый год, $1 млрд в квартал к концу 2024, $2 млрд в месяц. Аудированной отчётности в открытом доступе нет.</li>
+    <li>Раунд: $110 млрд при $730 млрд pre-money (27.02.2026); закрыт как $122 млрд committed и $852 млрд post-money (31.03.2026).</li>
+    <li>Stargate: намерение $500 млрд за 4 года и «$100 млрд immediately» — план, не факт потраченного (21.01.2025).</li>
+  </ul>
+  <p>Оценка UBS/Similarweb «100 млн за два месяца» (02.2023) — оценка аналитиков, не цифра OpenAI.</p>
+  <h2>Скептик в ночь запуска</h2>
+  <p>@rkarmani, 30.11.2022, 23:44 UTC (02:44 МСК 01.12.2022). Пост настоящий, сарказм не подтверждён. Точный перевод: «Нравится амбиция и тезис, но при нынешних технологиях я бы сказал, что это пока ваш худший продуктовый концепт». Вирусный русский скриншот («вас ждёт крах», «концепция ChatGPT провальная») искажает текст. <a href="https://x.com/rkarmani/status/1598100583994773504">пост</a></p>
+  <h2>Лента моделей</h2>
+  <p>Только даты из этой хроники. Где даты нет — так и сказано. Grok, DeepSeek R1 и 200 млн WAU (08.2024) не включены: нет источника в брифе.</p>
+  <ul>
+    <li>GPT-3.5 — 30.11.2022</li><li>GPT-4 — 14.03.2023</li><li>GPT-4o — 13.05.2024</li><li>o1 — 12.09.2024</li>
+    <li>o3 — нет данных</li><li>GPT-4.5 — нет данных</li><li>GPT-5 — 07.08.2025</li><li>GPT-5.2 — нет данных</li>
+    <li>GPT-6 — 03.09.2026 Astra по release notes; 07.10.2026 «для всех»</li><li>GPT-6.2 — 23.11.2026</li>
+  </ul>
+  <h2>Источник и оговорки</h2>
+  <p>Карточка исследования закончена 29.11.2026. Сумма Microsoft в январе 2023 только «multi-billion». Урезанные пункты (Sora 09.12.2024, o3/o4-mini 16.04.2025, GPT-5.2 11.12.2025) на ленту не возвращены.</p>
+  <h2>Как это сделано</h2>
+  <p>Страница — одна колонка переписки. Скролл и чип года меняют кожу окна: серый research preview 2022, тёмный агентный чат 2025–2026. Кривая справа — логарифм заявленных чисел от 1 млн до «более 1,2 млрд», с пометкой самоотчёта, не независимый график. Шрифты Onest и JetBrains Mono лежат в папке страницы, лицензия OFL. Скрипт только красит год, двигает маркер и раскрывает уже написанный вердикт. Без скрипта тред и ответы читаются целиком.</p>
+</section>
+</main>
+<script>
+(function(){
+  var thread=document.getElementById("thread");
+  var buttons=document.querySelectorAll(".years button");
+  var live=document.getElementById("year-live");
+  var names={2022:"Окно 2022 года. Серый research preview.",2023:"Окно 2023. Уже продукт, не только превью.",2024:"Окно 2024. Голос, магазин GPT, o1.",2025:"Окно 2025. Агенты и тёмный чат.",2026:"Окно 2026. Больше миллиарда в неделю — по заявлению компании."};
+  function skin(year){
+    thread.setAttribute("data-skin",year);
+    var chat=document.getElementById("chatwin");
+    if(chat) chat.setAttribute("data-skin",year);
+    for(var i=0;i<buttons.length;i++) buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-year")===year?"true":"false");
+    if(live) live.textContent=names[year]||year;
+  }
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].addEventListener("click",function(){
+      var y=this.getAttribute("data-year");
+      skin(y);
+      var el=document.getElementById("y"+y);
+      if(el) el.scrollIntoView({block:"start"});
+    });
+  }
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var replies=document.querySelectorAll(".reply");
+  if(reduce){for(var r=0;r<replies.length;r++) replies[r].classList.add("in");}
+  else if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting) en.target.classList.add("in");});
+    },{threshold:.4});
+    for(var j=0;j<replies.length;j++) io.observe(replies[j]);
+  } else {for(var k=0;k<replies.length;k++) replies[k].classList.add("in");}
+  var thumb=document.getElementById("thumb");
+  var years=document.querySelectorAll(".year");
+  var face=document.querySelector(".chatface");
+  function onScroll(){
+    var max=face.scrollHeight-face.clientHeight;
+    var p=max>0?face.scrollTop/max:0;
+    if(thumb) thumb.style.top=(78-p*70)+"%";
+    var current="2022";
+    var edge=face.getBoundingClientRect().top+48;
+    for(var n=0;n<years.length;n++){
+      var box=years[n].getBoundingClientRect();
+      if(box.top<edge) current=years[n].getAttribute("data-year");
+    }
+    if(thread.getAttribute("data-skin")!==current) skin(current);
+  }
+  if(face) face.addEventListener("scroll",onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
