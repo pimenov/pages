@@ -23,7 +23,11 @@
 [data-theme="dark"]{--desk:#014646;--win:#9A9A9A}
 *{box-sizing:border-box}
 body{margin:0;background:var(--desk);font-family:"PT Sans",sans-serif;color:#000}
-.desk{padding:16px 12px 48px}
+.desk{position:relative;padding:16px 12px 48px;min-height:100vh}
+.wall{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.window,.files{position:relative;z-index:1}
+.cd{width:150px;height:auto;display:block}
+.stack-img{position:absolute;right:8px;bottom:8px;width:90px;height:auto;transform-origin:bottom center}
 .window{max-width:980px;margin:0 auto;background:var(--win);border:2px solid #fff;border-right-color:#404040;border-bottom-color:#404040;box-shadow:2px 2px 0 #000}
 .titlebar{background:var(--title);color:#fff;padding:4px 8px;display:flex;justify-content:space-between;font-weight:700}
 h1{font-family:"Pixelify Sans",sans-serif;font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 12px 0}
@@ -49,6 +53,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #000080;outline-offset:2p
 @media(prefers-reduced-motion:reduce){.stack{transition:none}}
 </style></head><body>
 <div class="desk">
+  <picture>
+    <source media="(max-width: 700px)" srcset="art/win98-wallpaper-mobile.webp">
+    <img class="wall" src="art/win98-wallpaper.webp" srcset="art/win98-wallpaper-1024.webp 1024w, art/win98-wallpaper.webp 2048w" sizes="100vw" alt="Бирюзовые обои рабочего стола">
+  </picture>
   <div class="window">
     <div class="titlebar"><span>Диск выживания.nrg</span><span aria-hidden="true">_ □ ×</span></div>
     <h1>Диск выживания</h1>
@@ -70,7 +78,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #000080;outline-offset:2p
 <div class="folder" draggable="true" tabindex="0" role="button" aria-pressed="false" data-section="7" data-mgb="6600"><span>Программы</span><span>+ 6,6 ГБ</span></div>
 <div class="folder" draggable="true" tabindex="0" role="button" aria-pressed="false" data-section="8" data-mgb="0"><span>Культура</span><span>источника нет</span></div></div>
       </div>
-      <div class="drive" id="drive" tabindex="0" aria-label="Привод"><div class="disc" aria-hidden="true"></div><div class="stack" id="stack"></div><strong id="plus">перетащите папку</strong></div>
+      <div class="drive" id="drive" tabindex="0" aria-label="Привод"><img class="cd" src="art/cd-single-object.webp" alt="Болванка CD-R в приводе"><img class="stack-img" id="stack-img" src="art/cd-stack-object.webp" alt="Стопка болванок" hidden><div class="stack" id="stack" hidden></div><strong id="plus">перетащите папку</strong></div>
     </div>
     <p id="total" aria-live="polite" style="padding:0 10px">Отмечено: 0 ГБ</p>
     <div class="scale"><span>CD 0,7 ГБ</span><span>DVD 4,7 ГБ</span><span>1 ТБ</span></div>
@@ -182,7 +190,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #000080;outline-offset:2p
     cds.textContent=n?("≈ "+(Math.round(blanks*10)/10).toString().replace(".",",")+" болванок CD-R по 0,7 ГБ"):"";
     var pct=Math.min(100,n/1000/1000*100);
     cap.style.width=pct+"%";
-    stack.style.height=Math.max(8,Math.min(160,blanks*1.2))+"px";
+    var img=document.getElementById("stack-img"); if(img){ img.hidden=n<=0; img.style.width=Math.max(48,Math.min(140,40+blanks))+"px"; }
     plus.textContent=n?("+"+fmt(n)):"";
   }
   function toggle(f){

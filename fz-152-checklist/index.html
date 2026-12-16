@@ -20,13 +20,28 @@
 :root{--blue:#0B3A63;--line:#E8F1FA;--cyan:#7FD0FF;--bad:#FF5C5C}
 [data-theme="dark"]{--blue:#071E36;--line:#D5E6F7}
 *{box-sizing:border-box}
-body{margin:0;background:var(--blue);color:var(--line);font-family:Jura,sans-serif}
+body{margin:0;background:var(--blue) url(art/blueprint-grid-bg-1024.webp) center/cover;color:var(--line);font-family:Jura,sans-serif}
+.scene{position:relative;margin:8px 0 18px}
+.cut{margin:8px 0 22px}
+.cut img{width:min(100%,920px);height:auto;display:block}
+.cut figcaption{font-size:.85rem;margin-top:6px}
+.scene .shot{width:100%;height:auto;display:block}
+.on-print{position:absolute;left:1.2%;top:4%;width:21%;color:#E8F1FA}
+.on-print h1{font-size:clamp(1rem,1.8vw,1.45rem);margin:6px 0}
+.on-print .big90{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.on-print .stamp{font-size:.62rem;line-height:1.3}
+.shop-sign{position:absolute;left:36%;top:61%;width:17%;text-align:center;margin:0;font-size:clamp(.9rem,1.6vw,1.3rem);color:#E8F1FA}
+svg[hidden]{display:none !important}
+.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid #E8F1FA;background:rgba(11,58,99,.35);color:#E8F1FA;font-family:"PT Mono",monospace;font-size:.75rem;cursor:pointer;padding:0}
+.pin[aria-pressed="true"]{background:#7FD0FF;color:#062033}
+.tower{position:absolute;right:1%;top:6%;width:16%;height:auto;pointer-events:none}
+.beam{position:absolute;right:10%;top:10%;width:22%;height:28%;background:linear-gradient(115deg,rgba(127,208,255,.45),transparent 70%);clip-path:polygon(88% 8%, 0 55%, 8% 78%, 100% 18%);pointer-events:none}
 .sheet{max-width:1100px;margin:0 auto;padding:16px 14px 64px;background-image:linear-gradient(rgba(127,208,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(127,208,255,.08) 1px,transparent 1px);background-size:28px 28px}
 .stamp{border:2px solid var(--cyan);display:inline-block;padding:6px 10px;letter-spacing:.04em;font-family:"PT Mono",monospace;font-size:.85rem}
 h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1;margin:10px 0}
 .big90{font-family:"PT Mono",monospace;font-size:clamp(4rem,12vw,7rem);line-height:.85;color:var(--cyan);margin:0}
 .big90 small{display:block;font-size:.22em;letter-spacing:.04em;color:var(--line)}
-.layout{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.layout{display:grid;grid-template-columns:1fr .9fr;gap:16px}
 svg{width:100%;height:auto;background:rgba(0,0,0,.15)}
 .flow{stroke:#7FD0FF;stroke-dasharray:3 6;fill:none;stroke-width:2}
 .dot{fill:#7FD0FF}
@@ -46,45 +61,29 @@ a{color:var(--cyan)}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.callouts{grid-template-columns:1fr}}
 </style></head><body>
 <div class="sheet">
-  <p class="stamp" role="note">Справочный разбор на 13.12.2026, не юридическая консультация. Нормы меняются быстро (в 2025–2026 вышло несколько законов): проверьте актуальную редакцию и при необходимости обратитесь к юристу по персональным данным.</p>
-  <h1>152-ФЗ для малого бизнеса</h1>
-  <p class="big90">~90%<small>из ~160 тыс. сайтов — признаки нарушений<br>самоотчёт РКН, 14.08.2026</small></p>
+  <div class="scene">
+        <picture>
+          <source media="(max-width: 700px)" srcset="art/blueprint-scene-mobile.webp">
+          <img class="shot" src="art/blueprint-scene.webp" srcset="art/blueprint-scene-1024.webp 1024w, art/blueprint-scene.webp 2048w" sizes="(max-width: 1100px) 100vw, 1100px" alt="Чертёж магазина «Ромашка»: офис, зал, касса, серверный шкаф и красное окно">
+        </picture>
+        <div class="on-print">
+          <p class="stamp" role="note">Справочный разбор на 13.12.2026, не юридическая консультация. Нормы меняются быстро (в 2025–2026 вышло несколько законов): проверьте актуальную редакцию и при необходимости обратитесь к юристу по персональным данным.</p>
+          <h1>152-ФЗ для малого бизнеса</h1>
+          <p class="big90">~90%<small>из ~160 тыс. сайтов — признаки нарушений, самоотчёт РКН, 14.08.2026</small></p>
+        </div>
+        <p class="shop-sign">Ромашка</p>
+        <button type="button" class="pin" style="left:35.6%;top:30.7%" data-step="1" aria-pressed="false">1</button>
+        <button type="button" class="pin" style="left:64%;top:23.8%" data-step="8" aria-pressed="false">8</button>
+        <button type="button" class="pin" style="left:90%;top:17.7%" data-step="11" aria-pressed="false">11</button>
+        <button type="button" class="pin" style="left:93%;top:85%" data-step="3" aria-pressed="false">3</button>
+        <button type="button" class="pin" style="left:36.9%;top:95%" data-step="6" aria-pressed="false">6</button>
+        <button type="button" class="pin" style="left:61%;top:95%" data-step="7" aria-pressed="false">7</button>
+        <img class="tower" src="art/tower-object.webp" alt="Вышка с камерой автомониторинга РКН" width="280" height="988">
+        <span class="beam" aria-hidden="true"></span>
+      </div>
   <p>Чертёж магазина «Ромашка». Допущение: «иные» персональные данные меньше чем у 100&nbsp;000 клиентов, без спецкатегорий и биометрии, угрозы 3-го типа, 4-й уровень, не КИИ. Иначе меры и штрафы выше.</p>
   <div class="layout">
     <div>
-      <svg viewBox="0 0 760 460" role="img" aria-label="Разрез магазина Ромашка: витрина, зал, касса, офис, серверный шкаф и камера РКН">
-        <path d="M70 90 L380 40 L700 90 L700 400 L70 400 Z" fill="none" stroke="#E8F1FA" stroke-width="2"/>
-        <path d="M70 90 L380 40 L700 90" fill="none" stroke="#7FD0FF" stroke-width="3"/>
-        <text x="300" y="78" fill="#E8F1FA" font-size="22" font-family="Jura,sans-serif">Ромашка</text>
-        <line x1="90" y1="200" x2="680" y2="200" stroke="#7FD0FF" stroke-dasharray="5 4"/>
-        <text x="96" y="130" fill="#7FD0FF" font-size="14">офис</text>
-        <rect x="120" y="118" width="70" height="40" fill="none" stroke="#E8F1FA"/>
-        <rect x="210" y="118" width="90" height="50" fill="none" stroke="#E8F1FA"/>
-        <text x="96" y="230" fill="#7FD0FF" font-size="14">зал</text>
-        <rect x="130" y="240" width="36" height="70" fill="none" stroke="#E8F1FA"/>
-        <rect x="176" y="240" width="36" height="70" fill="none" stroke="#E8F1FA"/>
-        <rect x="222" y="250" width="80" height="36" fill="none" stroke="#E8F1FA"/>
-        <text x="320" y="246" fill="#E8F1FA" font-size="13">касса</text>
-        <rect x="390" y="250" width="70" height="48" fill="none" stroke="#FF5C5C"/>
-        <path class="flow" d="M425 250 C 500 230, 540 180, 600 210"/>
-        <circle class="dot" cx="430" cy="246" r="4"/>
-        <circle class="dot" cx="520" cy="200" r="4"/>
-        <text x="520" y="250" fill="#FF5C5C" font-size="14">серверный шкаф</text>
-        <rect x="530" y="268" width="46" height="90" fill="none" stroke="#FF5C5C"/>
-        <line x1="538" y1="286" x2="568" y2="286" stroke="#7FD0FF"/>
-        <line x1="538" y1="300" x2="568" y2="300" stroke="#7FD0FF"/>
-        <line x1="538" y1="314" x2="568" y2="314" stroke="#FF5C5C"/>
-        <line x1="538" y1="328" x2="568" y2="328" stroke="#7FD0FF"/>
-        <g transform="translate(660,150)">
-          <rect x="0" y="20" width="8" height="70" fill="#E8F1FA"/>
-          <circle cx="4" cy="12" r="14" fill="none" stroke="#E8F1FA" stroke-width="2"/>
-          <path d="M18 8 L70 -20 L78 0 Z" fill="rgba(127,208,255,.25)" stroke="#7FD0FF"/>
-          <text x="-10" y="110" fill="#E8F1FA" font-size="12">камера РКН</text>
-        </g>
-        <rect x="90" y="330" width="40" height="70" fill="none" stroke="#E8F1FA"/>
-        <rect x="150" y="340" width="50" height="60" fill="none" stroke="#E8F1FA"/>
-        <text x="220" y="380" fill="#7FD0FF" font-size="13">витрина</text>
-      </svg>
       <p id="progress-text" aria-live="polite">Отмечено 0 из 16</p>
       <div class="bar" role="progressbar" id="progress" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><span id="progress-fill"></span></div>
       <ol class="callouts" id="steps"><li><button type="button" data-step="1" aria-pressed="false">1. Составить карту данных: какие ПДн собираете (имя, телефон, email, адрес, платежи), откуда, где хранятся, кто имеет дост…</button><p>Норма: ст. 5, 18.1; ПП 1119 п. 5. Сложность: низкая — оценка исследователя. Кто: сам. Цена: 0 ₽.</p></li>
@@ -131,11 +130,15 @@ a{color:var(--cyan)}
 <li><label><input type="checkbox" data-id="18" data-kind="text" data-text="1–3 % выручки, не менее 25 млн ₽ и не более 500 млн ₽. В сумму не входит."> Повторная утечка спецкатегорий или биометрии (ч. 18)</label> <span class="note">1–3 % выручки, не менее 25 млн ₽ и не более 500 млн ₽. В сумму не входит.</span></li></ul>
     </div>
   </div>
+  <figure class="cut">
+    <img src="art/shop-object.webp" alt="Линейный разрез магазина «Ромашка»: зал, касса и серверная на серой подложке" width="1200" height="756" loading="lazy">
+    <figcaption>Линейный разрез того же магазина. Другой ракурс слоя, не второй объект и не источник цифр.</figcaption>
+  </figure>
   <h2>Источник и оговорки</h2>
   <p>152-ФЗ в редакции от 26.07.2026, КоАП ст. 13.11 в редакции до 30.11.2026. Ссылки, открытые 13.12.2026: <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/d996966e22e1320c9de1ab82d9f6be12c3d9d765/">ст. 22</a>, <a href="https://bazanpa.ru/fz-o-persdannyh/glava4/statya18/">ст. 18</a>, <a href="https://bazanpa.ru/fz-o-persdannyh/glava4/statya19/">ст. 19</a>, <a href="https://bazanpa.ru/fz-o-persdannyh/glava2/statya6/">ст. 6</a>, <a href="http://kremlin.ru/acts/bank/52029">156-ФЗ</a>, <a href="http://www.kremlin.ru/acts/bank/53487/print">265-ФЗ</a>, <a href="https://base.garant.ru/70252506/">ПП 1119</a>, <a href="https://meganorm.ru/mega_doc/dop_norm_update_01032025/gost_r_71704-2024_natsionalnyy_standart_rossiyskoy/0/prikaz_fstek_rossii_ot_18_02_2013_N_21_red_ot_14_05_2020_ob.html">приказ ФСТЭК 21</a>. Позиция РКН по согласию при оферте, цена мер 4-го уровня, практика локальных актов для ИП без сотрудников и сайт pd.rkn.gov.ru — нет данных. Хвосты нескольких шагов в брифе обрезаны.</p>
   <p class="stamp" role="note">Справочный разбор на 13.12.2026, не юридическая консультация. Нормы меняются быстро (в 2025–2026 вышло несколько законов): проверьте актуальную редакцию и при необходимости обратитесь к юристу по персональным данным.</p>
   <h2>Как это сделано</h2>
-  <p>Чертёж — свой SVG, не иллюстрация из макета. Выноски чек-листа не равны штрафам: закрыть шаг подготовки и выбрать статью КоАП — разные действия. Линейка логарифмическая от 10 тыс. до 500 млн ₽, чтобы диапазоны разных порядков стояли на одном чертеже. Шрифты Jura и PT Mono локальные, OFL. Отметки шагов хранятся в этом браузере. Без скрипта список шагов и статьи читаются как текст.</p>
+  <p>Чертёж — слой иллюстрации, текст и цифры поверх. Выноски чек-листа не равны штрафам: закрыть шаг подготовки и выбрать статью КоАП — разные действия. Линейка логарифмическая от 10 тыс. до 500 млн ₽, чтобы диапазоны разных порядков стояли на одном чертеже. Шрифты Jura и PT Mono локальные, OFL. Отметки шагов хранятся в этом браузере. Без скрипта список шагов и статьи читаются как текст.</p>
 </div>
 <script>
 (function(){
@@ -146,11 +149,13 @@ a{color:var(--cyan)}
   var text=document.getElementById("progress-text");
   function paint(){
     var n=0; buttons.forEach(function(b){if(b.getAttribute("aria-pressed")==="true") n++;});
+    document.querySelectorAll(".pin").forEach(function(p){var b=document.querySelector('#steps button[data-step="'+p.getAttribute("data-step")+'"]'); p.setAttribute("aria-pressed", b&&b.getAttribute("aria-pressed")==="true"?"true":"false");});
     fill.style.width=(n/16*100)+"%"; bar.setAttribute("aria-valuenow",String(n));
     text.textContent="Отмечено "+n+" из 16";
     try{var ids=[]; buttons.forEach(function(b){if(b.getAttribute("aria-pressed")==="true") ids.push(b.getAttribute("data-step"));}); localStorage.setItem(KEY,ids.join(","));}catch(e){}
   }
   buttons.forEach(function(b){b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true"); paint();});});
+  document.querySelectorAll(".pin").forEach(function(p){p.addEventListener("click",function(){var b=document.querySelector('#steps button[data-step="'+p.getAttribute("data-step")+'"]'); if(b) b.click();});});
   try{var raw=localStorage.getItem(KEY)||""; var set={}; raw.split(",").forEach(function(id){if(id) set[id]=1;}); buttons.forEach(function(b){if(set[b.getAttribute("data-step")]) b.setAttribute("aria-pressed","true");});}catch(e){}
   paint();
   var who="", whoBtns=document.querySelectorAll(".who button"), boxes=document.querySelectorAll("#fines input"), live=document.getElementById("fine-live"), notes=document.getElementById("fine-notes"), ruler=document.getElementById("ruler");
