@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="lab-themes" content="light dark" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Чек-лист из 16 шагов и калькулятор штрафов по КоАП ст. 13.11 на 13.12.2026. Справка, не юридическая консультация." />
+  <title>152-ФЗ для малого бизнеса: чек-лист и штрафы · lab.pimenov.ai</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/lab-chrome/lab-chrome.css" />
+  <script src="/lab-chrome/lab-chrome.js" defer></script>
+  <meta property="og:title" content="152-ФЗ для малого бизнеса: чек-лист и штрафы" />
+  <meta property="og:description" content="Чек-лист из 16 шагов и калькулятор штрафов по КоАП ст. 13.11 на 13.12.2026. Справка, не юридическая консультация." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:url" content="https://lab.pimenov.ai/fz-152-checklist/" />
+  <script>
+(function () {
+  var r = document.documentElement;
+  r.classList.add("js");
+  var t = null;
+  try { t = localStorage.getItem("lab-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = t === "cyberpunk" ? "dark" : "light";
+  r.setAttribute("data-theme", t);
+  r.setAttribute("data-lab-scheme", t === "dark" ? "dark" : "light");
+  r.style.colorScheme = t === "dark" ? "dark" : "light";
+})();
+</script>
+  <style>
+
+:root {
+  --bg: #F6F8FB;
+  --surface: #FFFFFF;
+  --subtle: #F1F5F9;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --text: #0F172A;
+  --muted: #475569;
+  --soft: #64748B;
+  --blue: #3562E6;
+  --blue-soft: rgba(53, 98, 230, 0.10);
+  --green: #047857;
+  --green-bg: #ECFDF5;
+  --green-line: #A7F3D0;
+  --red: #B91C1C;
+  --red-bg: #FEF2F2;
+  --red-line: #FECACA;
+  --amber: #B45309;
+  --amber-bg: #FFFBEB;
+  --amber-line: #FDE68A;
+  --grey: #475569;
+  --grey-bg: #F1F5F9;
+  --grey-line: #E2E8F0;
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+}
+[data-theme="dark"] {
+  --bg: #0B111E;
+  --surface: #121A2B;
+  --subtle: #192338;
+  --line: #24314A;
+  --line-strong: #334566;
+  --text: #F1F5F9;
+  --muted: #94A3B8;
+  --soft: #64748B;
+  --blue: #8AA6F5;
+  --blue-soft: rgba(138, 166, 245, 0.14);
+  --green: #6EE7B7;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --green-line: rgba(110, 231, 183, 0.35);
+  --red: #FCA5A5;
+  --red-bg: rgba(248, 113, 113, 0.12);
+  --red-line: rgba(252, 165, 165, 0.35);
+  --amber: #FCD34D;
+  --amber-bg: rgba(251, 191, 36, 0.14);
+  --amber-line: rgba(252, 211, 77, 0.35);
+  --grey: #CBD5E1;
+  --grey-bg: #1E293B;
+  --grey-line: #334155;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+h2 { font-size: clamp(1.25rem, 2.5vw, 1.55rem); letter-spacing: -0.02em; margin: 36px 0 12px; }
+h3 { font-size: 1.05rem; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+a { color: var(--blue); overflow-wrap: anywhere; }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 68ch; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); margin: 0 0 8px; }
+.card, .panel, .disclaimer, .note, details.stmt, .q-card, .totalbar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.panel { padding: 16px 18px; margin: 0 0 16px; }
+.disclaimer {
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  background: var(--amber-bg);
+  border-color: var(--amber-line);
+}
+.note { padding: 14px 16px; margin: 12px 0; background: var(--subtle); box-shadow: none; }
+.muted { color: var(--muted); }
+.soft { color: var(--soft); font-size: 0.92rem; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.chips label { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+button, .btn {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+}
+button.chip[aria-pressed="true"], button.choice[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+[data-theme="dark"] button.chip[aria-pressed="true"],
+[data-theme="dark"] button.choice[aria-pressed="true"] { color: #0B111E; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge-green { color: var(--green); background: var(--green-bg); border-color: var(--green-line); }
+.badge-red { color: var(--red); background: var(--red-bg); border-color: var(--red-line); }
+.badge-amber { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
+.badge-grey { color: var(--grey); background: var(--grey-bg); border-color: var(--grey-line); }
+.badge-blue { color: var(--blue); background: var(--blue-soft); border-color: transparent; }
+.badge-report { color: var(--muted); background: var(--subtle); border: 1px dashed var(--line-strong); }
+.table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 0 0 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 640px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--subtle); }
+tr:last-child td { border-bottom: 0; }
+tr.is-cheap { background: var(--green-bg); }
+caption { text-align: left; padding: 12px; font-weight: 600; caption-side: top; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+label.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; font-weight: 600; }
+input[type="number"], select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.event { list-style: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.event time { display: block; font-weight: 700; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.ribbon { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.ribbon li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 7rem; }
+.ribbon small { display: block; color: var(--muted); }
+details.stmt { margin: 0 0 10px; padding: 0; }
+details.stmt summary { cursor: pointer; padding: 14px 16px; font-weight: 650; }
+details.stmt .stmt-body { padding: 0 16px 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 8px 0 0; }
+.stats div { background: var(--subtle); border-radius: 12px; padding: 10px 12px; }
+.stats b { display: block; font-size: 1.15rem; }
+.q-card { padding: 16px 18px; margin: 0 0 12px; }
+.answers { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.progress { height: 12px; background: var(--subtle); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.progress > span { display: block; height: 100%; width: 0; background: var(--blue); }
+.step { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.step label { display: flex; gap: 10px; align-items: flex-start; font-weight: 650; }
+.totalbar { position: sticky; top: 56px; z-index: 5; padding: 12px 16px; margin: 0 0 16px; }
+.disk-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.disk-item div { min-width: 0; }
+.disk-item .meta { color: var(--muted); font-size: 0.92rem; }
+.src a { word-break: break-all; }
+ul.clean, ol.clean { margin: 0 0 12px; padding-left: 1.2rem; }
+.missing { border-left: 4px solid var(--grey-line); }
+.quiz-ui, .quiz-score { display: none; }
+.js .quiz-ui { display: block; }
+.js .q-card { display: none; }
+.js .q-card.is-on { display: block; }
+.js #quiz-player .q-reveal { display: none; }
+.js #quiz-player .q-reveal.is-on { display: block; }
+.js #all-answers { display: none; }
+.js #all-answers.is-on { display: block; }
+.js .quiz-score.is-on { display: block; }
+.fine-out { font-size: 1.35rem; font-weight: 750; letter-spacing: -0.02em; }
+@media (max-width: 720px) {
+  main { padding: 20px 16px 48px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  table { min-width: 560px; }
+  .answers button { flex: 1 1 100%; }
+}
+
+  </style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Состояние норм на 13.12.2026</p>
+<h1>152-ФЗ для малого бизнеса: чек-лист и штрафы</h1>
+<div class="disclaimer" role="note"><p>Справочный разбор на 13.12.2026, не юридическая консультация. Нормы меняются быстро (в 2025–2026 вышло несколько законов): проверьте актуальную редакцию и при необходимости обратитесь к юристу по персональным данным.</p></div>
+<p class="lead">Автор вирусного поста прав по существу, но преувеличивает. Обязанности реальны для любого интернет-магазина, включая ИП: уведомление РКН, политика на сайте, отдельное согласие, локализация, защита данных (ПП 1119, приказ ФСТЭК 21), 24/72 часа при утечке. Для малого магазина объём меньше.</p>
+<div class="panel">
+  <p>Допущения этого разбора: магазин собирает «иные» ПДн (ФИО, телефон, email, адрес) менее чем у 100 000 клиентов; нет спецкатегорий и биометрии; угрозы 3-го типа (4-й уровень защищённости); не КИИ и не госсистемы; платёжные данные карт обрабатывает банк или платёжный провайдер. Иначе меры и штрафы выше.</p>
+  <p>На 4-м уровне ПП 1119 п. 13 требует 4 организационных пункта, приказ ФСТЭК 21 — базовые 27 мер из 109. Лицензия ФСТЭК не нужна. ИП не обязан назначать ответственного и издавать локальные акты (ст. 18.1 ч. 1 п. 1–2, ст. 22.1). Специального режима для МСП нет. Общие смягчения: плановые проверки до 2030 г. только для высокого риска (постановление № 372), профвизиты без протоколов.</p>
+  <p>Штрафы по закону велики (3–20 млн ₽ за утечку; оборотные 1–3 % только за повторную). РКН за 1,5 года, по его словам, составил около 40 протоколов на 2,6 млн ₽ и ни одного оборотного (вторичный источник; имя источника в переданных данных не указано). Главный риск — автомониторинг сайтов: признаки нарушений нашли примерно на 90 % из около 160 тыс. проверенных (самоотчёт РКН, 14.08.2026). Типичные нарушения: нет политики или ссылка не работает; форма без галочки согласия или галочка предустановлена; не подано уведомление в РКН; нет законного основания; субъекту не дают информацию.</p>
+</div>
+
+<h2>Чек-лист, 16 шагов</h2>
+<p class="soft">Сложность и колонка «сам / подрядчик» — оценки исследователя. Цены — прайсы подрядчиков, самоотчёт. Группировка исследователя: самому — шаги 1, 2, 4, 6, 8, 9, 13–16; подрядчик по желанию — 10–12. В строке оставлена более подробная пометка из таблицы.</p>
+<div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-valuetext="Отмечено 0 из 16"><span id="progress-fill"></span></div>
+<p id="progress-text" aria-live="polite">Отмечено 0 из 16. Отметки хранятся в этом браузере.</p>
+<ol class="clean" id="steps">
+<li class="step">
+          <label><input type="checkbox" value="1"> <span>1. Составить карту данных: какие ПДн собираете (имя, телефон, email, адрес, платежи), откуда, где хранятся, кто имеет дост…</span></label>
+          <p class="soft">Норма: ст. 5, 18.1; ПП 1119 п. 5. Сложность: низкая (оценка исследователя). Кто: сам. Ориентир по цене: 0 ₽. Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="2"> <span>2. Определить цели обработки, правовое основание для каждой, состав данных, сроки хранения и уничтожения (30 дней после до…</span></label>
+          <p class="soft">Норма: ст. 5, 6, 21. Сложность: средняя (оценка исследователя). Кто: сам, юрист по желанию. Ориентир по цене: в пакете документов 18 600–36 800 ₽. Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="3"> <span>3. Локализация: хранить базы клиентов на серверах в РФ; заменить Google Analytics и иные зарубежные сервисы, собирающие да…</span></label>
+          <p class="soft">Норма: ст. 18 ч. 5; письмо Минцифры 12.05.2025. Сложность: средняя (оценка исследователя). Кто: сам или IT-подрядчик. Ориентир по цене: облако в РФ от примерно 1 000 до 10 0… (хвост обрезан, нет данных). Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="4"> <span>4. Подать уведомление в РКН до начала обработки (если сайт уже работает, подать сейчас)</span></label>
+          <p class="soft">Норма: ст. 22; КоАП 13.11 ч. 10. Сложность: низкая (оценка исследователя). Кто: сам (через Госуслуги). Ориентир по цене: 0 ₽ (ст. 22 ч. 5).</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="5"> <span>5. Если есть передача за рубеж: проверить страну по перечню адекватной защиты и подать уведомление о трансграничной переда…</span></label>
+          <p class="soft">Норма: ст. 12 ч. 3; ФЗ 265-ФЗ. Сложность: средняя (оценка исследователя). Кто: сам или юрист. Ориентир по цене: 0 ₽ госпошлины нет; юрист по прайсу. Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="6"> <span>6. Опубликовать политику обработки ПДн на сайте (доступна с каждой страницы, где собираются данные), соответствующую реаль…</span></label>
+          <p class="soft">Норма: ст. 18.1 ч. 2; КоАП 13.11 ч. 3. Сложность: средняя (оценка исследователя). Кто: шаблон + сам. Ориентир по цене: 0–несколько тыс. ₽. Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="7"> <span>7. Согласия: отдельной формой/чекбоксом, не в оферте и не в пользовательском соглашении; пустая галочка; отдельно для расс…</span></label>
+          <p class="soft">Норма: ст. 9 ч. 1; ФЗ 156-ФЗ с 01.09.2025. Сложность: средняя (оценка исследователя). Кто: сам по шаблону. Ориентир по цене: входит в пакет документов. Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="8"> <span>8. Ответственный за организацию обработки: юрлицо обязано назначить приказом; ИП по закону не обязан, но в уведомлении всё…</span></label>
+          <p class="soft">Норма: ст. 22.1 ч. 1; ст. 22 ч. 3 п. 7.1. Сложность: низкая (оценка исследователя). Кто: сам. Ориентир по цене: 0 ₽. Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="9"> <span>9. Оценка вреда актом по Приказу РКН № 178</span></label>
+          <p class="soft">Норма: ст. 18.1 ч. 1 п. 5; приказ 178. Сложность: низкая (оценка исследователя). Кто: сам (ответственный или комиссия). Ориентир по цене: в пакете.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="10"> <span>10. Определить актуальные угрозы (документ «модель угроз» по методике ФСТЭК 2021 или упрощённый), тип угроз и уровень защищ…</span></label>
+          <p class="soft">Норма: ст. 19 ч. 2 п. 1; ПП 1119 п. 6–8, 12. Сложность: средняя-высокая для новичка (оценка исследователя). Кто: сам по шаблону или подрядчик (самый трудоёмкий шаг). Ориентир по цене: пакет 18 600–36 800 ₽; аудит с внедре… (хвост обрезан, нет данных). Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="11"> <span>11. Меры 4-го уровня: ПП 1119 п. 13 (помещения, носители, список допущенных, СЗИ) и базовые 27 мер приказа 21 (учётные запи…</span></label>
+          <p class="soft">Норма: ПП 1119 п. 13; приказ ФСТЭК 21. Сложность: средняя (оценка исследователя). Кто: сам, если есть админ; иначе IT-подрядчик. Ориентир по цене: зависит от инфраструктуры; точной цен… (хвост обрезан, нет данных). Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="12"> <span>12. Договоры поручения с подрядчиками, обрабатывающими данные: CRM, рассылка, колл-центр, хостинг, аналитика, маркетолог</span></label>
+          <p class="soft">Норма: ст. 6 ч. 3; ПП 1119 п. 3. Сложность: средняя (оценка исследователя). Кто: шаблон + юрист. Ориентир по цене: в пакете или разовая правка юристом.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="13"> <span>13. Регламент реагирования на утечку: кто и как за 24 часа подаёт уведомление, 72 часа на отчёт, кто контакт для РКН</span></label>
+          <p class="soft">Норма: ст. 21 ч. 3.1; ст. 19 ч. 12. Сложность: низкая (оценка исследователя). Кто: сам. Ориентир по цене: в пакете.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="14"> <span>14. Обращения субъектов, отзыв согласия (прекратить и уничтожить в течение 30 дней), уничтожение по достижении цели</span></label>
+          <p class="soft">Норма: ст. 21 ч. 4–5. Сложность: низкая (оценка исследователя). Кто: сам. Ориентир по цене: 0 ₽.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="15"> <span>15. Обучение/ознакомление работников, которые обрабатывают ПДн (для юрлиц обязательная мера ст. 18.1 ч. 1 п. 6); журнал озн…</span></label>
+          <p class="soft">Норма: ст. 18.1 ч. 1 п. 6. Сложность: низкая (оценка исследователя). Кто: сам. Ориентир по цене: 0 ₽. Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+<li class="step">
+          <label><input type="checkbox" value="16"> <span>16. Внутренний контроль раз в год и по проверочному листу РКН № 253; оценка эффективности мер не реже раза в 3 года; при пр…</span></label>
+          <p class="soft">Норма: ст. 18.1 ч. 1 п. 4; приказ ФСТЭК 21 п. 6; приказ РКН № 253. Сложность: низкая (оценка исследователя). Кто: сам. Ориентир по цене: 0 ₽. Хвост формулировки в переданных данных обрезан.</p>
+        </li>
+</ol>
+
+<h2>Калькулятор штрафа</h2>
+<p>КоАП РФ ст. 13.11 (КонсультантПлюс), сверка 13.12.2026. Примечание 1: ИП по ч. 1.1, 8–18 отвечают как юрлица. «Половина минимума для малых предприятий» (ст. 4.1.2) здесь не применяется: она не работает там, где ИП отвечает как юрлицо; для юрлиц по ч. 12–18 применимость не установлена.</p>
+<div class="chips" role="group" aria-label="Кто привлекается">
+  <label><input type="radio" name="who" value="ip"> ИП</label>
+  <label><input type="radio" name="who" value="org"> Юрлицо</label>
+</div>
+<p id="fine-live" aria-live="polite" class="fine-out">Выберите, кто привлекается, и хотя бы одно нарушение.</p>
+<p id="fine-notes" class="soft"></p>
+<ul class="clean" id="fines">
+<li><label><input type="checkbox" data-id="10" data-kind="range" data-ip-min="100000" data-ip-max="300000" data-org-min="100000" data-org-max="300000"> Не подано уведомление в РКН (ч. 10)</label></li>
+<li><label><input type="checkbox" data-id="3" data-kind="range" data-ip-min="10000" data-ip-max="20000" data-org-min="30000" data-org-max="60000"> Нет политики (ч. 3)</label></li>
+<li><label><input type="checkbox" data-id="4" data-kind="range" data-ip-min="20000" data-ip-max="30000" data-org-min="40000" data-org-max="80000"> Не предоставлена информация субъекту (ч. 4)</label></li>
+<li><label><input type="checkbox" data-id="2" data-kind="range" data-ip="none" data-org-min="300000" data-org-max="700000"> Нет согласия, когда оно нужно, или нарушение состава сведений (ч. 2)</label></li>
+<li><label><input type="checkbox" data-id="2.1" data-kind="range" data-ip-min="500000" data-ip-max="1000000" data-org-min="1000000" data-org-max="1500000"> То же, повторно (ч. 2.1)</label></li>
+<li><label><input type="checkbox" data-id="8" data-kind="range" data-ip-min="1000000" data-ip-max="6000000" data-org-min="1000000" data-org-max="6000000"> Нарушение локализации (ч. 8)</label></li>
+<li><label><input type="checkbox" data-id="9" data-kind="range" data-ip-min="6000000" data-ip-max="18000000" data-org-min="6000000" data-org-max="18000000"> То же, повторно (ч. 9)</label></li>
+<li><label><input type="checkbox" data-id="11" data-kind="range" data-ip-min="1000000" data-ip-max="3000000" data-org-min="1000000" data-org-max="3000000"> Не уведомили РКН об инциденте (ч. 11)</label></li>
+<li><label><input type="checkbox" data-id="12" data-kind="range" data-ip-min="3000000" data-ip-max="5000000" data-org-min="3000000" data-org-max="5000000"> Утечка от 1 000 до 10 000 субъектов (ч. 12)</label></li>
+<li><label><input type="checkbox" data-id="13" data-kind="range" data-ip-min="5000000" data-ip-max="10000000" data-org-min="5000000" data-org-max="10000000"> Утечка от 10 000 до 100 000 (ч. 13)</label></li>
+<li><label><input type="checkbox" data-id="14" data-kind="range" data-ip-min="10000000" data-ip-max="15000000" data-org-min="10000000" data-org-max="15000000"> Утечка более 100 000 (ч. 14)</label></li>
+<li><label><input type="checkbox" data-id="16" data-kind="range" data-ip-min="10000000" data-ip-max="15000000" data-org-min="10000000" data-org-max="15000000"> Спецкатегории (ч. 16)</label></li>
+<li><label><input type="checkbox" data-id="17" data-kind="range" data-ip-min="15000000" data-ip-max="20000000" data-org-min="15000000" data-org-max="20000000"> Биометрия (ч. 17)</label></li>
+<li><label><input type="checkbox" data-id="15" data-kind="text" data-text="1–3 % выручки за прошлый год, не менее 20 млн ₽ и не более 500 млн ₽. В сумму не входит."> Повторная утечка (ч. 15)</label></li>
+<li><label><input type="checkbox" data-id="18" data-kind="text" data-text="1–3 % выручки, не менее 25 млн ₽ и не более 500 млн ₽. В сумму не входит."> Повторная утечка спецкатегорий или биометрии (ч. 18)</label></li>
+</ul>
+
+<h2>Шкала из КоАП</h2>
+<div class="table-wrap">
+<table>
+  <caption>Суммы в рублях, как в норме на 13.12.2026. Ссылку на КоАП не ставлю: в переданных данных её нет, указание такое — «КоАП РФ ст. 13.11 (КонсультантПлюс)».</caption>
+  <thead><tr><th>Нарушение</th><th>ИП</th><th>Юрлицо</th><th>Пометка</th></tr></thead>
+  <tbody>
+<tr><td>Не подано уведомление в РКН (ч. 10)</td><td>100000–300000 ₽</td><td>100000–300000 ₽</td><td></td></tr>
+<tr><td>Нет политики (ч. 3)</td><td>10000–20000 ₽</td><td>30000–60000 ₽</td><td></td></tr>
+<tr><td>Не предоставлена информация субъекту (ч. 4)</td><td>20000–30000 ₽</td><td>40000–80000 ₽</td><td></td></tr>
+<tr><td>Нет согласия, когда оно нужно, или нарушение состава сведений (ч. 2)</td><td>для ИП отдельной строки нет</td><td>300000–700000 ₽</td><td>для ИП отдельной строки нет</td></tr>
+<tr><td>То же, повторно (ч. 2.1)</td><td>500000–1000000 ₽</td><td>1000000–1500000 ₽</td><td></td></tr>
+<tr><td>Нарушение локализации (ч. 8)</td><td>1000000–6000000 ₽</td><td>1000000–6000000 ₽</td><td>ИП — как юрлицо (примечание 1 к ст. 13.11)</td></tr>
+<tr><td>То же, повторно (ч. 9)</td><td>6000000–18000000 ₽</td><td>6000000–18000000 ₽</td><td>ИП — как юрлицо</td></tr>
+<tr><td>Не уведомили РКН об инциденте (ч. 11)</td><td>1000000–3000000 ₽</td><td>1000000–3000000 ₽</td><td>ИП — как юрлицо</td></tr>
+<tr><td>Утечка от 1 000 до 10 000 субъектов (ч. 12)</td><td>3000000–5000000 ₽</td><td>3000000–5000000 ₽</td><td>ИП — как юрлицо</td></tr>
+<tr><td>Утечка от 10 000 до 100 000 (ч. 13)</td><td>5000000–10000000 ₽</td><td>5000000–10000000 ₽</td><td>ИП — как юрлицо</td></tr>
+<tr><td>Утечка более 100 000 (ч. 14)</td><td>10000000–15000000 ₽</td><td>10000000–15000000 ₽</td><td>ИП — как юрлицо</td></tr>
+<tr><td>Спецкатегории (ч. 16)</td><td>10000000–15000000 ₽</td><td>10000000–15000000 ₽</td><td>ИП — как юрлицо</td></tr>
+<tr><td>Биометрия (ч. 17)</td><td>15000000–20000000 ₽</td><td>15000000–20000000 ₽</td><td>ИП — как юрлицо</td></tr>
+<tr><td>Повторная утечка (ч. 15)</td><td>1–3 % выручки за прошлый год, не менее 20 млн ₽ и не более 500 млн ₽. В сумму не входит.</td><td>1–3 % выручки за прошлый год, не менее 20 млн ₽ и не более 500 млн ₽. В сумму не входит.</td><td></td></tr>
+<tr><td>Повторная утечка спецкатегорий или биометрии (ч. 18)</td><td>1–3 % выручки, не менее 25 млн ₽ и не более 500 млн ₽. В сумму не входит.</td><td>1–3 % выручки, не менее 25 млн ₽ и не более 500 млн ₽. В сумму не входит.</td><td></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Факты, на которые опирается список</h2>
+<ul class="clean">
+  <li>Уведомление РКН бесплатно, внесение до 30 дней, об изменениях — до 15-го числа следующего месяца (ст. 22 ч. 4–7).</li>
+  <li>Отзыв согласия — прекратить и уничтожить за 30 дней (ст. 21 ч. 4).</li>
+  <li>Согласие отдельным документом с 01.09.2025 (156-ФЗ).</li>
+  <li>Базы граждан РФ — в РФ (ст. 18 ч. 5). Письмо Минцифры 12.05.2025 № П25-44929 — позиция ведомства: Google Analytics считается трансграничной передачей.</li>
+  <li>Первая утечка — фиксированный диапазон по масштабу. Повторная — оборотный штраф, в калькуляторе он текстом и в сумму не входит.</li>
+</ul>
+<p>Ссылки, открытые 13.12.2026: <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/d996966e22e1320c9de1ab82d9f6be12c3d9d765/">152-ФЗ ст. 22</a>, <a href="https://bazanpa.ru/fz-o-persdannyh/glava4/statya18/">ст. 18</a>, <a href="https://bazanpa.ru/fz-o-persdannyh/glava4/statya19/">ст. 19</a>, <a href="https://bazanpa.ru/fz-o-persdannyh/glava2/statya6/">ст. 6</a>, <a href="http://kremlin.ru/acts/bank/52029">156-ФЗ</a>, <a href="http://www.kremlin.ru/acts/bank/53487/print">265-ФЗ</a>, <a href="https://base.garant.ru/70252506/">ПП 1119</a>, <a href="https://meganorm.ru/mega_doc/dop_norm_update_01032025/gost_r_71704-2024_natsionalnyy_standart_rossiyskoy/0/prikaz_fstek_rossii_ot_18_02_2013_N_21_red_ot_14_05_2020_ob.html">приказ ФСТЭК 21</a>.</p>
+
+<h2>Нет данных</h2>
+<ul class="clean">
+  <li>Позиция РКН, нужно ли отдельное согласие при заказе по оферте (после 156-ФЗ не проверено).</li>
+  <li>Цена мер 4-го уровня не подтверждена.</li>
+  <li>Нужны ли ИП без сотрудников локальные акты на практике РКН — по тексту ст. 18.1 нет; практики в переданных данных нет.</li>
+  <li>Проект нового приказа ФСТЭК вместо № 21 на 14.11.2026 — это проект, не действующий акт.</li>
+  <li>pd.rkn.gov.ru не открылся. Подача через Госуслуги подтверждена только вторичными инструкциями.</li>
+  <li>Хвосты нескольких шагов и цен в переданных данных обрезаны — в строках так и помечено.</li>
+</ul>
+
+<div class="disclaimer" role="note"><p>Справочный разбор на 13.12.2026, не юридическая консультация. Нормы меняются быстро (в 2025–2026 вышло несколько законов): проверьте актуальную редакцию и при необходимости обратитесь к юристу по персональным данным.</p></div>
+<h2>Источник и оговорки</h2>
+<div class="panel">
+  <p>152-ФЗ в редакции от 26.07.2026. КоАП ст. 13.11 — в редакции до 30.11.2026. Проверка 13.12.2026. Карточка: <a href="https://app.notion.com/p/4357c7cee8c981b693edec453e52ed71">152-ФЗ для малого бизнеса: требования, штрафы и чек-лист подготовки</a>.</p>
+</div>
+
+</main>
+<script>
+
+(function () {
+  var KEY = "lab-fz152-checks";
+  var boxes = document.querySelectorAll("#steps input[type=checkbox]");
+  var fill = document.getElementById("progress-fill");
+  var text = document.getElementById("progress-text");
+  var bar = document.getElementById("progress");
+  function save() {
+    var ids = [];
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) ids.push(boxes[i].value);
+    try { localStorage.setItem(KEY, ids.join(",")); } catch (e) {}
+    paint(ids.length);
+  }
+  function paint(n) {
+    var pct = (n / 16) * 100;
+    fill.style.width = pct + "%";
+    bar.setAttribute("aria-valuenow", String(n));
+    bar.setAttribute("aria-valuetext", "Отмечено " + n + " из 16");
+    text.textContent = "Отмечено " + n + " из 16. Отметки хранятся в этом браузере.";
+  }
+  function restore() {
+    var raw = "";
+    try { raw = localStorage.getItem(KEY) || ""; } catch (e) {}
+    var set = {};
+    raw.split(",").forEach(function (id) { if (id) set[id] = 1; });
+    var n = 0;
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].checked = !!set[boxes[i].value];
+      if (boxes[i].checked) n += 1;
+    }
+    paint(n);
+  }
+  for (var i = 0; i < boxes.length; i++) boxes[i].addEventListener("change", save);
+  restore();
+
+  function fmtPart(n) {
+    if (n % 1000000 === 0) return { v: n / 1000000, u: "млн" };
+    if (n >= 1000000) {
+      var m = Math.round((n / 1000000) * 10) / 10;
+      return { v: m, u: "млн" };
+    }
+    if (n % 1000 === 0) return { v: n / 1000, u: "тыс." };
+    return { v: n, u: "₽" };
+  }
+  function num(v) {
+    if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
+    return v.toFixed(1).replace(".", ",");
+  }
+  function one(x) {
+    if (x.u === "₽") return num(x.v) + " ₽";
+    return num(x.v) + " " + x.u;
+  }
+  function fmtRange(min, max) {
+    var a = fmtPart(min), b = fmtPart(max);
+    if (a.u === b.u && a.u !== "₽") return num(a.v) + "–" + num(b.v) + " " + a.u + " ₽";
+    return one(a) + " – " + one(b) + " ₽";
+  }
+  var whoInputs = document.querySelectorAll('input[name="who"]');
+  var fineBoxes = document.querySelectorAll("#fines input[type=checkbox]");
+  var live = document.getElementById("fine-live");
+  var notes = document.getElementById("fine-notes");
+  function who() {
+    for (var i = 0; i < whoInputs.length; i++) if (whoInputs[i].checked) return whoInputs[i].value;
+    return "";
+  }
+  function calc() {
+    var person = who();
+    if (!person) {
+      live.textContent = "Выберите, кто привлекается, и хотя бы одно нарушение.";
+      notes.textContent = "";
+      return;
+    }
+    var min = 0, max = 0, any = false;
+    var extra = [];
+    for (var i = 0; i < fineBoxes.length; i++) {
+      var el = fineBoxes[i];
+      if (!el.checked) continue;
+      if (el.getAttribute("data-kind") === "text") {
+        extra.push(el.getAttribute("data-text"));
+        continue;
+      }
+      if (person === "ip" && el.getAttribute("data-ip") === "none") {
+        extra.push("для ИП отдельной строки нет");
+        continue;
+      }
+      var a = Number(el.getAttribute(person === "ip" ? "data-ip-min" : "data-org-min"));
+      var b = Number(el.getAttribute(person === "ip" ? "data-ip-max" : "data-org-max"));
+      min += a;
+      max += b;
+      any = true;
+    }
+    if (!any && !extra.length) {
+      live.textContent = "Отметьте нарушение.";
+      notes.textContent = "";
+      return;
+    }
+    live.textContent = any ? fmtRange(min, max) : "Сумма в рублях не складывается.";
+    notes.textContent = extra.join(" ");
+  }
+  for (var w = 0; w < whoInputs.length; w++) whoInputs[w].addEventListener("change", calc);
+  for (var f = 0; f < fineBoxes.length; f++) fineBoxes[f].addEventListener("change", calc);
+})();
+
+</script>
+</body>
+</html>
