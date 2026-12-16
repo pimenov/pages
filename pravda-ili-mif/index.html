@@ -24,9 +24,10 @@
 body{margin:0;background:#1A120E;color:var(--cream);font-family:"IBM Plex Mono",ui-monospace,monospace}
 .set{max-width:980px;margin:0 auto;padding:18px 14px 48px}
 .radio{background:none;border:0;box-shadow:none;padding:0;position:relative;min-height:0}
+.panel{position:relative}
 .panel-img{width:100%;height:auto;display:block}
-.on-title{position:absolute;left:22%;top:18%;width:56%;text-align:center;margin:0;font-size:clamp(1.2rem,2.6vw,2rem);line-height:1;white-space:nowrap}
-.on-note{position:absolute;left:23%;top:24%;width:54%;text-align:center;margin:0;font-size:.68rem;color:#EFE4C9}
+.on-title{position:absolute;left:22%;top:19%;width:56%;text-align:center;margin:0;font-size:clamp(1.2rem,2.6vw,2rem);line-height:1;white-space:nowrap}
+.on-note{position:absolute;left:23%;top:30%;width:54%;text-align:center;margin:0;font-size:.72rem;color:#EFE4C9}
 .scale{position:absolute;left:22.4%;top:41%;width:55%;height:26%;margin:0;background:transparent;box-shadow:none}
 .zones{opacity:.85}
 .hit-knob{position:absolute;left:79%;top:46%;width:18%;height:34%;background:transparent;border:0;border-radius:50%;cursor:pointer}
@@ -59,16 +60,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .journal a{color:#7A2E16}
 .js #player-static{display:none}
 @media(max-width:700px){
-  .on-title{left:4%;top:20%;width:92%;font-size:1.7rem;white-space:normal}
-  .on-note{left:6%;top:33%;width:88%}
-  .scale{left:5%;top:39%;width:90%;height:14%}
-  .hit-knob{left:62%;top:56%;width:24%;height:21%}
-  .meter-slot{left:58%;top:79%;width:25%;height:16%}
+  .on-title{left:6%;top:20%;width:88%;font-size:1.25rem;white-space:normal}
+  .on-note{left:8%;top:31%;width:84%;font-size:.62rem;color:#EFE4C9}
+  .scale{left:6%;top:38.5%;width:88%;height:12%}
+  .zones span{align-items:flex-end;padding:0 2px 2px;font-size:.68rem}
+  .hit-knob{left:62%;top:56%;width:24%;height:20%}
+  .meter-slot{left:57%;top:79%;width:26%;height:15%}
 }
 @media(prefers-reduced-motion:reduce){.needle{transition:none}}
 </style></head><body>
 <div class="set">
   <section class="radio" aria-label="Приёмник">
+    <div class="panel">
     <picture>
       <source media="(max-width: 700px)" srcset="art/radio-panel-mobile.webp">
       <img class="panel-img" src="art/radio-panel.webp" srcset="art/radio-panel-1024.webp 1024w, art/radio-panel.webp 2048w" sizes="(max-width: 980px) 100vw, 980px" alt="Деревянная панель приёмника: шкала, динамик, тумблер и ручка настройки">
@@ -81,6 +84,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     </div>
     <button type="button" class="hit-knob" id="knob" aria-label="Крутилка настройки"></button>
     <p class="meter-slot" id="score">0 / 12</p>
+    </div>
     <label class="sr">Настройка <input id="dial" type="range" min="0" max="2" step="1" value="1" aria-valuetext="Миф"></label>
     <p id="qtext"></p>
     <div class="row">

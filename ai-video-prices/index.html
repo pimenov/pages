@@ -75,7 +75,7 @@ a{color:#9a6b00}
 .frame{position:relative}
 .stage-bg{width:100%;height:auto;display:block}
 .sign{position:absolute;left:8%;right:8%;top:6%;color:#121212;text-align:center}
-.sign h1{color:#121212;font-size:clamp(1.5rem,3.6vw,2.8rem)}
+.sign h1{color:#121212;font-size:clamp(2.2rem,5.6vw,4.15rem);line-height:.9;letter-spacing:-.03em}
 .fascia{position:absolute;right:5%;top:46%;margin:0;font-family:"Russo One",sans-serif;font-size:clamp(.9rem,1.6vw,1.3rem);color:#121212}
 .stela-art{position:absolute;left:.6%;top:39%;width:11.2%}
 .stela-art img{width:100%;height:auto;display:block}
@@ -92,22 +92,31 @@ a{color:#9a6b00}
 .stela-boards .flap:after{display:none}
 .pumps{position:absolute;inset:0;display:block;pointer-events:none}
 .pump{pointer-events:auto}
-.pump{position:absolute;top:59%;width:10.4%;margin:0;background:none;border:0;box-shadow:none;min-height:0;padding:0;border-radius:0}
-.pump img.obj{width:100%;height:auto;display:block}
+.pump{position:absolute;top:68.5%;width:8%;margin:0;background:none;border:0;box-shadow:none;min-height:0;padding:0;border-radius:0;text-align:center}
+.pump img.obj{display:none}
 .pump .cap,.pump .nozzle,.pump .hose{display:none}
-.pump .globe{position:absolute;left:26%;right:26%;top:5%;height:14%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Russo One",sans-serif;font-size:.48rem;line-height:1.05;color:#111;margin:0;overflow:hidden}
-.pump .screen{position:absolute;left:19%;right:19%;top:30%;height:6.5%;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pump .screen .flap{height:100%;min-width:.4em;font-size:.55rem;background:#111}
-.pump .plate{position:absolute;left:18%;right:18%;top:67%;height:8%;margin:0;text-align:center;font-size:.48rem;line-height:1.05;color:#111;overflow:hidden}
+.pump .globe{position:static;display:block;height:auto;margin:0;font-family:"Russo One",sans-serif;font-size:.68rem;line-height:1.05;color:#fff;text-shadow:0 1px 0 #111}
+.pump .screen{position:static;display:flex;height:auto;margin:2px 0;background:#111;justify-content:center}
+.pump .screen .flap{height:1.15em;min-width:.42em;font-size:.72rem;background:#111;color:#FFCC00}
+.pump .plate{position:static;height:auto;margin:0;text-align:center;font-size:.58rem;line-height:1.1;color:#111;background:rgba(255,255,255,.82)}
 .pump.cheap,.pump.hot{background:none;box-shadow:none}
 .family-float{position:absolute;left:16%;right:18%;top:44%;display:flex;flex-wrap:wrap;gap:4px}
 .under{color:var(--yellow);padding:10px 4px 0}
 @media(max-width:700px){
-  .pumps{position:relative;inset:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#111;padding:8px}
-  .pump{position:relative;top:auto;width:30%}
-  .stela-art{position:relative;left:auto;top:auto;width:70%;margin:8px auto}
-  .fascia,.family-float{position:relative;left:auto;right:auto;top:auto;background:#FFCC00;color:#111}
-  .sign{top:8%}
+  .sign h1{font-size:1.85rem}
+  .family-float{top:47%;left:14%;right:4%}
+  .fascia{top:54%;font-size:.85rem}
+  .stela-art{position:relative;left:auto;top:auto;width:100%;margin:8px 0 0;background:#111;padding:8px 10px}
+  .stela-art img{display:none}
+  .stela-art h2{position:static;color:#FFCC00;font-size:.95rem;margin:0 0 6px}
+  .stela-boards{position:static}
+  .stela-boards .grade{position:static;display:flex;justify-content:space-between;align-items:center;margin:4px 0;color:#FFCC00}
+  .stela-boards b{font-size:.85rem;color:#FFCC00}
+  .stela-boards .flap{font-size:.95rem}
+  .pumps{position:relative;inset:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#111;padding:8px}
+  .pump{position:relative;top:auto;width:31%;background:#1c1c1c;padding:6px 4px}
+  .pump .globe{color:#FFCC00;text-shadow:none;font-size:.72rem}
+  .pump .plate{color:#FFCC00;background:transparent}
 }
 </style>
 </head><body>
@@ -239,10 +248,10 @@ a{color:#9a6b00}
     var html="";
     var show=priced.slice(0,5);
     if(priced.length>5) show[4]=priced[priced.length-1];
-    var slots=["18.6%","32.8%","49.2%","64.5%","79.2%"];
+    var slots=["20.2%","34.4%","50.8%","66.1%","80.8%"];
     var pi=0;
     function shortName(s){return String(s).replace(/\s*\([^)]*\)/g,"").replace(" Model Studio","").replace(" Vertex AI","").replace(" Gemini API","");}
-    function body(inner, cls){var left=slots[Math.min(pi,slots.length-1)]; pi++; return '<article class="'+cls+'" style="left:'+left+'"><img class="obj" src="art/pump-object.webp" alt="" width="606" height="1384">'+inner+'</article>';}
+    function body(inner, cls){var left=slots[Math.min(pi,slots.length-1)]; pi++; return '<article class="'+cls+'" style="left:'+left+'">'+inner+'</article>';}
     show.forEach(function(r){
       var cls="pump"+(r.total===cheap?" cheap":"")+(priced.length>1&&r.total===dear?" hot":"");
       var flag=r.total===cheap?"дешевле":(r.total===dear?"дороже":(r.official?"офиц.":""));

@@ -26,7 +26,7 @@ body{margin:0;background:var(--blue) url(art/blueprint-grid-bg-1024.webp) center
 .cut img{width:min(100%,920px);height:auto;display:block}
 .cut figcaption{font-size:.85rem;margin-top:6px}
 .scene .shot{width:100%;height:auto;display:block}
-.on-print{position:absolute;left:1.2%;top:4%;width:21%;color:#E8F1FA}
+.on-print{position:absolute;left:1.2%;top:4%;width:21%;color:#E8F1FA;z-index:2}
 .on-print h1{font-size:clamp(1rem,1.8vw,1.45rem);margin:6px 0}
 .on-print .big90{font-size:clamp(2.2rem,4.6vw,3.6rem)}
 .on-print .stamp{font-size:.62rem;line-height:1.3}
@@ -58,19 +58,28 @@ a{color:var(--cyan)}
 .fine-list{font-family:"PT Mono",monospace;font-size:.85rem}
 .bar{height:8px;background:rgba(232,241,250,.2);border-radius:99px}
 .bar span{display:block;height:100%;background:var(--cyan);width:0}
+.shot-wrap{position:relative}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.callouts{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .scene{display:flex;flex-direction:column}
+  .on-print{position:relative;left:auto;top:auto;width:auto;margin:0 0 10px;order:-1}
+  .on-print .stamp{display:block;width:100%;font-size:.78rem;line-height:1.35;padding:8px 10px}
+  .on-print h1{font-size:1.5rem}
+  .on-print .big90{font-size:2.8rem}
+}
 </style></head><body>
 <div class="sheet">
   <div class="scene">
-        <picture>
-          <source media="(max-width: 700px)" srcset="art/blueprint-scene-mobile.webp">
-          <img class="shot" src="art/blueprint-scene.webp" srcset="art/blueprint-scene-1024.webp 1024w, art/blueprint-scene.webp 2048w" sizes="(max-width: 1100px) 100vw, 1100px" alt="Чертёж магазина «Ромашка»: офис, зал, касса, серверный шкаф и красное окно">
-        </picture>
         <div class="on-print">
           <p class="stamp" role="note">Справочный разбор на 13.12.2026, не юридическая консультация. Нормы меняются быстро (в 2025–2026 вышло несколько законов): проверьте актуальную редакцию и при необходимости обратитесь к юристу по персональным данным.</p>
           <h1>152-ФЗ для малого бизнеса</h1>
           <p class="big90">~90%<small>из ~160 тыс. сайтов — признаки нарушений, самоотчёт РКН, 14.08.2026</small></p>
         </div>
+        <div class="shot-wrap">
+        <picture>
+          <source media="(max-width: 700px)" srcset="art/blueprint-scene-mobile.webp">
+          <img class="shot" src="art/blueprint-scene.webp" srcset="art/blueprint-scene-1024.webp 1024w, art/blueprint-scene.webp 2048w" sizes="(max-width: 1100px) 100vw, 1100px" alt="Чертёж магазина «Ромашка»: офис, зал, касса, серверный шкаф и красное окно">
+        </picture>
         <p class="shop-sign">Ромашка</p>
         <button type="button" class="pin" style="left:35.6%;top:30.7%" data-step="1" aria-pressed="false">1</button>
         <button type="button" class="pin" style="left:64%;top:23.8%" data-step="8" aria-pressed="false">8</button>
@@ -80,6 +89,7 @@ a{color:var(--cyan)}
         <button type="button" class="pin" style="left:61%;top:95%" data-step="7" aria-pressed="false">7</button>
         <img class="tower" src="art/tower-object.webp" alt="Вышка с камерой автомониторинга РКН" width="280" height="988">
         <span class="beam" aria-hidden="true"></span>
+        </div>
       </div>
   <p>Чертёж магазина «Ромашка». Допущение: «иные» персональные данные меньше чем у 100&nbsp;000 клиентов, без спецкатегорий и биометрии, угрозы 3-го типа, 4-й уровень, не КИИ. Иначе меры и штрафы выше.</p>
   <div class="layout">

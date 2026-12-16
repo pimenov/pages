@@ -39,10 +39,10 @@ main{max-width:1080px;margin:0 auto;padding:8px 18px 80px}
 .chatwin[data-skin="2025"] .chatface,.chatwin[data-skin="2026"] .chatface{color:#F4F4F1}
 .chatwin[data-skin="2025"] .launch,.chatwin[data-skin="2026"] .launch{background:rgba(0,0,0,.45);color:#F4F4F1}
 .chatwin[data-skin="2025"] .bubble,.chatwin[data-skin="2026"] .bubble{background:#121416;color:#F4F4F1}
-.chatface{position:absolute;left:5%;right:8%;top:16%;bottom:8%;color:#1C1E21;display:flex;flex-direction:column;background:transparent;overflow:auto;overscroll-behavior:contain}
+.chatface{position:absolute;left:7%;right:12%;top:18%;bottom:11%;color:#1C1E21;display:flex;flex-direction:column;background:transparent;overflow:auto;overscroll-behavior:contain}
 h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.88;letter-spacing:-.05em;margin:0;font-weight:750}
 .sub{font-size:clamp(1.3rem,3vw,2rem);margin:6px 0 16px}
-.launch{background:#D0D0CC;border-radius:22px;padding:16px;max-width:460px}
+.launch{background:rgba(208,208,204,.38);border-radius:22px;padding:16px;max-width:460px}
 .hero-row{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:end;flex:0 0 auto;min-height:92%}
 [data-theme="dark"] .launch{color:#F4F4F1}
 .who,.meta{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.02em}
@@ -85,6 +85,10 @@ ul{padding-left:1.1rem}
   .chatwin,.hero-row{grid-template-columns:1fr}
   .scrollcurve{min-height:120px;height:120px}
   main{padding:8px 12px 64px}
+  main > .meta{font-size:11px;line-height:1.35}
+  .hero-row{min-height:0}
+  h1{font-size:1.85rem}
+  .sub{font-size:1rem}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
