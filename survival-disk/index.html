@@ -1,862 +1,216 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="lab-themes" content="light dark" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Что скачать из списка @martinvars: ссылки, размеры и сумма отмеченного. Чего в открытых источниках нет — отдельным списком. Проверено 13.12.2026." />
-  <title>Диск выживания: что скачать, пока есть интернет · lab.pimenov.ai</title>
-  <link rel="icon" href="/favicon.ico" sizes="32x32" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/lab-chrome/lab-chrome.css" />
-  <script src="/lab-chrome/lab-chrome.js" defer></script>
-  <meta property="og:title" content="Диск выживания: что скачать, пока есть интернет" />
-  <meta property="og:description" content="Что скачать из списка @martinvars: ссылки, размеры и сумма отмеченного. Чего в открытых источниках нет — отдельным списком. Проверено 13.12.2026." />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ru_RU" />
-  <meta property="og:url" content="https://lab.pimenov.ai/survival-disk/" />
-  <script>
-(function () {
-  var r = document.documentElement;
-  r.classList.add("js");
-  var t = null;
-  try { t = localStorage.getItem("lab-theme"); } catch (e) {}
-  if (t !== "light" && t !== "dark") t = t === "cyberpunk" ? "dark" : "light";
-  r.setAttribute("data-theme", t);
-  r.setAttribute("data-lab-scheme", t === "dark" ? "dark" : "light");
-  r.style.colorScheme = t === "dark" ? "dark" : "light";
-})();
-</script>
-  <style>
-
-:root {
-  --bg: #F6F8FB;
-  --surface: #FFFFFF;
-  --subtle: #F1F5F9;
-  --line: #E2E8F0;
-  --line-strong: #CBD5E1;
-  --text: #0F172A;
-  --muted: #475569;
-  --soft: #64748B;
-  --blue: #3562E6;
-  --blue-soft: rgba(53, 98, 230, 0.10);
-  --green: #047857;
-  --green-bg: #ECFDF5;
-  --green-line: #A7F3D0;
-  --red: #B91C1C;
-  --red-bg: #FEF2F2;
-  --red-line: #FECACA;
-  --amber: #B45309;
-  --amber-bg: #FFFBEB;
-  --amber-line: #FDE68A;
-  --grey: #475569;
-  --grey-bg: #F1F5F9;
-  --grey-line: #E2E8F0;
-  --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-  --radius: 16px;
-}
-[data-theme="dark"] {
-  --bg: #0B111E;
-  --surface: #121A2B;
-  --subtle: #192338;
-  --line: #24314A;
-  --line-strong: #334566;
-  --text: #F1F5F9;
-  --muted: #94A3B8;
-  --soft: #64748B;
-  --blue: #8AA6F5;
-  --blue-soft: rgba(138, 166, 245, 0.14);
-  --green: #6EE7B7;
-  --green-bg: rgba(16, 185, 129, 0.14);
-  --green-line: rgba(110, 231, 183, 0.35);
-  --red: #FCA5A5;
-  --red-bg: rgba(248, 113, 113, 0.12);
-  --red-line: rgba(252, 165, 165, 0.35);
-  --amber: #FCD34D;
-  --amber-bg: rgba(251, 191, 36, 0.14);
-  --amber-line: rgba(252, 211, 77, 0.35);
-  --grey: #CBD5E1;
-  --grey-bg: #1E293B;
-  --grey-line: #334155;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-}
-* { box-sizing: border-box; }
-html { scroll-padding-top: 72px; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
-h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
-h2 { font-size: clamp(1.25rem, 2.5vw, 1.55rem); letter-spacing: -0.02em; margin: 36px 0 12px; }
-h3 { font-size: 1.05rem; margin: 0 0 8px; }
-p { margin: 0 0 12px; }
-a { color: var(--blue); overflow-wrap: anywhere; }
-.lead { font-size: 1.05rem; color: var(--muted); max-width: 68ch; }
-.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); margin: 0 0 8px; }
-.card, .panel, .disclaimer, .note, details.stmt, .q-card, .totalbar {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-.panel { padding: 16px 18px; margin: 0 0 16px; }
-.disclaimer {
-  padding: 14px 16px;
-  margin: 0 0 16px;
-  background: var(--amber-bg);
-  border-color: var(--amber-line);
-}
-.note { padding: 14px 16px; margin: 12px 0; background: var(--subtle); box-shadow: none; }
-.muted { color: var(--muted); }
-.soft { color: var(--soft); font-size: 0.92rem; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
-.chips label { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-button, .btn {
-  font: inherit;
-  cursor: pointer;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--text);
-  padding: 8px 14px;
-}
-button.chip[aria-pressed="true"], button.choice[aria-pressed="true"] {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
-}
-[data-theme="dark"] button.chip[aria-pressed="true"],
-[data-theme="dark"] button.choice[aria-pressed="true"] { color: #0B111E; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
-.badge {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-.badge-green { color: var(--green); background: var(--green-bg); border-color: var(--green-line); }
-.badge-red { color: var(--red); background: var(--red-bg); border-color: var(--red-line); }
-.badge-amber { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
-.badge-grey { color: var(--grey); background: var(--grey-bg); border-color: var(--grey-line); }
-.badge-blue { color: var(--blue); background: var(--blue-soft); border-color: transparent; }
-.badge-report { color: var(--muted); background: var(--subtle); border: 1px dashed var(--line-strong); }
-.table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 0 0 16px; }
-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 640px; }
-th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-th { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--subtle); }
-tr:last-child td { border-bottom: 0; }
-tr.is-cheap { background: var(--green-bg); }
-caption { text-align: left; padding: 12px; font-weight: 600; caption-side: top; }
-.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
-label.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; font-weight: 600; }
-input[type="number"], select {
-  font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  padding: 8px 10px;
-}
-.event { list-style: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.event time { display: block; font-weight: 700; }
-.timeline { list-style: none; margin: 0; padding: 0; }
-.ribbon { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.ribbon li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 7rem; }
-.ribbon small { display: block; color: var(--muted); }
-details.stmt { margin: 0 0 10px; padding: 0; }
-details.stmt summary { cursor: pointer; padding: 14px 16px; font-weight: 650; }
-details.stmt .stmt-body { padding: 0 16px 14px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 8px 0 0; }
-.stats div { background: var(--subtle); border-radius: 12px; padding: 10px 12px; }
-.stats b { display: block; font-size: 1.15rem; }
-.q-card { padding: 16px 18px; margin: 0 0 12px; }
-.answers { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-.progress { height: 12px; background: var(--subtle); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
-.progress > span { display: block; height: 100%; width: 0; background: var(--blue); }
-.step { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.step label { display: flex; gap: 10px; align-items: flex-start; font-weight: 650; }
-.totalbar { position: sticky; top: 56px; z-index: 5; padding: 12px 16px; margin: 0 0 16px; }
-.disk-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.disk-item div { min-width: 0; }
-.disk-item .meta { color: var(--muted); font-size: 0.92rem; }
-.src a { word-break: break-all; }
-ul.clean, ol.clean { margin: 0 0 12px; padding-left: 1.2rem; }
-.missing { border-left: 4px solid var(--grey-line); }
-.quiz-ui, .quiz-score { display: none; }
-.js .quiz-ui { display: block; }
-.js .q-card { display: none; }
-.js .q-card.is-on { display: block; }
-.js #quiz-player .q-reveal { display: none; }
-.js #quiz-player .q-reveal.is-on { display: block; }
-.js #all-answers { display: none; }
-.js #all-answers.is-on { display: block; }
-.js .quiz-score.is-on { display: block; }
-.fine-out { font-size: 1.35rem; font-weight: 750; letter-spacing: -0.02em; }
-@media (max-width: 720px) {
-  main { padding: 20px 16px 48px; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  table { min-width: 560px; }
-  .answers button { flex: 1 1 100%; }
-}
-
-  </style>
-</head>
-<body>
-<main>
-
-<p class="kicker">Ссылки проверены 13.12.2026 · всё из списка бесплатно</p>
-<h1>Диск выживания: что скачать, пока есть интернет</h1>
-<p class="lead">Материалы из восьми пунктов @martinvars (11.12.2026). ГБ здесь — 10<sup>9</sup> байт. В листинге Kiwix буква G — гибибайты, там чуть меньше. Отмеченные строки с размером складываются. Строки без размера, с пометкой «размер на странице» и n/a в сумму не входят.</p>
-<div class="note">
-  <p>В разборе: всё целиком ≈ 1,2 ТБ (без Grokipedia); без Stack Overflow и Гутенберга ≈ 800 ГБ; п. 1 ≈ 647 ГБ. Автор уложился в 1,6 ТБ другими файлами — цифры не совпадут. Набор больше 1 ТБ качается днями: начинать с лёгких вариантов.</p>
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="lab-themes" content="light dark">
+<meta name="description" content="Окно прожигалки: что скачать из списка @martinvars, пока есть интернет. Размеры проверены 13.12.2026. Пункт 8 без источника.">
+<title>Диск выживания · lab.pimenov.ai</title>
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://lab.pimenov.ai/survival-disk/">
+<meta property="og:title" content="Диск выживания"><meta property="og:description" content="Что скачать, пока есть интернет. Восемь папок, одна без источника.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:url" content="https://lab.pimenov.ai/survival-disk/">
+<meta property="og:image" content="https://lab.pimenov.ai/survival-disk/og.jpg">
+<link rel="stylesheet" href="/lab-chrome/lab-chrome.css"><script src="/lab-chrome/lab-chrome.js" defer></script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");var t=null;try{t=localStorage.getItem("lab-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=t==="cyberpunk"?"dark":"light";r.setAttribute("data-theme",t);r.setAttribute("data-lab-scheme",t==="dark"?"dark":"light");r.style.colorScheme=t==="dark"?"dark":"light";})();</script>
+<style>
+@font-face{font-family:"Pixelify Sans";font-weight:400;font-display:swap;src:url(fonts/pixel-cyrillic-400.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Pixelify Sans";font-weight:400;font-display:swap;src:url(fonts/pixel-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"PT Sans";font-weight:400;font-display:swap;src:url(fonts/ptsans-cyrillic-400.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"PT Sans";font-weight:400;font-display:swap;src:url(fonts/ptsans-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"PT Sans";font-weight:700;font-display:swap;src:url(fonts/ptsans-cyrillic-700.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"PT Sans";font-weight:700;font-display:swap;src:url(fonts/ptsans-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"PT Mono";font-weight:400;font-display:swap;src:url(fonts/ptmono-cyrillic-400.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"PT Mono";font-weight:400;font-display:swap;src:url(fonts/ptmono-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--desk:#008080;--win:#C0C0C0;--title:#000080;--paper:#fff;--bad:#E01B1B}
+[data-theme="dark"]{--desk:#014646;--win:#9A9A9A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:"PT Sans",sans-serif;color:#000}
+.desk{padding:16px 12px 48px}
+.window{max-width:980px;margin:0 auto;background:var(--win);border:2px solid #fff;border-right-color:#404040;border-bottom-color:#404040;box-shadow:2px 2px 0 #000}
+.titlebar{background:var(--title);color:#fff;padding:4px 8px;display:flex;justify-content:space-between;font-weight:700}
+h1{font-family:"Pixelify Sans",sans-serif;font-size:clamp(1.8rem,5vw,2.6rem);margin:8px 12px 0}
+.sub{margin:0 12px 8px}
+.body{display:grid;grid-template-columns:1fr 240px;gap:10px;padding:10px}
+.folders{background:#fff;border:2px solid #808080;border-right-color:#fff;border-bottom-color:#fff;min-height:280px}
+.folder{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-bottom:1px solid #ddd;cursor:grab}
+.folder[aria-pressed="true"]{background:#000080;color:#fff}
+.drive{border:2px dashed #000080;min-height:220px;background:radial-gradient(circle at 50% 45%,#F4E7A1,#7FC8A9 45%,#d9c45a 70%,#888);display:flex;align-items:flex-end;justify-content:center;padding:8px;text-align:center}
+.stack{width:70px;background:linear-gradient(#F4E7A1,#7FC8A9,#d9c45a);border:2px solid #333;align-self:flex-end}
+.scale{display:flex;justify-content:space-between;font-family:"PT Mono",monospace;font-size:12px;padding:6px 10px}
+.bar{height:14px;margin:0 10px 10px;background:#fff;border:2px inset #808080}
+.bar span{display:block;height:100%;background:#000080;width:0}
+button{font-family:"PT Sans",sans-serif;background:var(--win);border:2px solid #fff;border-right-color:#404040;border-bottom-color:#404040;padding:4px 8px;cursor:pointer}
+button[aria-pressed="true"]{border-color:#404040;border-right-color:#fff;border-bottom-color:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid #000080;outline-offset:2px}
+.dialog{background:#C0C0C0;border:2px solid #fff;border-right-color:#404040;border-bottom-color:#404040;padding:8px;margin:8px}
+.files{background:#fff;margin:12px;padding:10px;max-width:980px;margin-left:auto;margin-right:auto}
+.files a{word-break:break-all}
+@media(max-width:800px){.body{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.stack{transition:none}}
+</style></head><body>
+<div class="desk">
+  <div class="window">
+    <div class="titlebar"><span>Диск выживания.nrg</span><span aria-hidden="true">_ □ ×</span></div>
+    <h1>Диск выживания</h1>
+    <p class="sub">Что скачать, пока есть интернет. ГБ = 10⁹ байт. В листинге Kiwix «G» — гибибайты, там чуть меньше.</p>
+    <div class="body">
+      <div>
+        <div class="row" style="padding:0 0 8px">
+          <button type="button" id="preset-min">Минимум</button>
+          <button type="button" id="preset-all">Всё</button>
+          <button type="button" id="preset-clear">Снять</button>
+          <button type="button" id="put">Положить выбранную папку</button>
+        </div>
+        <div class="folders" id="folders"><div class="folder" draggable="true" tabindex="0" role="button" aria-pressed="false" data-section="1" data-mgb="646740"><span>Энциклопедии</span><span>+ 646,74 ГБ</span></div>
+<div class="folder" draggable="true" tabindex="0" role="button" aria-pressed="false" data-section="2" data-mgb="14148"><span>Медицина</span><span>+ 14,15 ГБ</span></div>
+<div class="folder" draggable="true" tabindex="0" role="button" aria-pressed="false" data-section="3" data-mgb="15267"><span>Ремонт</span><span>+ 15,27 ГБ</span></div>
+<div class="folder" draggable="true" tabindex="0" role="button" aria-pressed="false" data-section="4" data-mgb="204815"><span>Образование</span><span>+ 204,81 ГБ</span></div>
+<div class="folder" draggable="true" tabindex="0" role="button" aria-pressed="false" data-section="5" data-mgb="100940"><span>Карты</span><span>+ 100,94 ГБ</span></div>
+<div class="folder" draggable="true" tabindex="0" role="button" aria-pressed="false" data-section="6" data-mgb="66000"><span>Модели ИИ</span><span>+ 66,0 ГБ</span></div>
+<div class="folder" draggable="true" tabindex="0" role="button" aria-pressed="false" data-section="7" data-mgb="6600"><span>Программы</span><span>+ 6,6 ГБ</span></div>
+<div class="folder" draggable="true" tabindex="0" role="button" aria-pressed="false" data-section="8" data-mgb="0"><span>Культура</span><span>источника нет</span></div></div>
+      </div>
+      <div class="drive" id="drive" tabindex="0" aria-label="Привод">Перетащите папку или нажмите «Положить»<div class="stack" id="stack"></div><strong id="plus"></strong></div>
+    </div>
+    <p id="total" aria-live="polite" style="padding:0 10px">Отмечено: 0 ГБ</p>
+    <div class="scale"><span>CD 0,7 ГБ</span><span>DVD 4,7 ГБ</span><span>1 ТБ</span></div>
+    <div class="bar" aria-hidden="true"><span id="capacity"></span></div>
+    <p id="cds" style="padding:0 10px;font-family:PT Mono,monospace"></p>
+    <button type="button" id="burn">Записать</button>
+    <div class="dialog" id="error" hidden>
+      <strong>Ошибки записи</strong>
+      <p>Не найдено: 1 из 8 разделов. Пункт 8, культура, автор источников не назвал.</p>
+      <button type="button" id="error-ok">ОК</button>
+    </div>
+  </div>
+  <article class="files" id="files">
+    <h2>Журнал файлов</h2>
+    <p>В разборе всё целиком ≈ 1,2 ТБ без Grokipedia; без Stack Overflow и Гутенберга ≈ 800 ГБ; пункт 1 ≈ 647 ГБ. У автора пункт 1 — 805 ГБ, он уложился в 1,6 ТБ другими файлами, цифры не совпадут. Пресет «Минимум» — однозначные размеры не больше 1 ГБ, порог задан здесь, в посте его нет. «Всё» не включает размеры «на выбор».</p>
+    <ul><li><strong>Википедия, испанский (maxi, с картинками)</strong> — 36,5 ГБ. <a href="https://download.kiwix.org/zim/wikipedia/wikipedia_es_all_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_es_all_maxi_2026-10.zim</a> Полная Википедия с иллюстрациями. Хвост строки про лицензию в исходных данных обрезан.</li>
+<li><strong>Википедия, английский (maxi)</strong> — 127,4 ГБ. <a href="https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-08.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-08.zim</a> </li>
+<li><strong>Википедия, португальский (maxi)</strong> — 20,6 ГБ. <a href="https://download.kiwix.org/zim/wikipedia/wikipedia_pt_all_maxi_2026-05.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_pt_all_maxi_2026-05.zim</a> </li>
+<li><strong>Википедия, французский (maxi)</strong> — 55,4 ГБ. <a href="https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_maxi_2026-05.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_maxi_2026-05.zim</a> </li>
+<li><strong>Википедия, немецкий (maxi)</strong> — 50,2 ГБ. <a href="https://download.kiwix.org/zim/wikipedia/wikipedia_de_all_maxi_2026-12.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_de_all_maxi_2026-12.zim</a> </li>
+<li><strong>Викисловарь, английский (без картинок)</strong> — 14,8 ГБ. <a href="https://download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-11.zim</a> </li>
+<li><strong>Викисловарь, испанский (без картинок)</strong> — 0,66 ГБ. <a href="https://download.kiwix.org/zim/wiktionary/wiktionary_es_all_nopic_2026-09.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wiktionary/wiktionary_es_all_nopic_2026-09.zim</a> </li>
+<li><strong>Викиучебники, английский</strong> — 4,7 ГБ. <a href="https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_maxi_2026-10.zim</a> </li>
+<li><strong>Викиучебники, испанский</strong> — 0,28 ГБ. <a href="https://download.kiwix.org/zim/wikibooks/wikibooks_es_all_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikibooks/wikibooks_es_all_maxi_2026-10.zim</a> </li>
+<li><strong>Stack Overflow, полностью (английский)</strong> — 114,9 ГБ. <a href="https://download.kiwix.org/zim/stack_exchange/stackoverflow.com_en_all_2026-07.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/stack_exchange/stackoverflow.com_en_all_2026-07.zim</a> Вопросы и ответы по программированию. Хвост строки про лицензию обрезан.</li>
+<li><strong>Проект Гутенберг, английские книги</strong> — 221,3 ГБ. <a href="https://download.kiwix.org/zim/gutenberg/gutenberg_en_all_2025-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/gutenberg/gutenberg_en_all_2025-11.zim</a> </li>
+<li><strong>Grokipedia</strong> — n/a. Ссылки нет Официального скачивания нет.</li>
+<li><strong>Медицинская Википедия, английский</strong> — 1,9 ГБ. <a href="https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim</a> </li>
+<li><strong>Медицинская Википедия, испанский</strong> — 0,47 ГБ. <a href="https://download.kiwix.org/zim/wikipedia/wikipedia_es_medicine_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_es_medicine_maxi_2026-10.zim</a> </li>
+<li><strong>Медицинская Википедия, португальский</strong> — 0,29 ГБ. <a href="https://download.kiwix.org/zim/wikipedia/wikipedia_pt_medicine_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_pt_medicine_maxi_2026-10.zim</a> </li>
+<li><strong>Медицинская Википедия, французский</strong> — 0,86 ГБ. <a href="https://download.kiwix.org/zim/wikipedia/wikipedia_fr_medicine_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_fr_medicine_maxi_2026-10.zim</a> </li>
+<li><strong>MDWiki</strong> — 2,3 ГБ. <a href="https://download.kiwix.org/zim/other/mdwiki_en_all_maxi_2025-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/mdwiki_en_all_maxi_2025-11.zim</a> </li>
+<li><strong>NHS: справочник лекарств</strong> — 15 МБ. <a href="https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim</a> </li>
+<li><strong>CDC</strong> — 178 МБ. <a href="https://download.kiwix.org/zim/zimit/wwwnc.cdc.gov_en_all_2024-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/wwwnc.cdc.gov_en_all_2024-11.zim</a> </li>
+<li><strong>Военная медицина (учебники)</strong> — 65 МБ. <a href="https://download.kiwix.org/zim/zimit/irp.fas.org_en_military-medicine_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/irp.fas.org_en_military-medicine_2026-10.zim</a> </li>
+<li><strong>Военная медицина, институт Бордена</strong> — 6,1 ГБ. <a href="https://download.kiwix.org/zim/zimit/medcoe.army.mil_en_borden_2026-12c.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/medcoe.army.mil_en_borden_2026-12c.zim</a> </li>
+<li><strong>Первая помощь и медицина (zimgit)</strong> — 70 МБ. <a href="https://download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim</a> </li>
+<li><strong>MedlinePlus (на выбор)</strong> — 1,9 ГБ. <a href="https://download.kiwix.org/zim/zimit/medlineplus.gov_en_all_2025-01.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/medlineplus.gov_en_all_2025-01.zim</a> </li>
+<li><strong>iFixit, английский</strong> — 3,6 ГБ. <a href="https://download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim</a> </li>
+<li><strong>Армейские уставы и наставления США</strong> — 8,2 ГБ. <a href="https://download.kiwix.org/zim/zimit/armypubs_en_all_2024-12.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/armypubs_en_all_2024-12.zim</a> </li>
+<li><strong>Ready.gov (ЧС в США)</strong> — 2,1 ГБ. <a href="https://download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim</a> </li>
+<li><strong>Вода</strong> — 21 МБ. <a href="https://download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim</a> </li>
+<li><strong>После катастрофы</strong> — 645 МБ. <a href="https://download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim</a> </li>
+<li><strong>Солнечная энергия, Low-tech Magazine</strong> — 701 МБ. <a href="https://download.kiwix.org/zim/zimit/solar.lowtechmagazine.com_mul_all_2025-01.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/solar.lowtechmagazine.com_mul_all_2025-01.zim</a> </li>
+<li><strong>Энергия и устойчивые технологии, вариант 0,8 ГБ</strong> — 0,8 ГБ. <a href="https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim</a> В источнике одна ссылка и два размера: «0,8 и 0,58 ГБ», «на выбор». Это не два разных подтверждённых URL. В пресет «Всё» не входит.</li>
+<li><strong>Энергия и устойчивые технологии, вариант 0,58 ГБ</strong> — 0,58 ГБ. <a href="https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim</a> Та же ссылка, второй размер из пары «на выбор».</li>
+<li><strong>Khan Academy, английский, полностью</strong> — 180,0 ГБ (168 ГиБ). <a href="https://download.kiwix.org/zim/other/khanacademy_en_all_2023-03.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/khanacademy_en_all_2023-03.zim</a> </li>
+<li><strong>Crash Course</strong> — 24,7 ГБ. <a href="https://download.kiwix.org/zim/other/crashcourse_en_all_2026-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/crashcourse_en_all_2026-11.zim</a> </li>
+<li><strong>MIT OpenCourseWare, каталог курсов</strong> — зависит от курса. <a href="https://ocw.mit.edu/courses/" target="_blank" rel="noopener">https://ocw.mit.edu/courses/</a> 25 конкретных курсов не названы.</li>
+<li><strong>OpenStax</strong> — по книге. <a href="https://openstax.org/subjects" target="_blank" rel="noopener">https://openstax.org/subjects</a> </li>
+<li><strong>LibreTexts, подтверждён только bio</strong> — 17,3 ГБ вместе — в сумму не входит. <a href="https://download.kiwix.org/zim/libretexts/libretexts.org_en_bio_2025-01.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/libretexts/libretexts.org_en_bio_2025-01.zim</a> 13 областей: bio, biz, chem, eng, geo, human, k12, math, med, phys, socialsci, stats, workforce. Подтверждено имя только libretexts.org_en_bio_2025-01.zim. Размер одного bio-файла: нет данных. 17,3 ГБ — цифра «вместе», её не прибавляю к одной ссылке.</li>
+<li><strong>PhET, симуляции</strong> — 0,115 ГБ. <a href="https://download.kiwix.org/zim/phet/phet_en_all_2026-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/phet/phet_en_all_2026-11.zim</a> </li>
+<li><strong>«Почти 300 книг по чистой математике»</strong> — n/a. Ссылки нет Не найдено.</li>
+<li><strong>Карта мира OpenStreetMap</strong> — 96,3 ГБ (файл от 07.12.2026). <a href="https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf" target="_blank" rel="noopener">https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf</a> PBF, лицензия ODbL.</li>
+<li><strong>Южная Америка</strong> — 4,2 ГБ. <a href="https://download.geofabrik.de/south-america-latest.osm.pbf" target="_blank" rel="noopener">https://download.geofabrik.de/south-america-latest.osm.pbf</a> </li>
+<li><strong>Аргентина</strong> — 0,44 ГБ. <a href="https://download.geofabrik.de/south-america/argentina-latest.osm.pbf" target="_blank" rel="noopener">https://download.geofabrik.de/south-america/argentina-latest.osm.pbf</a> </li>
+<li><strong>Провинции Аргентины</strong> — n/a. Ссылки нет На Geofabrik отдельных выгрузок по провинциям нет.</li>
+<li><strong>Llama 3.3 70B</strong> — 43 ГБ. <a href="https://ollama.com/library/llama3.3" target="_blank" rel="noopener">https://ollama.com/library/llama3.3</a> HF meta-llama/Llama-3.3-70B-Instruct (ручное одобрение Meta). Llama 3.3 Community License. URL карточки HF в переданных данных нет.</li>
+<li><strong>Qwen 3, размер 32b</strong> — 20 ГБ. <a href="https://ollama.com/library/qwen3" target="_blank" rel="noopener">https://ollama.com/library/qwen3</a> Диапазон в источнике: от 0,5 ГБ (0.6b) до 142 ГБ (235b). В сумму можно добавить только названные 20 ГБ за 32b. Apache 2.0. В пресет «Всё» не входит: это один из размеров, не единственный файл строки.</li>
+<li><strong>Gemma 4, e2b</strong> — 4,6 ГБ. <a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">https://ollama.com/library/gemma4</a> На выбор. Apache 2.0. В пресет «Всё» не входит.</li>
+<li><strong>Gemma 4, 12b</strong> — 7,7 ГБ. <a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">https://ollama.com/library/gemma4</a> На выбор. Apache 2.0.</li>
+<li><strong>Gemma 4, 26b</strong> — 16 ГБ. <a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">https://ollama.com/library/gemma4</a> На выбор. Apache 2.0.</li>
+<li><strong>Gemma 4, 31b</strong> — 19 ГБ. <a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">https://ollama.com/library/gemma4</a> На выбор. Apache 2.0.</li>
+<li><strong>Mistral (7B)</strong> — 4,4 ГБ. <a href="https://ollama.com/library/mistral" target="_blank" rel="noopener">https://ollama.com/library/mistral</a> Apache 2.0. Какая именно модель у автора — не сказано.</li>
+<li><strong>DeepSeek, 7b</strong> — 4,7 ГБ. <a href="https://ollama.com/library/deepseek-r1" target="_blank" rel="noopener">https://ollama.com/library/deepseek-r1</a> На выбор. MIT. Версия у автора неизвестна. В пресет «Всё» не входит.</li>
+<li><strong>DeepSeek, 70b</strong> — 43 ГБ. <a href="https://ollama.com/library/deepseek-r1" target="_blank" rel="noopener">https://ollama.com/library/deepseek-r1</a> На выбор. MIT.</li>
+<li><strong>DeepSeek, 671b</strong> — 404 ГБ. <a href="https://ollama.com/library/deepseek-r1" target="_blank" rel="noopener">https://ollama.com/library/deepseek-r1</a> На выбор. MIT.</li>
+<li><strong>MedGemma, 4b</strong> — 3,3 ГБ. <a href="https://ollama.com/library/medgemma" target="_blank" rel="noopener">https://ollama.com/library/medgemma</a> На выбор. Нужно принять условия на Hugging Face (доступ автоматический). Не для клинических решений без проверки.</li>
+<li><strong>MedGemma, 27b</strong> — 17 ГБ. <a href="https://ollama.com/library/medgemma" target="_blank" rel="noopener">https://ollama.com/library/medgemma</a> На выбор.</li>
+<li><strong>Whisper</strong> — размер не указан. <a href="https://huggingface.co/openai/whisper-large-v3" target="_blank" rel="noopener">https://huggingface.co/openai/whisper-large-v3</a> В Ollama нет. Apache 2.0 / MIT. Размер: нет данных.</li>
+<li><strong>Piper, все голоса</strong> — ≈ 18,6 ГБ. <a href="https://huggingface.co/rhasspy/piper-voices" target="_blank" rel="noopener">https://huggingface.co/rhasspy/piper-voices</a> На голос 2 файла: .onnx и .onnx.json. В сумму берётся указанные ≈ 18,6 ГБ. Лицензию голоса уточнять.</li>
+<li><strong>Kiwix (читалка ZIM)</strong> — ≈ 0,1 ГБ. <a href="https://get.kiwix.org/en/solutions/applications/kiwix-reader/" target="_blank" rel="noopener">https://get.kiwix.org/en/solutions/applications/kiwix-reader/</a> Desktop 2.5.1, 95 МБ. В сумму берётся указанное ≈ 0,1 ГБ, не пересчёт 95 МБ.</li>
+<li><strong>Ollama</strong> — размер на странице. <a href="https://ollama.com/download" target="_blank" rel="noopener">https://ollama.com/download</a> </li>
+<li><strong>LM Studio</strong> — размер на странице. <a href="https://lmstudio.ai/download" target="_blank" rel="noopener">https://lmstudio.ai/download</a> v0.4.31 на 13.12.2026.</li>
+<li><strong>Ubuntu 26.04.1 LTS Desktop ISO</strong> — 6,5 ГБ. <a href="https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso" target="_blank" rel="noopener">https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso</a> Server ISO 2,9 ГБ назван, имя файла в переданных данных нет — ссылку не собираю, в сумму не входит.</li></ul>
+    <section id="not-found"><h2>Не найдено</h2>
+    <ul>
+      <li>Пункт 8 — автор источников не назвал.</li>
+      <li>Grokipedia — официального скачивания нет. Неофициальный дамп HF htriedman/grokipedia-v0.1-dump, 68,8 ГБ, снимок конца октября – начала ноября 2025. URL дампа нет.</li>
+      <li>25 курсов MIT OCW не названы.</li>
+      <li>«Почти 300 книг по чистой математике» не найдены. Близко и без URL: Stacks Project 154 МБ, PlanetMath 22 МБ.</li>
+      <li>Радиолюбительство, электропроводка, ветеринария, растения Мендосы, законы Аргентины — готовых файлов нет.</li>
+      <li>Провинции Аргентины на Geofabrik отдельно нет.</li>
+      <li>«Мануал по патологии» не назван.</li>
+    </ul></section>
+    <h2>Источник и оговорки</h2>
+    <p>Martin Varsavsky (@martinvars), 11.12.2026. Ссылки проверялись 13.12.2026. ZIM читает Kiwix: если ссылка не открылась, возьмите свежий файл с тем же началом имени. Старые файлы: Khan Academy (03.2023), CDC (11.2024), уставы армии США (12.2024), Гутенберг (11.2025). Лицензии: Википедия, Stack Overflow, LibreTexts, OpenStax — в основном CC BY(-SA); iFixit, Khan, MIT OCW — CC BY-NC-SA. Пиратских источников нет. LibreTexts: подтверждён только bio, 17,3 ГБ «вместе» в сумму не входят. Размеры Whisper, Ollama, LM Studio и имя файла Ubuntu Server — нет данных.</p>
+    <h2>Как это сделано</h2>
+    <p>Окно собрано рамками CSS в духе Windows 98, без картинок системы. Папку можно перетащить, нажать «Положить» или Enter. Стопка болванок считает отмеченные гигабайты / 0,7. Это арифметика ёмкости CD, не цифра из поста. Шрифты Pixelify Sans, PT Sans и PT Mono локальные, OFL. Журнал ссылок ниже виден без скрипта.</p>
+  </article>
 </div>
-<div class="chips" role="group" aria-label="Пресеты">
-  <button type="button" id="preset-min">Минимум</button>
-  <button type="button" id="preset-all">Всё</button>
-  <button type="button" id="preset-clear">Снять отметки</button>
-</div>
-<p class="soft">«Всё» отмечает строки с одним указанным размером. «Минимум» — из них те, что не больше 1 ГБ. Порог 1 ГБ задан на этой странице, чтобы начать с лёгких файлов; в посте автора такого порога нет. Размеры «на выбор» пресеты не трогают.</p>
-<p class="totalbar" aria-live="polite">Отмечено: <strong id="total">0 ГБ</strong></p>
-<div id="disk">
-<section id="sec-1"><h2>1. Энциклопедии и справочники</h2><p>У автора 805 ГБ. В переданных файлах с размером сумма 646,74 ГБ; в разборе п. 1 ≈ 647 ГБ. Офлайн-копии Википедии с картинками на пяти языках, словарь, учебники, весь Stack Overflow и книги Проекта Гутенберг.</p><p><button type="button" class="section-on" data-section="1">Отметить в этом разделе строки с однозначным размером</button></p><div class="disk-item">
-      <input type="checkbox" data-mgb="36500" data-preset="1" data-section="1" aria-label="Википедия, испанский (maxi, с картинками)">
-      <div>
-        <strong>Википедия, испанский (maxi, с картинками)</strong>
-        <p class="meta">Размер: 36,5 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikipedia/wikipedia_es_all_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_es_all_maxi_2026-10.zim</a></p>
-        <p class="meta">Полная Википедия с иллюстрациями. Хвост строки про лицензию в исходных данных обрезан.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="127400" data-preset="1" data-section="1" aria-label="Википедия, английский (maxi)">
-      <div>
-        <strong>Википедия, английский (maxi)</strong>
-        <p class="meta">Размер: 127,4 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-08.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-08.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="20600" data-preset="1" data-section="1" aria-label="Википедия, португальский (maxi)">
-      <div>
-        <strong>Википедия, португальский (maxi)</strong>
-        <p class="meta">Размер: 20,6 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikipedia/wikipedia_pt_all_maxi_2026-05.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_pt_all_maxi_2026-05.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="55400" data-preset="1" data-section="1" aria-label="Википедия, французский (maxi)">
-      <div>
-        <strong>Википедия, французский (maxi)</strong>
-        <p class="meta">Размер: 55,4 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_maxi_2026-05.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_maxi_2026-05.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="50200" data-preset="1" data-section="1" aria-label="Википедия, немецкий (maxi)">
-      <div>
-        <strong>Википедия, немецкий (maxi)</strong>
-        <p class="meta">Размер: 50,2 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikipedia/wikipedia_de_all_maxi_2026-12.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_de_all_maxi_2026-12.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="14800" data-preset="1" data-section="1" aria-label="Викисловарь, английский (без картинок)">
-      <div>
-        <strong>Викисловарь, английский (без картинок)</strong>
-        <p class="meta">Размер: 14,8 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-11.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="660" data-preset="1" data-section="1" aria-label="Викисловарь, испанский (без картинок)">
-      <div>
-        <strong>Викисловарь, испанский (без картинок)</strong>
-        <p class="meta">Размер: 0,66 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wiktionary/wiktionary_es_all_nopic_2026-09.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wiktionary/wiktionary_es_all_nopic_2026-09.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="4700" data-preset="1" data-section="1" aria-label="Викиучебники, английский">
-      <div>
-        <strong>Викиучебники, английский</strong>
-        <p class="meta">Размер: 4,7 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_maxi_2026-10.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="280" data-preset="1" data-section="1" aria-label="Викиучебники, испанский">
-      <div>
-        <strong>Викиучебники, испанский</strong>
-        <p class="meta">Размер: 0,28 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikibooks/wikibooks_es_all_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikibooks/wikibooks_es_all_maxi_2026-10.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="114900" data-preset="1" data-section="1" aria-label="Stack Overflow, полностью (английский)">
-      <div>
-        <strong>Stack Overflow, полностью (английский)</strong>
-        <p class="meta">Размер: 114,9 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/stack_exchange/stackoverflow.com_en_all_2026-07.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/stack_exchange/stackoverflow.com_en_all_2026-07.zim</a></p>
-        <p class="meta">Вопросы и ответы по программированию. Хвост строки про лицензию обрезан.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="221300" data-preset="1" data-section="1" aria-label="Проект Гутенберг, английские книги">
-      <div>
-        <strong>Проект Гутенберг, английские книги</strong>
-        <p class="meta">Размер: 221,3 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/gutenberg/gutenberg_en_all_2025-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/gutenberg/gutenberg_en_all_2025-11.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <span></span>
-      <div>
-        <strong>Grokipedia</strong>
-        <p class="meta">Размер: n/a. В сумму не входит.</p>
-        <p class="meta">Ссылки нет</p>
-        <p class="meta">Официального скачивания нет.</p>
-      </div>
-    </div></section>
-<section id="sec-2"><h2>2. Медицина</h2><p>Медицинские энциклопедии и справочники.</p><p><button type="button" class="section-on" data-section="2">Отметить в этом разделе строки с однозначным размером</button></p><div class="disk-item">
-      <input type="checkbox" data-mgb="1900" data-preset="1" data-section="2" aria-label="Медицинская Википедия, английский">
-      <div>
-        <strong>Медицинская Википедия, английский</strong>
-        <p class="meta">Размер: 1,9 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="470" data-preset="1" data-section="2" aria-label="Медицинская Википедия, испанский">
-      <div>
-        <strong>Медицинская Википедия, испанский</strong>
-        <p class="meta">Размер: 0,47 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikipedia/wikipedia_es_medicine_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_es_medicine_maxi_2026-10.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="290" data-preset="1" data-section="2" aria-label="Медицинская Википедия, португальский">
-      <div>
-        <strong>Медицинская Википедия, португальский</strong>
-        <p class="meta">Размер: 0,29 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikipedia/wikipedia_pt_medicine_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_pt_medicine_maxi_2026-10.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="860" data-preset="1" data-section="2" aria-label="Медицинская Википедия, французский">
-      <div>
-        <strong>Медицинская Википедия, французский</strong>
-        <p class="meta">Размер: 0,86 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/wikipedia/wikipedia_fr_medicine_maxi_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/wikipedia/wikipedia_fr_medicine_maxi_2026-10.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="2300" data-preset="1" data-section="2" aria-label="MDWiki">
-      <div>
-        <strong>MDWiki</strong>
-        <p class="meta">Размер: 2,3 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/other/mdwiki_en_all_maxi_2025-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/mdwiki_en_all_maxi_2025-11.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="15" data-preset="1" data-section="2" aria-label="NHS: справочник лекарств">
-      <div>
-        <strong>NHS: справочник лекарств</strong>
-        <p class="meta">Размер: 15 МБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="178" data-preset="1" data-section="2" aria-label="CDC">
-      <div>
-        <strong>CDC</strong>
-        <p class="meta">Размер: 178 МБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/zimit/wwwnc.cdc.gov_en_all_2024-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/wwwnc.cdc.gov_en_all_2024-11.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="65" data-preset="1" data-section="2" aria-label="Военная медицина (учебники)">
-      <div>
-        <strong>Военная медицина (учебники)</strong>
-        <p class="meta">Размер: 65 МБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/zimit/irp.fas.org_en_military-medicine_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/irp.fas.org_en_military-medicine_2026-10.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="6100" data-preset="1" data-section="2" aria-label="Военная медицина, институт Бордена">
-      <div>
-        <strong>Военная медицина, институт Бордена</strong>
-        <p class="meta">Размер: 6,1 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/zimit/medcoe.army.mil_en_borden_2026-12c.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/medcoe.army.mil_en_borden_2026-12c.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="70" data-preset="1" data-section="2" aria-label="Первая помощь и медицина (zimgit)">
-      <div>
-        <strong>Первая помощь и медицина (zimgit)</strong>
-        <p class="meta">Размер: 70 МБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="1900" data-preset="1" data-section="2" aria-label="MedlinePlus (на выбор)">
-      <div>
-        <strong>MedlinePlus (на выбор)</strong>
-        <p class="meta">Размер: 1,9 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/zimit/medlineplus.gov_en_all_2025-01.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/medlineplus.gov_en_all_2025-01.zim</a></p>
-        
-      </div>
-    </div></section>
-<section id="sec-3"><h2>3. Практическая выживаемость и ремонт</h2><p>Инструкции по ремонту техники, уставы армии США, правила на случай ЧС, вода, энергия.</p><p><button type="button" class="section-on" data-section="3">Отметить в этом разделе строки с однозначным размером</button></p><div class="disk-item">
-      <input type="checkbox" data-mgb="3600" data-preset="1" data-section="3" aria-label="iFixit, английский">
-      <div>
-        <strong>iFixit, английский</strong>
-        <p class="meta">Размер: 3,6 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="8200" data-preset="1" data-section="3" aria-label="Армейские уставы и наставления США">
-      <div>
-        <strong>Армейские уставы и наставления США</strong>
-        <p class="meta">Размер: 8,2 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/zimit/armypubs_en_all_2024-12.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/armypubs_en_all_2024-12.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="2100" data-preset="1" data-section="3" aria-label="Ready.gov (ЧС в США)">
-      <div>
-        <strong>Ready.gov (ЧС в США)</strong>
-        <p class="meta">Размер: 2,1 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="21" data-preset="1" data-section="3" aria-label="Вода">
-      <div>
-        <strong>Вода</strong>
-        <p class="meta">Размер: 21 МБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="645" data-preset="1" data-section="3" aria-label="После катастрофы">
-      <div>
-        <strong>После катастрофы</strong>
-        <p class="meta">Размер: 645 МБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="701" data-preset="1" data-section="3" aria-label="Солнечная энергия, Low-tech Magazine">
-      <div>
-        <strong>Солнечная энергия, Low-tech Magazine</strong>
-        <p class="meta">Размер: 701 МБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/zimit/solar.lowtechmagazine.com_mul_all_2025-01.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/zimit/solar.lowtechmagazine.com_mul_all_2025-01.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="800" data-preset="0" data-section="3" aria-label="Энергия и устойчивые технологии, вариант 0,8 ГБ">
-      <div>
-        <strong>Энергия и устойчивые технологии, вариант 0,8 ГБ</strong>
-        <p class="meta">Размер: 0,8 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim</a></p>
-        <p class="meta">В источнике одна ссылка и два размера: «0,8 и 0,58 ГБ», «на выбор». Это не два разных подтверждённых URL. В пресет «Всё» не входит.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="580" data-preset="0" data-section="3" aria-label="Энергия и устойчивые технологии, вариант 0,58 ГБ">
-      <div>
-        <strong>Энергия и устойчивые технологии, вариант 0,58 ГБ</strong>
-        <p class="meta">Размер: 0,58 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/energypedia_en_all_maxi_2026-06.zim</a></p>
-        <p class="meta">Та же ссылка, второй размер из пары «на выбор».</p>
-      </div>
-    </div></section>
-<section id="sec-4"><h2>4. Образование и наука</h2><p>Курсы, учебники и симуляции.</p><p><button type="button" class="section-on" data-section="4">Отметить в этом разделе строки с однозначным размером</button></p><div class="disk-item">
-      <input type="checkbox" data-mgb="180000" data-preset="1" data-section="4" aria-label="Khan Academy, английский, полностью">
-      <div>
-        <strong>Khan Academy, английский, полностью</strong>
-        <p class="meta">Размер: 180,0 ГБ (168 ГиБ). Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/other/khanacademy_en_all_2023-03.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/khanacademy_en_all_2023-03.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="24700" data-preset="1" data-section="4" aria-label="Crash Course">
-      <div>
-        <strong>Crash Course</strong>
-        <p class="meta">Размер: 24,7 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/other/crashcourse_en_all_2026-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/other/crashcourse_en_all_2026-11.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <span></span>
-      <div>
-        <strong>MIT OpenCourseWare, каталог курсов</strong>
-        <p class="meta">Размер: зависит от курса. В сумму не входит.</p>
-        <p class="meta"><a href="https://ocw.mit.edu/courses/" target="_blank" rel="noopener">https://ocw.mit.edu/courses/</a></p>
-        <p class="meta">25 конкретных курсов не названы.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <span></span>
-      <div>
-        <strong>OpenStax</strong>
-        <p class="meta">Размер: по книге. В сумму не входит.</p>
-        <p class="meta"><a href="https://openstax.org/subjects" target="_blank" rel="noopener">https://openstax.org/subjects</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <span></span>
-      <div>
-        <strong>LibreTexts, подтверждён только bio</strong>
-        <p class="meta">Размер: 17,3 ГБ вместе — в сумму не входит. В сумму не входит.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/libretexts/libretexts.org_en_bio_2025-01.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/libretexts/libretexts.org_en_bio_2025-01.zim</a></p>
-        <p class="meta">13 областей: bio, biz, chem, eng, geo, human, k12, math, med, phys, socialsci, stats, workforce. Подтверждено имя только libretexts.org_en_bio_2025-01.zim. Размер одного bio-файла: нет данных. 17,3 ГБ — цифра «вместе», её не прибавляю к одной ссылке.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="115" data-preset="1" data-section="4" aria-label="PhET, симуляции">
-      <div>
-        <strong>PhET, симуляции</strong>
-        <p class="meta">Размер: 0,115 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.kiwix.org/zim/phet/phet_en_all_2026-11.zim" target="_blank" rel="noopener">https://download.kiwix.org/zim/phet/phet_en_all_2026-11.zim</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <span></span>
-      <div>
-        <strong>«Почти 300 книг по чистой математике»</strong>
-        <p class="meta">Размер: n/a. В сумму не входит.</p>
-        <p class="meta">Ссылки нет</p>
-        <p class="meta">Не найдено.</p>
-      </div>
-    </div></section>
-<section id="sec-5"><h2>5. Карты</h2><p>У автора 97 ГБ. Данные OpenStreetMap.</p><p><button type="button" class="section-on" data-section="5">Отметить в этом разделе строки с однозначным размером</button></p><div class="disk-item">
-      <input type="checkbox" data-mgb="96300" data-preset="1" data-section="5" aria-label="Карта мира OpenStreetMap">
-      <div>
-        <strong>Карта мира OpenStreetMap</strong>
-        <p class="meta">Размер: 96,3 ГБ (файл от 07.12.2026). Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf" target="_blank" rel="noopener">https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf</a></p>
-        <p class="meta">PBF, лицензия ODbL.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="4200" data-preset="1" data-section="5" aria-label="Южная Америка">
-      <div>
-        <strong>Южная Америка</strong>
-        <p class="meta">Размер: 4,2 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.geofabrik.de/south-america-latest.osm.pbf" target="_blank" rel="noopener">https://download.geofabrik.de/south-america-latest.osm.pbf</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="440" data-preset="1" data-section="5" aria-label="Аргентина">
-      <div>
-        <strong>Аргентина</strong>
-        <p class="meta">Размер: 0,44 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://download.geofabrik.de/south-america/argentina-latest.osm.pbf" target="_blank" rel="noopener">https://download.geofabrik.de/south-america/argentina-latest.osm.pbf</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <span></span>
-      <div>
-        <strong>Провинции Аргентины</strong>
-        <p class="meta">Размер: n/a. В сумму не входит.</p>
-        <p class="meta">Ссылки нет</p>
-        <p class="meta">На Geofabrik отдельных выгрузок по провинциям нет.</p>
-      </div>
-    </div></section>
-<section id="sec-6"><h2>6. Офлайн-модели ИИ</h2><p>У автора 218 ГБ, 13 моделей; точный список автор не дал. Проще брать через Ollama.</p><p><button type="button" class="section-on" data-section="6">Отметить в этом разделе строки с однозначным размером</button></p><div class="disk-item">
-      <input type="checkbox" data-mgb="43000" data-preset="1" data-section="6" aria-label="Llama 3.3 70B">
-      <div>
-        <strong>Llama 3.3 70B</strong>
-        <p class="meta">Размер: 43 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/llama3.3" target="_blank" rel="noopener">https://ollama.com/library/llama3.3</a></p>
-        <p class="meta">HF meta-llama/Llama-3.3-70B-Instruct (ручное одобрение Meta). Llama 3.3 Community License. URL карточки HF в переданных данных нет.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="20000" data-preset="0" data-section="6" aria-label="Qwen 3, размер 32b">
-      <div>
-        <strong>Qwen 3, размер 32b</strong>
-        <p class="meta">Размер: 20 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/qwen3" target="_blank" rel="noopener">https://ollama.com/library/qwen3</a></p>
-        <p class="meta">Диапазон в источнике: от 0,5 ГБ (0.6b) до 142 ГБ (235b). В сумму можно добавить только названные 20 ГБ за 32b. Apache 2.0. В пресет «Всё» не входит: это один из размеров, не единственный файл строки.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="4600" data-preset="0" data-section="6" aria-label="Gemma 4, e2b">
-      <div>
-        <strong>Gemma 4, e2b</strong>
-        <p class="meta">Размер: 4,6 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">https://ollama.com/library/gemma4</a></p>
-        <p class="meta">На выбор. Apache 2.0. В пресет «Всё» не входит.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="7700" data-preset="0" data-section="6" aria-label="Gemma 4, 12b">
-      <div>
-        <strong>Gemma 4, 12b</strong>
-        <p class="meta">Размер: 7,7 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">https://ollama.com/library/gemma4</a></p>
-        <p class="meta">На выбор. Apache 2.0.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="16000" data-preset="0" data-section="6" aria-label="Gemma 4, 26b">
-      <div>
-        <strong>Gemma 4, 26b</strong>
-        <p class="meta">Размер: 16 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">https://ollama.com/library/gemma4</a></p>
-        <p class="meta">На выбор. Apache 2.0.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="19000" data-preset="0" data-section="6" aria-label="Gemma 4, 31b">
-      <div>
-        <strong>Gemma 4, 31b</strong>
-        <p class="meta">Размер: 19 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener">https://ollama.com/library/gemma4</a></p>
-        <p class="meta">На выбор. Apache 2.0.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="4400" data-preset="1" data-section="6" aria-label="Mistral (7B)">
-      <div>
-        <strong>Mistral (7B)</strong>
-        <p class="meta">Размер: 4,4 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/mistral" target="_blank" rel="noopener">https://ollama.com/library/mistral</a></p>
-        <p class="meta">Apache 2.0. Какая именно модель у автора — не сказано.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="4700" data-preset="0" data-section="6" aria-label="DeepSeek, 7b">
-      <div>
-        <strong>DeepSeek, 7b</strong>
-        <p class="meta">Размер: 4,7 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/deepseek-r1" target="_blank" rel="noopener">https://ollama.com/library/deepseek-r1</a></p>
-        <p class="meta">На выбор. MIT. Версия у автора неизвестна. В пресет «Всё» не входит.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="43000" data-preset="0" data-section="6" aria-label="DeepSeek, 70b">
-      <div>
-        <strong>DeepSeek, 70b</strong>
-        <p class="meta">Размер: 43 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/deepseek-r1" target="_blank" rel="noopener">https://ollama.com/library/deepseek-r1</a></p>
-        <p class="meta">На выбор. MIT.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="404000" data-preset="0" data-section="6" aria-label="DeepSeek, 671b">
-      <div>
-        <strong>DeepSeek, 671b</strong>
-        <p class="meta">Размер: 404 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/deepseek-r1" target="_blank" rel="noopener">https://ollama.com/library/deepseek-r1</a></p>
-        <p class="meta">На выбор. MIT.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="3300" data-preset="0" data-section="6" aria-label="MedGemma, 4b">
-      <div>
-        <strong>MedGemma, 4b</strong>
-        <p class="meta">Размер: 3,3 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/medgemma" target="_blank" rel="noopener">https://ollama.com/library/medgemma</a></p>
-        <p class="meta">На выбор. Нужно принять условия на Hugging Face (доступ автоматический). Не для клинических решений без проверки.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="17000" data-preset="0" data-section="6" aria-label="MedGemma, 27b">
-      <div>
-        <strong>MedGemma, 27b</strong>
-        <p class="meta">Размер: 17 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://ollama.com/library/medgemma" target="_blank" rel="noopener">https://ollama.com/library/medgemma</a></p>
-        <p class="meta">На выбор.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <span></span>
-      <div>
-        <strong>Whisper</strong>
-        <p class="meta">Размер: размер не указан. В сумму не входит.</p>
-        <p class="meta"><a href="https://huggingface.co/openai/whisper-large-v3" target="_blank" rel="noopener">https://huggingface.co/openai/whisper-large-v3</a></p>
-        <p class="meta">В Ollama нет. Apache 2.0 / MIT. Размер: нет данных.</p><p class="meta"><a href="https://huggingface.co/ggerganov/whisper.cpp" target="_blank" rel="noopener">https://huggingface.co/ggerganov/whisper.cpp</a></p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="18600" data-preset="1" data-section="6" aria-label="Piper, все голоса">
-      <div>
-        <strong>Piper, все голоса</strong>
-        <p class="meta">Размер: ≈ 18,6 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://huggingface.co/rhasspy/piper-voices" target="_blank" rel="noopener">https://huggingface.co/rhasspy/piper-voices</a></p>
-        <p class="meta">На голос 2 файла: .onnx и .onnx.json. В сумму берётся указанные ≈ 18,6 ГБ. Лицензию голоса уточнять.</p>
-      </div>
-    </div></section>
-<section id="sec-7"><h2>7. Программы для запуска</h2><p>У автора 13 ГБ.</p><p><button type="button" class="section-on" data-section="7">Отметить в этом разделе строки с однозначным размером</button></p><div class="disk-item">
-      <input type="checkbox" data-mgb="100" data-preset="1" data-section="7" aria-label="Kiwix (читалка ZIM)">
-      <div>
-        <strong>Kiwix (читалка ZIM)</strong>
-        <p class="meta">Размер: ≈ 0,1 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://get.kiwix.org/en/solutions/applications/kiwix-reader/" target="_blank" rel="noopener">https://get.kiwix.org/en/solutions/applications/kiwix-reader/</a></p>
-        <p class="meta">Desktop 2.5.1, 95 МБ. В сумму берётся указанное ≈ 0,1 ГБ, не пересчёт 95 МБ.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <span></span>
-      <div>
-        <strong>Ollama</strong>
-        <p class="meta">Размер: размер на странице. В сумму не входит.</p>
-        <p class="meta"><a href="https://ollama.com/download" target="_blank" rel="noopener">https://ollama.com/download</a></p>
-        
-      </div>
-    </div>
-<div class="disk-item">
-      <span></span>
-      <div>
-        <strong>LM Studio</strong>
-        <p class="meta">Размер: размер на странице. В сумму не входит.</p>
-        <p class="meta"><a href="https://lmstudio.ai/download" target="_blank" rel="noopener">https://lmstudio.ai/download</a></p>
-        <p class="meta">v0.4.31 на 13.12.2026.</p>
-      </div>
-    </div>
-<div class="disk-item">
-      <input type="checkbox" data-mgb="6500" data-preset="1" data-section="7" aria-label="Ubuntu 26.04.1 LTS Desktop ISO">
-      <div>
-        <strong>Ubuntu 26.04.1 LTS Desktop ISO</strong>
-        <p class="meta">Размер: 6,5 ГБ. Отметка добавляет этот размер.</p>
-        <p class="meta"><a href="https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso" target="_blank" rel="noopener">https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso</a></p>
-        <p class="meta">Server ISO 2,9 ГБ назван, имя файла в переданных данных нет — ссылку не собираю, в сумму не входит.</p><p class="meta"><a href="https://releases.ubuntu.com/26.04" target="_blank" rel="noopener">https://releases.ubuntu.com/26.04</a></p>
-      </div>
-    </div></section>
-<section id="sec-8"><h2>8. Культура и развлечения</h2><p>У автора около 10 000 книг и аудиокниг, 85 ГБ фильмов и сериалов. Источников автор не назвал.</p><p>Не найдено: автор источников не назвал. Законные открытые аналоги без отдельных URL в переданных данных: LibriVox и Internet Archive (фильмы). Проект Гутенберг уже в разделе 1.</p></section>
-</div>
-
-<section id="not-found">
-<h2>Не найдено</h2>
-<ul class="clean missing">
-  <li>Пункт 8 — автор источников не назвал.</li>
-  <li>Grokipedia — официального скачивания нет. Неофициальный дамп назван как HF htriedman/grokipedia-v0.1-dump, 68,8 ГБ, снимок конца октября – начала ноября 2025, смешанные лицензии. URL дампа в переданных данных нет.</li>
-  <li>25 курсов MIT OCW не названы. Есть только каталог курсов.</li>
-  <li>«Почти 300 книг по чистой математике» не найдены. Близко, но это не тот список и URL не даны: Stacks Project 154 МБ, PlanetMath 22 МБ.</li>
-  <li>Радиолюбительство — готового файла нет.</li>
-  <li>Электропроводка — готового файла нет.</li>
-  <li>Ветеринария — готового файла нет.</li>
-  <li>Растения Мендосы — готового файла нет.</li>
-  <li>Законы Аргентины — готового файла нет.</li>
-  <li>Провинции Аргентины на Geofabrik отдельно нет. Их можно вырезать из PBF (osmium) или брать в OsmAnd, Organic Maps, CoMaps — отдельных файлов здесь нет.</li>
-  <li>«Мануал по патологии» не назван.</li>
-</ul>
-</section>
-
-<h2>Источник и оговорки</h2>
-<div class="panel">
-  <p>Пост: Martin Varsavsky (@martinvars), 11.12.2026. Ссылки проверялись 13.12.2026 (ответ 200; размеры сверены для Kiwix, Geofabrik, OSM, Ubuntu). Карточка: <a href="https://app.notion.com/p/4357c7cee8c98134985fe15924d10922">Где скачать: материалы из списка @martinvars</a>.</p>
-  <ul class="clean">
-    <li>ZIM читает Kiwix. Kiwix заменяет старые версии новыми: если ссылка не открылась, откройте папку и возьмите свежий файл с тем же началом имени.</li>
-    <li>Старые файлы: Khan Academy (03.2023), CDC (11.2024), уставы армии США (12.2024), Гутенберг (11.2025).</li>
-    <li>Лицензии: Википедия, Stack Overflow, LibreTexts, OpenStax — в основном CC BY(-SA). iFixit, Khan, MIT OCW — некоммерческие (CC BY-NC-SA).</li>
-    <li>Пиратских источников нет.</li>
-    <li>Имена файлов LibreTexts кроме bio не подтверждены — ссылки на них нет. Размер Whisper: нет данных. Размеры Ollama и LM Studio: на странице загрузки, числа в переданных данных нет.</li>
-  </ul>
-</div>
-
-</main>
 <script>
-
-(function () {
-  var root = document.getElementById("disk");
-  var totalEl = document.getElementById("total");
-  function fmt(mgb) {
-    var s = (mgb / 1000).toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
-    if (!s) s = "0";
-    return s.replace(".", ",") + " ГБ";
+(function(){
+  var folders=[].slice.call(document.querySelectorAll(".folder"));
+  var drive=document.getElementById("drive");
+  var totalEl=document.getElementById("total");
+  var stack=document.getElementById("stack");
+  var cap=document.getElementById("capacity");
+  var cds=document.getElementById("cds");
+  var plus=document.getElementById("plus");
+  var err=document.getElementById("error");
+  var focusFolder=null;
+  function fmt(mgb){var s=(mgb/1000).toFixed(3).replace(/0+$/,"").replace(/\.$/,""); if(!s) s="0"; return s.replace(".",",")+" ГБ";}
+  function selected(){return folders.filter(function(f){return f.getAttribute("aria-pressed")==="true";});}
+  function sum(){
+    var n=0; selected().forEach(function(f){n+=Number(f.getAttribute("data-mgb")||0);});
+    totalEl.textContent="Отмечено: "+fmt(n);
+    var blanks=n/1000/0.7;
+    cds.textContent=n?("≈ "+(Math.round(blanks*10)/10).toString().replace(".",",")+" болванок CD-R по 0,7 ГБ"):"";
+    var pct=Math.min(100,n/1000/1000*100);
+    cap.style.width=pct+"%";
+    stack.style.height=Math.max(8,Math.min(160,blanks*1.2))+"px";
+    plus.textContent=n?("+"+fmt(n)):"";
   }
-  function boxes() {
-    return root.querySelectorAll("input[type=checkbox]");
-  }
-  function sum() {
-    var n = 0;
-    var list = boxes();
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].checked && list[i].getAttribute("data-mgb")) n += Number(list[i].getAttribute("data-mgb"));
-    }
-    totalEl.textContent = fmt(n);
-  }
-  root.addEventListener("change", sum);
-  function setPreset(mode) {
-    var list = boxes();
-    for (var i = 0; i < list.length; i++) {
-      var preset = list[i].getAttribute("data-preset") === "1";
-      var mgb = Number(list[i].getAttribute("data-mgb") || "0");
-      if (mode === "clear") list[i].checked = false;
-      else if (mode === "all") list[i].checked = preset;
-      else if (mode === "min") list[i].checked = preset && mgb > 0 && mgb <= 1000;
-    }
+  function toggle(f){
+    if(f.getAttribute("data-section")==="8"){err.hidden=false; return;}
+    f.setAttribute("aria-pressed",f.getAttribute("aria-pressed")==="true"?"false":"true");
     sum();
   }
-  document.getElementById("preset-min").addEventListener("click", function () { setPreset("min"); });
-  document.getElementById("preset-all").addEventListener("click", function () { setPreset("all"); });
-  document.getElementById("preset-clear").addEventListener("click", function () { setPreset("clear"); });
-  var secBtns = document.querySelectorAll(".section-on");
-  for (var s = 0; s < secBtns.length; s++) {
-    secBtns[s].addEventListener("click", function () {
-      var id = this.getAttribute("data-section");
-      var list = root.querySelectorAll('input[data-section="' + id + '"]');
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].getAttribute("data-preset") === "1") list[i].checked = true;
-      }
-      sum();
+  folders.forEach(function(f){
+    f.addEventListener("click",function(){focusFolder=f;});
+    f.addEventListener("dblclick",function(){toggle(f);});
+    f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault(); toggle(f);}});
+    f.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",f.getAttribute("data-section")); focusFolder=f;});
+  });
+  drive.addEventListener("dragover",function(e){e.preventDefault();});
+  drive.addEventListener("drop",function(e){e.preventDefault(); if(focusFolder) toggle(focusFolder);});
+  document.getElementById("put").addEventListener("click",function(){if(focusFolder) toggle(focusFolder);});
+  document.getElementById("error-ok").addEventListener("click",function(){err.hidden=true;});
+  document.getElementById("burn").addEventListener("click",function(){document.getElementById("files").scrollIntoView(); if(!selected().length) err.hidden=false;});
+  function setMode(mode){
+    folders.forEach(function(f){
+      if(f.getAttribute("data-section")==="8"){f.setAttribute("aria-pressed","false"); return;}
+      var mgb=Number(f.getAttribute("data-mgb")||0);
+      if(mode==="clear") f.setAttribute("aria-pressed","false");
+      else if(mode==="all") f.setAttribute("aria-pressed",mgb>0?"true":"false");
+      else f.setAttribute("aria-pressed",mgb>0&&mgb<=1000?"true":"false");
     });
+    sum();
   }
-  sum();
+  document.getElementById("preset-min").addEventListener("click",function(){setMode("min");});
+  document.getElementById("preset-all").addEventListener("click",function(){setMode("all");});
+  document.getElementById("preset-clear").addEventListener("click",function(){setMode("clear");});
 })();
-
-</script>
-</body>
-</html>
+</script></body></html>

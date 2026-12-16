@@ -1,674 +1,129 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="lab-themes" content="light dark" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Квиз из 12 утверждений: УВБ-76, «Панкрат-11», цитата Ершова, ФНС и переводы с 2027. Вердикт, пояснение и источник." />
-  <title>Правда или миф? · lab.pimenov.ai</title>
-  <link rel="icon" href="/favicon.ico" sizes="32x32" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/lab-chrome/lab-chrome.css" />
-  <script src="/lab-chrome/lab-chrome.js" defer></script>
-  <meta property="og:title" content="Правда или миф?" />
-  <meta property="og:description" content="Квиз из 12 утверждений: УВБ-76, «Панкрат-11», цитата Ершова, ФНС и переводы с 2027. Вердикт, пояснение и источник." />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ru_RU" />
-  <meta property="og:url" content="https://lab.pimenov.ai/pravda-ili-mif/" />
-  <script>
-(function () {
-  var r = document.documentElement;
-  r.classList.add("js");
-  var t = null;
-  try { t = localStorage.getItem("lab-theme"); } catch (e) {}
-  if (t !== "light" && t !== "dark") t = t === "cyberpunk" ? "dark" : "light";
-  r.setAttribute("data-theme", t);
-  r.setAttribute("data-lab-scheme", t === "dark" ? "dark" : "light");
-  r.style.colorScheme = t === "dark" ? "dark" : "light";
-})();
-</script>
-  <style>
-
-:root {
-  --bg: #F6F8FB;
-  --surface: #FFFFFF;
-  --subtle: #F1F5F9;
-  --line: #E2E8F0;
-  --line-strong: #CBD5E1;
-  --text: #0F172A;
-  --muted: #475569;
-  --soft: #64748B;
-  --blue: #3562E6;
-  --blue-soft: rgba(53, 98, 230, 0.10);
-  --green: #047857;
-  --green-bg: #ECFDF5;
-  --green-line: #A7F3D0;
-  --red: #B91C1C;
-  --red-bg: #FEF2F2;
-  --red-line: #FECACA;
-  --amber: #B45309;
-  --amber-bg: #FFFBEB;
-  --amber-line: #FDE68A;
-  --grey: #475569;
-  --grey-bg: #F1F5F9;
-  --grey-line: #E2E8F0;
-  --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-  --radius: 16px;
-}
-[data-theme="dark"] {
-  --bg: #0B111E;
-  --surface: #121A2B;
-  --subtle: #192338;
-  --line: #24314A;
-  --line-strong: #334566;
-  --text: #F1F5F9;
-  --muted: #94A3B8;
-  --soft: #64748B;
-  --blue: #8AA6F5;
-  --blue-soft: rgba(138, 166, 245, 0.14);
-  --green: #6EE7B7;
-  --green-bg: rgba(16, 185, 129, 0.14);
-  --green-line: rgba(110, 231, 183, 0.35);
-  --red: #FCA5A5;
-  --red-bg: rgba(248, 113, 113, 0.12);
-  --red-line: rgba(252, 165, 165, 0.35);
-  --amber: #FCD34D;
-  --amber-bg: rgba(251, 191, 36, 0.14);
-  --amber-line: rgba(252, 211, 77, 0.35);
-  --grey: #CBD5E1;
-  --grey-bg: #1E293B;
-  --grey-line: #334155;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-}
-* { box-sizing: border-box; }
-html { scroll-padding-top: 72px; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
-h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
-h2 { font-size: clamp(1.25rem, 2.5vw, 1.55rem); letter-spacing: -0.02em; margin: 36px 0 12px; }
-h3 { font-size: 1.05rem; margin: 0 0 8px; }
-p { margin: 0 0 12px; }
-a { color: var(--blue); overflow-wrap: anywhere; }
-.lead { font-size: 1.05rem; color: var(--muted); max-width: 68ch; }
-.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); margin: 0 0 8px; }
-.card, .panel, .disclaimer, .note, details.stmt, .q-card, .totalbar {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-.panel { padding: 16px 18px; margin: 0 0 16px; }
-.disclaimer {
-  padding: 14px 16px;
-  margin: 0 0 16px;
-  background: var(--amber-bg);
-  border-color: var(--amber-line);
-}
-.note { padding: 14px 16px; margin: 12px 0; background: var(--subtle); box-shadow: none; }
-.muted { color: var(--muted); }
-.soft { color: var(--soft); font-size: 0.92rem; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
-.chips label { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-button, .btn {
-  font: inherit;
-  cursor: pointer;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--text);
-  padding: 8px 14px;
-}
-button.chip[aria-pressed="true"], button.choice[aria-pressed="true"] {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
-}
-[data-theme="dark"] button.chip[aria-pressed="true"],
-[data-theme="dark"] button.choice[aria-pressed="true"] { color: #0B111E; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
-.badge {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-.badge-green { color: var(--green); background: var(--green-bg); border-color: var(--green-line); }
-.badge-red { color: var(--red); background: var(--red-bg); border-color: var(--red-line); }
-.badge-amber { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
-.badge-grey { color: var(--grey); background: var(--grey-bg); border-color: var(--grey-line); }
-.badge-blue { color: var(--blue); background: var(--blue-soft); border-color: transparent; }
-.badge-report { color: var(--muted); background: var(--subtle); border: 1px dashed var(--line-strong); }
-.table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 0 0 16px; }
-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 640px; }
-th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-th { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--subtle); }
-tr:last-child td { border-bottom: 0; }
-tr.is-cheap { background: var(--green-bg); }
-caption { text-align: left; padding: 12px; font-weight: 600; caption-side: top; }
-.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
-label.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; font-weight: 600; }
-input[type="number"], select {
-  font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  padding: 8px 10px;
-}
-.event { list-style: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.event time { display: block; font-weight: 700; }
-.timeline { list-style: none; margin: 0; padding: 0; }
-.ribbon { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.ribbon li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 7rem; }
-.ribbon small { display: block; color: var(--muted); }
-details.stmt { margin: 0 0 10px; padding: 0; }
-details.stmt summary { cursor: pointer; padding: 14px 16px; font-weight: 650; }
-details.stmt .stmt-body { padding: 0 16px 14px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 8px 0 0; }
-.stats div { background: var(--subtle); border-radius: 12px; padding: 10px 12px; }
-.stats b { display: block; font-size: 1.15rem; }
-.q-card { padding: 16px 18px; margin: 0 0 12px; }
-.answers { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-.progress { height: 12px; background: var(--subtle); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
-.progress > span { display: block; height: 100%; width: 0; background: var(--blue); }
-.step { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.step label { display: flex; gap: 10px; align-items: flex-start; font-weight: 650; }
-.totalbar { position: sticky; top: 56px; z-index: 5; padding: 12px 16px; margin: 0 0 16px; }
-.disk-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.disk-item div { min-width: 0; }
-.disk-item .meta { color: var(--muted); font-size: 0.92rem; }
-.src a { word-break: break-all; }
-ul.clean, ol.clean { margin: 0 0 12px; padding-left: 1.2rem; }
-.missing { border-left: 4px solid var(--grey-line); }
-.quiz-ui, .quiz-score { display: none; }
-.js .quiz-ui { display: block; }
-.js .q-card { display: none; }
-.js .q-card.is-on { display: block; }
-.js #quiz-player .q-reveal { display: none; }
-.js #quiz-player .q-reveal.is-on { display: block; }
-.js #all-answers { display: none; }
-.js #all-answers.is-on { display: block; }
-.js .quiz-score.is-on { display: block; }
-.fine-out { font-size: 1.35rem; font-weight: 750; letter-spacing: -0.02em; }
-@media (max-width: 720px) {
-  main { padding: 20px 16px 48px; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  table { min-width: 560px; }
-  .answers button { flex: 1 1 100%; }
-}
-
-  </style>
-</head>
-<body>
-<main>
-
-<p class="kicker">12 утверждений · четыре темы</p>
-<h1>Правда или миф?</h1>
-<p class="lead">УВБ-76, «Панкрат-11», цитата Ершова, ФНС и переводы с 2027. Вердикты — как в проверке, без смягчения. Кнопка «Не подтверждено / частично» есть только там, где вердикт не сводится к правде или мифу.</p>
-<div class="note">
-  <p>УВБ-76: назначение станции официально не раскрыто. Оценки «почти наверняка / весьма вероятно» — вероятности исследования, не доказательства. «Панкрат-11»: вердикт «не подтверждено» (мистификация с известным автором), на карточке это миф. ФНС: соглашение ЦБ и ФНС о признаках не опубликовано, факты могут измениться.</p>
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="lab-themes" content="light dark">
+<meta name="description" content="Двенадцать утверждений на панели приёмника: УВБ-76, Панкрат-11, цитата Ершова, ФНС. Ответ — стрелкой по шкале.">
+<title>Правда или миф? · lab.pimenov.ai</title>
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://lab.pimenov.ai/pravda-ili-mif/">
+<meta property="og:title" content="Правда или миф?"><meta property="og:description" content="12 сигналов. Отделите правду от шума.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:url" content="https://lab.pimenov.ai/pravda-ili-mif/">
+<meta property="og:image" content="https://lab.pimenov.ai/pravda-ili-mif/og.jpg">
+<link rel="stylesheet" href="/lab-chrome/lab-chrome.css"><script src="/lab-chrome/lab-chrome.js" defer></script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");var t=null;try{t=localStorage.getItem("lab-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=t==="cyberpunk"?"dark":"light";r.setAttribute("data-theme",t);r.setAttribute("data-lab-scheme",t==="dark"?"dark":"light");r.style.colorScheme=t==="dark"?"dark":"light";})();</script>
+<style>
+@font-face{font-family:Oswald;font-weight:500;font-display:swap;src:url(fonts/oswald-cyrillic-500.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Oswald;font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Oswald;font-weight:600;font-display:swap;src:url(fonts/oswald-cyrillic-600.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Oswald;font-weight:600;font-display:swap;src:url(fonts/oswald-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(fonts/plexmono-cyrillic-400.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(fonts/plexmono-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Courier Prime";font-weight:400;font-display:swap;src:url(fonts/courier-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bakelite:#2B1C12;--walnut:#5A3A22;--lamp:#F4B860;--cream:#EFE4C9;--needle:#D7301F;--tape:#F6F0DC;--ink:#2B1C12}
+[data-theme="dark"]{--bakelite:#1A100C;--walnut:#3A2416;--lamp:#E09A45;--cream:#F3E6C4}
+*{box-sizing:border-box}
+body{margin:0;background:#1A120E;color:var(--cream);font-family:"IBM Plex Mono",ui-monospace,monospace}
+.set{max-width:980px;margin:0 auto;padding:18px 14px 48px}
+.radio{background:linear-gradient(#4A2E1C,#2B1C12 40%,#1A100C);border:10px solid #1A100C;border-radius:28px;padding:18px;box-shadow:inset 0 0 0 3px #6B4A30,0 20px 40px rgba(0,0,0,.35)}
+h1{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(2.4rem,8vw,4.4rem);letter-spacing:.04em;margin:0;text-transform:uppercase}
+.freq{font-family:Oswald,sans-serif;color:var(--lamp);letter-spacing:.18em}
+.scale{position:relative;height:92px;margin:16px 0;background:linear-gradient(#F8E7B0,#E7C36A);border-radius:10px;color:#3A2410;overflow:hidden}
+.zones{display:grid;grid-template-columns:1fr 1fr 1fr;height:100%;font-family:Oswald,sans-serif}
+.zones span{display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;border-right:1px solid rgba(0,0,0,.2)}
+.needle{position:absolute;top:0;bottom:0;left:16%;width:3px;background:var(--needle);transition:left .15s linear}
+.needle:after{content:"";position:absolute;top:0;left:-6px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid var(--needle)}
+input[type=range]{width:100%;accent-color:var(--needle)}
+.tape{background:var(--tape);color:#2B1C12;min-height:92px;padding:12px;font-family:"IBM Plex Mono",monospace;border-radius:4px}
+.stamp{display:inline-block;border:3px solid var(--needle);color:var(--needle);font-family:Oswald,sans-serif;letter-spacing:.08em;padding:2px 8px;transform:rotate(-6deg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font-family:Oswald,sans-serif;letter-spacing:.04em;background:#3A2416;color:var(--cream);border:2px solid var(--lamp);border-radius:8px;padding:8px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--lamp);color:#2B1C12}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.meter{height:10px;background:#1A100C;border-radius:99px;margin-top:8px}
+.meter span{display:block;height:100%;background:var(--lamp);width:0}
+.journal{background:#F6F0DC;color:#2B1C12;padding:18px;border-radius:12px;margin-top:18px}
+.journal a{color:#7A2E16}
+.js #player-static{display:none}
+@media(max-width:700px){h1{font-size:2.2rem}.scale{height:110px}}
+@media(prefers-reduced-motion:reduce){.needle{transition:none}}
+</style></head><body>
+<div class="set">
+  <section class="radio" aria-label="Приёмник">
+    <p class="freq">4625 кГц · облик страницы, не вывод исследования</p>
+    <h1>Правда или миф?</h1>
+    <p>12 сигналов из 14: двух карточек в переданных данных нет. Темы: УВБ-76, «Панкрат-11», цитата Ершова, ФНС.</p>
+    <div class="scale" id="scale">
+      <div class="zones"><span>ПРАВДА</span><span>МИФ</span><span>НЕ ПОДТВ.</span></div>
+      <div class="needle" id="needle"></div>
+    </div>
+    <label>Настройка <input id="dial" type="range" min="0" max="2" step="1" value="1" aria-valuetext="Миф"></label>
+    <p id="qtext"></p>
+    <div class="row">
+      <button type="button" id="go">Начать</button>
+      <button type="button" id="lock">Зафиксировать</button>
+      <button type="button" id="next">Дальше</button>
+      <button type="button" id="again">Пройти ещё раз</button>
+    </div>
+    <div class="tape" id="tape" aria-live="polite">Лента ждёт сигнал.</div>
+    <p id="score" aria-live="polite">Сигнал 0 из 12</p>
+    <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+  </section>
+  <section class="journal" id="journal">
+    <h2>Журнал всех вердиктов</h2>
+    <p>УВБ-76: назначение станции официально не раскрыто, оценки вероятности — не доказательства (проверка 15.12.2026). «Панкрат-11»: мистификация, вердикт «не подтверждено» как миф (29.10.2026). Ершов сверен 24.10.2026. ФНС: соглашение ЦБ и ФНС о признаках на 16.12.2026 не опубликовано. Семейные переводы, по заявлению ФНС и Минфина, под контроль не попадают. «Письма счастья» — разговорное название (BFM, 11.12.2026, URL в данных нет). Это не законопроект № 32298-9.</p>
+    <ol><li><p>УВБ-76 · проверка 15.12.2026</p><p><strong>1.</strong> УВБ-76 — это «Мёртвая рука» (система «Периметр»).</p><p class="verdict">МИФ</p><p>Почти исключено: депутат Картаполов 18.12.2024 — станция к «Периметру» отношения не имеет; Priyom FAQ на тот же вопрос отвечает «Нет». Станцию не раз прерывали и отключали без последствий.</p><p><a href="https://www.pnp.ru/politics/v-gosdume-raskryli-taynu-radiostancii-sudnogo-dnya-uvb-76.html" target="_blank" rel="noopener">«Парламентская газета», 18.12.2024</a> · <a href="https://priyom.org/military-stations/russia/the-buzzer/other-information/faq" target="_blank" rel="noopener">Priyom FAQ</a></p></li>
+<li><p>УВБ-76 · проверка 15.12.2026</p><p><strong>2.</strong> Название «УВБ-76» — ошибка западных слушателей.</p><p class="verdict">ПРАВДА</p><p>До 2010 года в сообщениях звучал позывной УЗБ-76. Общие позывные: УЗБ-76 (1997–07.09.2010), МДЖБ (07.09.2010–28.12.2015), ЖУОЗ (28.12.2015–начало 2019), АНВФ (2019–30.12.2020), НЖТИ (с 30.12.2020).</p><p><a href="https://priyom.org/military-stations/russia/the-buzzer/other-information/faq" target="_blank" rel="noopener">Priyom FAQ</a></p></li>
+<li><p>УВБ-76 · проверка 15.12.2026</p><p><strong>3.</strong> Свежая статья 100toolkit (декабрь 2026) расшифровала смысл сообщений УВБ-76.</p><p class="verdict">МИФ</p><p>Автор не взломал шифр: смысл «не выводится из эфира» (его слова). Он показал структуру: будничные сообщения идут по кругу из одного списка, учения — по фиксированному сценарию (структура частично подтверждена независимыми логами 2024 и 2026). Назначение официально не раскрыто; самая вероятная версия — военная сеть оповещения (Ленинградский военный округ).</p><p><a href="https://100toolkit.com/blog/uvb-76/" target="_blank" rel="noopener">100toolkit</a></p></li>
+<li><p>Панкрат-11 · проверка 29.10.2026</p><p><strong>4.</strong> В СССР Колмогоров создал секретный ИИ «Панкрат-11», и его уничтожил КГБ.</p><p class="verdict">МИФ</p><p>Вердикт исследования: МИФ (не подтверждено). Газетная мистификация: статья писателя-фантаста Анатолия Юркина «Искусственный интеллект был создан и уничтожен», «Новый Петербургъ» №767, 26.01.2006, с. 4. По сюжету ИИ создан на материалах НЛО, упавшего под Кокчетавом. В научной литературе по истории советской кибернетики и в биографии Колмогорова такого проекта нет; ссылок на документы и свидетелей в статье нет.</p><p><a href="https://vazhenin33.ru/?p=2058" target="_blank" rel="noopener">пересказ статьи Юркина</a></p></li>
+<li><p>Цитата Ершова · проверка 24.10.2026</p><blockquote>…для программистов наступают трудные времена. Объём и сложность программ возрастают непропорционально по отношению к зарплате. Романтический ореол непостижимости этой профессии, если он когда-либо и существовал, начинает меркнуть. На Западе софтверхаусы тают как вчерашний снег, а программисты начинают пополнять армию безработных.</blockquote><p><strong>5.</strong> Эти слова действительно написал Андрей Ершов.</p><p class="verdict">ПРАВДА</p><p>Текст подлинный: начало статьи А. П. Ершова «О человеческом и эстетическом факторах в программировании», журнал «Кибернетика», 1972, № 5, с. 95–99 (сверено со сканом оттиска в Архиве Ершова). Смысловых расхождений с ходящей цитатой нет; формально: она начинается с середины предложения, у Ершова слово «плен» в кавычках.</p><p><a href="https://ershov.iis.nsk.su/files/archive/202/202%2C262.jpg" target="_blank" rel="noopener">скан оттиска в Архиве Ершова</a> · <a href="https://doi.org/10.1145/361454.361458" target="_blank" rel="noopener">doi.org/10.1145/361454.361458</a></p></li>
+<li><p>Цитата Ершова · проверка 24.10.2026</p><p><strong>6.</strong> Ершов произнёс это как пленарный доклад на конгрессе IFIP 1971 в Любляне.</p><p class="verdict">МИФ</p><p>Это застольная речь (Luncheon Address) на Spring Joint Computer Conference AFIPS в Атлантик-Сити, 16–18 мая 1972 года. В Любляне (IFIP 71, 23–28.08.1971) Ершов выступал с другим докладом — «Theory of Program Schemata». Английская версия: Communications of the ACM, vol. 15, no. 7, июль 1972, с. 501–505.</p><p><a href="https://doi.org/10.1145/361454.361458" target="_blank" rel="noopener">Communications of the ACM</a></p></li>
+<li><p>Цитата Ершова · проверка 24.10.2026</p><p><strong>7.</strong> Ершов считал эту тенденцию (программист «в плену» у администраторов) ошибочной.</p><p class="verdict">МИФ</p><p>Следующая фраза оригинала: «У читателя не должно создаться впечатления, что автор считает эту тенденцию неправильной. Недостаточная эффективность труда программистов является, может быть, главной причиной…». Без продолжения конец цитаты читается как ирония, а Ершов говорит всерьёз.</p><p><a href="https://ershov.iis.nsk.su/files/archive/202/202%2C262.jpg" target="_blank" rel="noopener">скан оттиска</a></p></li>
+<li><p>ФНС и переводы · проверка 16.12.2026</p><p>Закон принят — Федеральный закон от 30.11.2026 № 363-ФЗ (принят Госдумой 24.11.2026, одобрен Советом Федерации 27.11.2026, подписан 30.11.2026).</p><p><strong>8.</strong> С 1 января 2027 года ЦБ начнёт передавать ФНС сведения о переводах граждан.</p><p class="verdict">ВЕРНО, С ОГОВОРКОЙ</p><p>П. 9.7 ст. 85 НК РФ вступает в силу 01.01.2027: ЦБ направляет в ФНС сведения о физлицах, чьи операции по счетам (кроме расчётных) имеют «признаки систематического получения доходов от иных физлиц». Сами признаки в законе не названы — их определит соглашение ЦБ и ФНС; сведений о его подписании на 16.12.2026 нет. Отдельного URL статьи НК в переданных данных нет.</p><p><a href="http://www.kremlin.ru/acts/bank/53868/print" target="_blank" rel="noopener">закон № 363-ФЗ</a> · <a href="https://www.interfax.ru/business/1131025" target="_blank" rel="noopener">Интерфакс</a></p></li>
+<li><p>ФНС и переводы · проверка 16.12.2026</p><p><strong>9.</strong> ФНС сможет запрашивать у банков выписки по счетам вне обычной проверки.</p><p class="verdict">ВЕРНО</p><p>Новое основание в п. 2 ст. 86 НК РФ (для физлиц, не ИП). Раньше — только при взыскании долга, проверке или истребовании документов. Отдельного URL этой статьи в переданных данных нет.</p><p><a href="http://www.kremlin.ru/acts/bank/53868/print" target="_blank" rel="noopener">закон № 363-ФЗ</a> · <a href="https://www.interfax.ru/business/1131025" target="_blank" rel="noopener">Интерфакс</a></p></li>
+<li><p>ФНС и переводы · проверка 16.12.2026</p><p><strong>10.</strong> Окончательный порог будет 1–1,5 млн ₽ в год.</p><p class="verdict">НЕ ПОДТВЕРЖДЕНО</p><p>Такой вилки нет ни в одном найденном источнике. В законе порога нет; ориентиром Минфин/ФНС называли 2,4 млн ₽ незадекларированного дохода в год (= предел самозанятого и ставки НДФЛ 13%).</p><p><a href="https://rg.ru/2026/04/17/fns-oprovergaet-zaiavleniia-o-popadanii-pod-kontrol-perevodov-10-mln-grazhdan.html" target="_blank" rel="noopener">«Российская газета», 17.04.2026</a></p></li>
+<li><p>ФНС и переводы · проверка 16.12.2026</p><p><strong>11.</strong> Первые «письма счастья» придут уже в феврале.</p><p class="verdict">НЕ ПОДТВЕРЖДЕНО</p><p>Сроков рассылки ни ФНС, ни Минфин, ни ЦБ не называли; ФНС в апреле называла оценки охвата преждевременными.</p><p><a href="https://rg.ru/2026/04/17/fns-oprovergaet-zaiavleniia-o-popadanii-pod-kontrol-perevodov-10-mln-grazhdan.html" target="_blank" rel="noopener">«Российская газета», 17.04.2026</a></p></li>
+<li><p>ФНС и переводы · проверка 16.12.2026</p><p><strong>12.</strong> Переводы за 2026 год под новую норму не попадают — налог платить не нужно.</p><p class="verdict">ПЕРВАЯ ЧАСТЬ ВЕРНА, ВТОРАЯ НЕТ</p><p>П. 9.7 ст. 85 применяется к операциям с 01.01.2027 (ст. 14, ч. 30 закона), но налог с доходов 2026 года платить нужно: декларация 3-НДФЛ за 2026 год — до 30.04.2027 (ст. 229 НК РФ).</p><p><a href="https://www.consultant.ru/document/cons_doc_LAW_550080/c7f026b7764e8984216a49254aa592fda4abd50b/" target="_blank" rel="noopener">КонсультантПлюс, ст. 229 НК РФ</a></p></li></ol>
+    <h2>Как это сделано</h2>
+    <p>Панель — вёрстка, не фотография. Стрелка — ползунок на три зоны. Звук — короткий шум из Web Audio только по кнопке «Зафиксировать», без файла и без сети. Courier Prime не содержит кириллицы в файлах OFL, поэтому русская лента набрана IBM Plex Mono, а Oswald — вывеска. Без скрипта журнал ниже уже содержит все 12 вердиктов и источники.</p>
+  </section>
 </div>
-<div class="quiz-ui panel" id="quiz-start-panel">
-  <p>Двенадцать карточек по одной. После ответа — вердикт, короткое пояснение и ссылка.</p>
-  <button type="button" id="quiz-start">Начать</button>
-</div>
-<div id="quiz-player" aria-live="polite">
-<article class="q-card" data-q="1" data-ok="mif">
-      <p class="kicker">УВБ-76 · проверка 15.12.2026 · 1 из 12</p>
-      <h2 tabindex="-1">Утверждение 1</h2>
-      
-      <p>УВБ-76 — это «Мёртвая рука» (система «Периметр»).</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 1">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-red">МИФ</span></p>
-      <p>Почти исключено: депутат Картаполов 18.12.2024 — станция к «Периметру» отношения не имеет; Priyom FAQ на тот же вопрос отвечает «Нет». Станцию не раз прерывали и отключали без последствий.</p>
-      <p><a href="https://www.pnp.ru/politics/v-gosdume-raskryli-taynu-radiostancii-sudnogo-dnya-uvb-76.html" target="_blank" rel="noopener">«Парламентская газета», 18.12.2024</a> · <a href="https://priyom.org/military-stations/russia/the-buzzer/other-information/faq" target="_blank" rel="noopener">Priyom FAQ</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="2" data-ok="pravda">
-      <p class="kicker">УВБ-76 · проверка 15.12.2026 · 2 из 12</p>
-      <h2 tabindex="-1">Утверждение 2</h2>
-      
-      <p>Название «УВБ-76» — ошибка западных слушателей.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 2">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-green">ПРАВДА</span></p>
-      <p>До 2010 года в сообщениях звучал позывной УЗБ-76. Общие позывные: УЗБ-76 (1997–07.09.2010), МДЖБ (07.09.2010–28.12.2015), ЖУОЗ (28.12.2015–начало 2019), АНВФ (2019–30.12.2020), НЖТИ (с 30.12.2020).</p>
-      <p><a href="https://priyom.org/military-stations/russia/the-buzzer/other-information/faq" target="_blank" rel="noopener">Priyom FAQ</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="3" data-ok="mif">
-      <p class="kicker">УВБ-76 · проверка 15.12.2026 · 3 из 12</p>
-      <h2 tabindex="-1">Утверждение 3</h2>
-      
-      <p>Свежая статья 100toolkit (декабрь 2026) расшифровала смысл сообщений УВБ-76.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 3">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-red">МИФ</span></p>
-      <p>Автор не взломал шифр: смысл «не выводится из эфира» (его слова). Он показал структуру: будничные сообщения идут по кругу из одного списка, учения — по фиксированному сценарию (структура частично подтверждена независимыми логами 2024 и 2026). Назначение официально не раскрыто; самая вероятная версия — военная сеть оповещения (Ленинградский военный округ).</p>
-      <p><a href="https://100toolkit.com/blog/uvb-76/" target="_blank" rel="noopener">100toolkit</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="4" data-ok="mif">
-      <p class="kicker">Панкрат-11 · проверка 29.10.2026 · 4 из 12</p>
-      <h2 tabindex="-1">Утверждение 4</h2>
-      
-      <p>В СССР Колмогоров создал секретный ИИ «Панкрат-11», и его уничтожил КГБ.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 4">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-red">МИФ</span></p>
-      <p>Вердикт исследования: МИФ (не подтверждено). Газетная мистификация: статья писателя-фантаста Анатолия Юркина «Искусственный интеллект был создан и уничтожен», «Новый Петербургъ» №767, 26.01.2006, с. 4. По сюжету ИИ создан на материалах НЛО, упавшего под Кокчетавом. В научной литературе по истории советской кибернетики и в биографии Колмогорова такого проекта нет; ссылок на документы и свидетелей в статье нет.</p>
-      <p><a href="https://vazhenin33.ru/?p=2058" target="_blank" rel="noopener">пересказ статьи Юркина</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="5" data-ok="pravda">
-      <p class="kicker">Цитата Ершова · проверка 24.10.2026 · 5 из 12</p>
-      <h2 tabindex="-1">Утверждение 5</h2>
-      <blockquote><p>…для программистов наступают трудные времена. Объём и сложность программ возрастают непропорционально по отношению к зарплате. Романтический ореол непостижимости этой профессии, если он когда-либо и существовал, начинает меркнуть. На Западе софтверхаусы тают как вчерашний снег, а программисты начинают пополнять армию безработных.</p></blockquote>
-      <p>Эти слова действительно написал Андрей Ершов.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 5">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-green">ПРАВДА</span></p>
-      <p>Текст подлинный: начало статьи А. П. Ершова «О человеческом и эстетическом факторах в программировании», журнал «Кибернетика», 1972, № 5, с. 95–99 (сверено со сканом оттиска в Архиве Ершова). Смысловых расхождений с ходящей цитатой нет; формально: она начинается с середины предложения, у Ершова слово «плен» в кавычках.</p>
-      <p><a href="https://ershov.iis.nsk.su/files/archive/202/202%2C262.jpg" target="_blank" rel="noopener">скан оттиска в Архиве Ершова</a> · <a href="https://doi.org/10.1145/361454.361458" target="_blank" rel="noopener">doi.org/10.1145/361454.361458</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="6" data-ok="mif">
-      <p class="kicker">Цитата Ершова · проверка 24.10.2026 · 6 из 12</p>
-      <h2 tabindex="-1">Утверждение 6</h2>
-      
-      <p>Ершов произнёс это как пленарный доклад на конгрессе IFIP 1971 в Любляне.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 6">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-red">МИФ</span></p>
-      <p>Это застольная речь (Luncheon Address) на Spring Joint Computer Conference AFIPS в Атлантик-Сити, 16–18 мая 1972 года. В Любляне (IFIP 71, 23–28.08.1971) Ершов выступал с другим докладом — «Theory of Program Schemata». Английская версия: Communications of the ACM, vol. 15, no. 7, июль 1972, с. 501–505.</p>
-      <p><a href="https://doi.org/10.1145/361454.361458" target="_blank" rel="noopener">Communications of the ACM</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="7" data-ok="mif">
-      <p class="kicker">Цитата Ершова · проверка 24.10.2026 · 7 из 12</p>
-      <h2 tabindex="-1">Утверждение 7</h2>
-      
-      <p>Ершов считал эту тенденцию (программист «в плену» у администраторов) ошибочной.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 7">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-red">МИФ</span></p>
-      <p>Следующая фраза оригинала: «У читателя не должно создаться впечатления, что автор считает эту тенденцию неправильной. Недостаточная эффективность труда программистов является, может быть, главной причиной…». Без продолжения конец цитаты читается как ирония, а Ершов говорит всерьёз.</p>
-      <p><a href="https://ershov.iis.nsk.su/files/archive/202/202%2C262.jpg" target="_blank" rel="noopener">скан оттиска</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="8" data-ok="partial">
-      <p class="kicker">ФНС и переводы · проверка 16.12.2026 · 8 из 12</p>
-      <h2 tabindex="-1">Утверждение 8</h2>
-      <p class="soft">Закон принят — Федеральный закон от 30.11.2026 № 363-ФЗ (принят Госдумой 24.11.2026, одобрен Советом Федерации 27.11.2026, подписан 30.11.2026).</p>
-      <p>С 1 января 2027 года ЦБ начнёт передавать ФНС сведения о переводах граждан.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 8">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-<button type="button" class="choice" data-choice="partial">Не подтверждено / частично</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-amber">ВЕРНО, С ОГОВОРКОЙ</span></p>
-      <p>П. 9.7 ст. 85 НК РФ вступает в силу 01.01.2027: ЦБ направляет в ФНС сведения о физлицах, чьи операции по счетам (кроме расчётных) имеют «признаки систематического получения доходов от иных физлиц». Сами признаки в законе не названы — их определит соглашение ЦБ и ФНС; сведений о его подписании на 16.12.2026 нет. Отдельного URL статьи НК в переданных данных нет.</p>
-      <p><a href="http://www.kremlin.ru/acts/bank/53868/print" target="_blank" rel="noopener">закон № 363-ФЗ</a> · <a href="https://www.interfax.ru/business/1131025" target="_blank" rel="noopener">Интерфакс</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="9" data-ok="pravda">
-      <p class="kicker">ФНС и переводы · проверка 16.12.2026 · 9 из 12</p>
-      <h2 tabindex="-1">Утверждение 9</h2>
-      
-      <p>ФНС сможет запрашивать у банков выписки по счетам вне обычной проверки.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 9">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-green">ВЕРНО</span></p>
-      <p>Новое основание в п. 2 ст. 86 НК РФ (для физлиц, не ИП). Раньше — только при взыскании долга, проверке или истребовании документов. Отдельного URL этой статьи в переданных данных нет.</p>
-      <p><a href="http://www.kremlin.ru/acts/bank/53868/print" target="_blank" rel="noopener">закон № 363-ФЗ</a> · <a href="https://www.interfax.ru/business/1131025" target="_blank" rel="noopener">Интерфакс</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="10" data-ok="partial">
-      <p class="kicker">ФНС и переводы · проверка 16.12.2026 · 10 из 12</p>
-      <h2 tabindex="-1">Утверждение 10</h2>
-      
-      <p>Окончательный порог будет 1–1,5 млн ₽ в год.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 10">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-<button type="button" class="choice" data-choice="partial">Не подтверждено / частично</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-grey">НЕ ПОДТВЕРЖДЕНО</span></p>
-      <p>Такой вилки нет ни в одном найденном источнике. В законе порога нет; ориентиром Минфин/ФНС называли 2,4 млн ₽ незадекларированного дохода в год (= предел самозанятого и ставки НДФЛ 13%).</p>
-      <p><a href="https://rg.ru/2026/04/17/fns-oprovergaet-zaiavleniia-o-popadanii-pod-kontrol-perevodov-10-mln-grazhdan.html" target="_blank" rel="noopener">«Российская газета», 17.04.2026</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="11" data-ok="partial">
-      <p class="kicker">ФНС и переводы · проверка 16.12.2026 · 11 из 12</p>
-      <h2 tabindex="-1">Утверждение 11</h2>
-      
-      <p>Первые «письма счастья» придут уже в феврале.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 11">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-<button type="button" class="choice" data-choice="partial">Не подтверждено / частично</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-grey">НЕ ПОДТВЕРЖДЕНО</span></p>
-      <p>Сроков рассылки ни ФНС, ни Минфин, ни ЦБ не называли; ФНС в апреле называла оценки охвата преждевременными.</p>
-      <p><a href="https://rg.ru/2026/04/17/fns-oprovergaet-zaiavleniia-o-popadanii-pod-kontrol-perevodov-10-mln-grazhdan.html" target="_blank" rel="noopener">«Российская газета», 17.04.2026</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-<article class="q-card" data-q="12" data-ok="partial">
-      <p class="kicker">ФНС и переводы · проверка 16.12.2026 · 12 из 12</p>
-      <h2 tabindex="-1">Утверждение 12</h2>
-      
-      <p>Переводы за 2026 год под новую норму не попадают — налог платить не нужно.</p>
-      <div class="answers" role="group" aria-label="Ответ на утверждение 12">
-        <button type="button" class="choice" data-choice="pravda">Правда</button>
-<button type="button" class="choice" data-choice="mif">Миф</button>
-<button type="button" class="choice" data-choice="partial">Не подтверждено / частично</button>
-      </div>
-      <div class="q-reveal">
-      <p><span class="badge badge-amber">ПЕРВАЯ ЧАСТЬ ВЕРНА, ВТОРАЯ НЕТ</span></p>
-      <p>П. 9.7 ст. 85 применяется к операциям с 01.01.2027 (ст. 14, ч. 30 закона), но налог с доходов 2026 года платить нужно: декларация 3-НДФЛ за 2026 год — до 30.04.2027 (ст. 229 НК РФ).</p>
-      <p><a href="https://www.consultant.ru/document/cons_doc_LAW_550080/c7f026b7764e8984216a49254aa592fda4abd50b/" target="_blank" rel="noopener">КонсультантПлюс, ст. 229 НК РФ</a></p>
-    </div>
-      <p><button type="button" class="next">Дальше</button></p>
-    </article>
-</div>
-<div class="quiz-score panel" id="quiz-score" tabindex="-1">
-  <h2>Счёт</h2>
-  <p id="quiz-score-text"></p>
-  <button type="button" id="quiz-again">Пройти ещё раз</button>
-</div>
-<h2>Все вопросы и ответы</h2>
-<ol class="clean" id="all-answers">
-<li id="a1">
-          <p class="soft">УВБ-76 · проверка 15.12.2026</p>
-          
-          <p><strong>1.</strong> УВБ-76 — это «Мёртвая рука» (система «Периметр»).</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-red">МИФ</span></p>
-      <p>Почти исключено: депутат Картаполов 18.12.2024 — станция к «Периметру» отношения не имеет; Priyom FAQ на тот же вопрос отвечает «Нет». Станцию не раз прерывали и отключали без последствий.</p>
-      <p><a href="https://www.pnp.ru/politics/v-gosdume-raskryli-taynu-radiostancii-sudnogo-dnya-uvb-76.html" target="_blank" rel="noopener">«Парламентская газета», 18.12.2024</a> · <a href="https://priyom.org/military-stations/russia/the-buzzer/other-information/faq" target="_blank" rel="noopener">Priyom FAQ</a></p>
-    </div>
-          <p class="mine soft" data-for="1"></p>
-        </li>
-<li id="a2">
-          <p class="soft">УВБ-76 · проверка 15.12.2026</p>
-          
-          <p><strong>2.</strong> Название «УВБ-76» — ошибка западных слушателей.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-green">ПРАВДА</span></p>
-      <p>До 2010 года в сообщениях звучал позывной УЗБ-76. Общие позывные: УЗБ-76 (1997–07.09.2010), МДЖБ (07.09.2010–28.12.2015), ЖУОЗ (28.12.2015–начало 2019), АНВФ (2019–30.12.2020), НЖТИ (с 30.12.2020).</p>
-      <p><a href="https://priyom.org/military-stations/russia/the-buzzer/other-information/faq" target="_blank" rel="noopener">Priyom FAQ</a></p>
-    </div>
-          <p class="mine soft" data-for="2"></p>
-        </li>
-<li id="a3">
-          <p class="soft">УВБ-76 · проверка 15.12.2026</p>
-          
-          <p><strong>3.</strong> Свежая статья 100toolkit (декабрь 2026) расшифровала смысл сообщений УВБ-76.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-red">МИФ</span></p>
-      <p>Автор не взломал шифр: смысл «не выводится из эфира» (его слова). Он показал структуру: будничные сообщения идут по кругу из одного списка, учения — по фиксированному сценарию (структура частично подтверждена независимыми логами 2024 и 2026). Назначение официально не раскрыто; самая вероятная версия — военная сеть оповещения (Ленинградский военный округ).</p>
-      <p><a href="https://100toolkit.com/blog/uvb-76/" target="_blank" rel="noopener">100toolkit</a></p>
-    </div>
-          <p class="mine soft" data-for="3"></p>
-        </li>
-<li id="a4">
-          <p class="soft">Панкрат-11 · проверка 29.10.2026</p>
-          
-          <p><strong>4.</strong> В СССР Колмогоров создал секретный ИИ «Панкрат-11», и его уничтожил КГБ.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-red">МИФ</span></p>
-      <p>Вердикт исследования: МИФ (не подтверждено). Газетная мистификация: статья писателя-фантаста Анатолия Юркина «Искусственный интеллект был создан и уничтожен», «Новый Петербургъ» №767, 26.01.2006, с. 4. По сюжету ИИ создан на материалах НЛО, упавшего под Кокчетавом. В научной литературе по истории советской кибернетики и в биографии Колмогорова такого проекта нет; ссылок на документы и свидетелей в статье нет.</p>
-      <p><a href="https://vazhenin33.ru/?p=2058" target="_blank" rel="noopener">пересказ статьи Юркина</a></p>
-    </div>
-          <p class="mine soft" data-for="4"></p>
-        </li>
-<li id="a5">
-          <p class="soft">Цитата Ершова · проверка 24.10.2026</p>
-          <blockquote><p>…для программистов наступают трудные времена. Объём и сложность программ возрастают непропорционально по отношению к зарплате. Романтический ореол непостижимости этой профессии, если он когда-либо и существовал, начинает меркнуть. На Западе софтверхаусы тают как вчерашний снег, а программисты начинают пополнять армию безработных.</p></blockquote>
-          <p><strong>5.</strong> Эти слова действительно написал Андрей Ершов.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-green">ПРАВДА</span></p>
-      <p>Текст подлинный: начало статьи А. П. Ершова «О человеческом и эстетическом факторах в программировании», журнал «Кибернетика», 1972, № 5, с. 95–99 (сверено со сканом оттиска в Архиве Ершова). Смысловых расхождений с ходящей цитатой нет; формально: она начинается с середины предложения, у Ершова слово «плен» в кавычках.</p>
-      <p><a href="https://ershov.iis.nsk.su/files/archive/202/202%2C262.jpg" target="_blank" rel="noopener">скан оттиска в Архиве Ершова</a> · <a href="https://doi.org/10.1145/361454.361458" target="_blank" rel="noopener">doi.org/10.1145/361454.361458</a></p>
-    </div>
-          <p class="mine soft" data-for="5"></p>
-        </li>
-<li id="a6">
-          <p class="soft">Цитата Ершова · проверка 24.10.2026</p>
-          
-          <p><strong>6.</strong> Ершов произнёс это как пленарный доклад на конгрессе IFIP 1971 в Любляне.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-red">МИФ</span></p>
-      <p>Это застольная речь (Luncheon Address) на Spring Joint Computer Conference AFIPS в Атлантик-Сити, 16–18 мая 1972 года. В Любляне (IFIP 71, 23–28.08.1971) Ершов выступал с другим докладом — «Theory of Program Schemata». Английская версия: Communications of the ACM, vol. 15, no. 7, июль 1972, с. 501–505.</p>
-      <p><a href="https://doi.org/10.1145/361454.361458" target="_blank" rel="noopener">Communications of the ACM</a></p>
-    </div>
-          <p class="mine soft" data-for="6"></p>
-        </li>
-<li id="a7">
-          <p class="soft">Цитата Ершова · проверка 24.10.2026</p>
-          
-          <p><strong>7.</strong> Ершов считал эту тенденцию (программист «в плену» у администраторов) ошибочной.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-red">МИФ</span></p>
-      <p>Следующая фраза оригинала: «У читателя не должно создаться впечатления, что автор считает эту тенденцию неправильной. Недостаточная эффективность труда программистов является, может быть, главной причиной…». Без продолжения конец цитаты читается как ирония, а Ершов говорит всерьёз.</p>
-      <p><a href="https://ershov.iis.nsk.su/files/archive/202/202%2C262.jpg" target="_blank" rel="noopener">скан оттиска</a></p>
-    </div>
-          <p class="mine soft" data-for="7"></p>
-        </li>
-<li id="a8">
-          <p class="soft">ФНС и переводы · проверка 16.12.2026</p>
-          <p class="soft">Закон принят — Федеральный закон от 30.11.2026 № 363-ФЗ (принят Госдумой 24.11.2026, одобрен Советом Федерации 27.11.2026, подписан 30.11.2026).</p>
-          <p><strong>8.</strong> С 1 января 2027 года ЦБ начнёт передавать ФНС сведения о переводах граждан.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-amber">ВЕРНО, С ОГОВОРКОЙ</span></p>
-      <p>П. 9.7 ст. 85 НК РФ вступает в силу 01.01.2027: ЦБ направляет в ФНС сведения о физлицах, чьи операции по счетам (кроме расчётных) имеют «признаки систематического получения доходов от иных физлиц». Сами признаки в законе не названы — их определит соглашение ЦБ и ФНС; сведений о его подписании на 16.12.2026 нет. Отдельного URL статьи НК в переданных данных нет.</p>
-      <p><a href="http://www.kremlin.ru/acts/bank/53868/print" target="_blank" rel="noopener">закон № 363-ФЗ</a> · <a href="https://www.interfax.ru/business/1131025" target="_blank" rel="noopener">Интерфакс</a></p>
-    </div>
-          <p class="mine soft" data-for="8"></p>
-        </li>
-<li id="a9">
-          <p class="soft">ФНС и переводы · проверка 16.12.2026</p>
-          
-          <p><strong>9.</strong> ФНС сможет запрашивать у банков выписки по счетам вне обычной проверки.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-green">ВЕРНО</span></p>
-      <p>Новое основание в п. 2 ст. 86 НК РФ (для физлиц, не ИП). Раньше — только при взыскании долга, проверке или истребовании документов. Отдельного URL этой статьи в переданных данных нет.</p>
-      <p><a href="http://www.kremlin.ru/acts/bank/53868/print" target="_blank" rel="noopener">закон № 363-ФЗ</a> · <a href="https://www.interfax.ru/business/1131025" target="_blank" rel="noopener">Интерфакс</a></p>
-    </div>
-          <p class="mine soft" data-for="9"></p>
-        </li>
-<li id="a10">
-          <p class="soft">ФНС и переводы · проверка 16.12.2026</p>
-          
-          <p><strong>10.</strong> Окончательный порог будет 1–1,5 млн ₽ в год.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-grey">НЕ ПОДТВЕРЖДЕНО</span></p>
-      <p>Такой вилки нет ни в одном найденном источнике. В законе порога нет; ориентиром Минфин/ФНС называли 2,4 млн ₽ незадекларированного дохода в год (= предел самозанятого и ставки НДФЛ 13%).</p>
-      <p><a href="https://rg.ru/2026/04/17/fns-oprovergaet-zaiavleniia-o-popadanii-pod-kontrol-perevodov-10-mln-grazhdan.html" target="_blank" rel="noopener">«Российская газета», 17.04.2026</a></p>
-    </div>
-          <p class="mine soft" data-for="10"></p>
-        </li>
-<li id="a11">
-          <p class="soft">ФНС и переводы · проверка 16.12.2026</p>
-          
-          <p><strong>11.</strong> Первые «письма счастья» придут уже в феврале.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-grey">НЕ ПОДТВЕРЖДЕНО</span></p>
-      <p>Сроков рассылки ни ФНС, ни Минфин, ни ЦБ не называли; ФНС в апреле называла оценки охвата преждевременными.</p>
-      <p><a href="https://rg.ru/2026/04/17/fns-oprovergaet-zaiavleniia-o-popadanii-pod-kontrol-perevodov-10-mln-grazhdan.html" target="_blank" rel="noopener">«Российская газета», 17.04.2026</a></p>
-    </div>
-          <p class="mine soft" data-for="11"></p>
-        </li>
-<li id="a12">
-          <p class="soft">ФНС и переводы · проверка 16.12.2026</p>
-          
-          <p><strong>12.</strong> Переводы за 2026 год под новую норму не попадают — налог платить не нужно.</p>
-          <div class="q-reveal">
-      <p><span class="badge badge-amber">ПЕРВАЯ ЧАСТЬ ВЕРНА, ВТОРАЯ НЕТ</span></p>
-      <p>П. 9.7 ст. 85 применяется к операциям с 01.01.2027 (ст. 14, ч. 30 закона), но налог с доходов 2026 года платить нужно: декларация 3-НДФЛ за 2026 год — до 30.04.2027 (ст. 229 НК РФ).</p>
-      <p><a href="https://www.consultant.ru/document/cons_doc_LAW_550080/c7f026b7764e8984216a49254aa592fda4abd50b/" target="_blank" rel="noopener">КонсультантПлюс, ст. 229 НК РФ</a></p>
-    </div>
-          <p class="mine soft" data-for="12"></p>
-        </li>
-</ol>
-<h2>Источник и оговорки</h2>
-<div class="panel">
-  <p>Даты проверок: УВБ-76 — 15.12.2026, «Панкрат-11» — 29.10.2026, цитата Ершова — 24.10.2026, ФНС и переводы — 16.12.2026.</p>
-  <ul class="clean">
-    <li><a href="https://app.notion.com/p/4367c7cee8c9814097eec46572b06c95">УВБ-76 (Жужжалка): что известно и что миф</a></li>
-    <li><a href="https://app.notion.com/p/4087c7cee8c981a1b686ea7e4cbfd6a4">Проект «Панкрат-11»: правда или выдумка?</a></li>
-    <li><a href="https://app.notion.com/p/4037c7cee8c9817faccfd57d4383a6cf">Цитата Ершова о программистах (1972): проверка источника</a></li>
-    <li><a href="https://app.notion.com/p/4387c7cee8c9814592bec9a61cad1f2d">Передача данных о переводах в ФНС с 2027</a></li>
-  </ul>
-  <p>Семейные переводы по заявлению ФНС и Минфина под контроль не попадают. «Письма счастья» — разговорное название, в источниках только как сценарий налогового консультанта (BFM, 11.12.2026; URL этой публикации в переданных данных нет). Это не антидропперский закон (законопроект № 32298-9, не принят).</p>
-  <p>Ответ «Правда» совпадает с вердиктами ПРАВДА и ВЕРНО. «Миф» — с МИФ. «Не подтверждено / частично» — с НЕ ПОДТВЕРЖДЕНО, ВЕРНО С ОГОВОРКОЙ и «ПЕРВАЯ ЧАСТЬ ВЕРНА…».</p>
-</div>
-
-</main>
+<script type="application/json" id="quiz-data">[{"topic": "УВБ-76", "date": "15.12.2026", "text": "УВБ-76 — это «Мёртвая рука» (система «Периметр»).", "ok": "mif", "verdict": "МИФ", "explain": "Почти исключено: депутат Картаполов 18.12.2024 — станция к «Периметру» отношения не имеет; Priyom FAQ на тот же вопрос отвечает «Нет». Станцию не раз прерывали и отключали без последствий.", "quote": "", "context": ""}, {"topic": "УВБ-76", "date": "15.12.2026", "text": "Название «УВБ-76» — ошибка западных слушателей.", "ok": "pravda", "verdict": "ПРАВДА", "explain": "До 2010 года в сообщениях звучал позывной УЗБ-76. Общие позывные: УЗБ-76 (1997–07.09.2010), МДЖБ (07.09.2010–28.12.2015), ЖУОЗ (28.12.2015–начало 2019), АНВФ (2019–30.12.2020), НЖТИ (с 30.12.2020).", "quote": "", "context": ""}, {"topic": "УВБ-76", "date": "15.12.2026", "text": "Свежая статья 100toolkit (декабрь 2026) расшифровала смысл сообщений УВБ-76.", "ok": "mif", "verdict": "МИФ", "explain": "Автор не взломал шифр: смысл «не выводится из эфира» (его слова). Он показал структуру: будничные сообщения идут по кругу из одного списка, учения — по фиксированному сценарию (структура частично подтверждена независимыми логами 2024 и 2026). Назначение официально не раскрыто; самая вероятная версия — военная сеть оповещения (Ленинградский военный округ).", "quote": "", "context": ""}, {"topic": "Панкрат-11", "date": "29.10.2026", "text": "В СССР Колмогоров создал секретный ИИ «Панкрат-11», и его уничтожил КГБ.", "ok": "mif", "verdict": "МИФ", "explain": "Вердикт исследования: МИФ (не подтверждено). Газетная мистификация: статья писателя-фантаста Анатолия Юркина «Искусственный интеллект был создан и уничтожен», «Новый Петербургъ» №767, 26.01.2006, с. 4. По сюжету ИИ создан на материалах НЛО, упавшего под Кокчетавом. В научной литературе по истории советской кибернетики и в биографии Колмогорова такого проекта нет; ссылок на документы и свидетелей в статье нет.", "quote": "", "context": ""}, {"topic": "Цитата Ершова", "date": "24.10.2026", "text": "Эти слова действительно написал Андрей Ершов.", "ok": "pravda", "verdict": "ПРАВДА", "explain": "Текст подлинный: начало статьи А. П. Ершова «О человеческом и эстетическом факторах в программировании», журнал «Кибернетика», 1972, № 5, с. 95–99 (сверено со сканом оттиска в Архиве Ершова). Смысловых расхождений с ходящей цитатой нет; формально: она начинается с середины предложения, у Ершова слово «плен» в кавычках.", "quote": "…для программистов наступают трудные времена. Объём и сложность программ возрастают непропорционально по отношению к зарплате. Романтический ореол непостижимости этой профессии, если он когда-либо и существовал, начинает меркнуть. На Западе софтверхаусы тают как вчерашний снег, а программисты начинают пополнять армию безработных.", "context": ""}, {"topic": "Цитата Ершова", "date": "24.10.2026", "text": "Ершов произнёс это как пленарный доклад на конгрессе IFIP 1971 в Любляне.", "ok": "mif", "verdict": "МИФ", "explain": "Это застольная речь (Luncheon Address) на Spring Joint Computer Conference AFIPS в Атлантик-Сити, 16–18 мая 1972 года. В Любляне (IFIP 71, 23–28.08.1971) Ершов выступал с другим докладом — «Theory of Program Schemata». Английская версия: Communications of the ACM, vol. 15, no. 7, июль 1972, с. 501–505.", "quote": "", "context": ""}, {"topic": "Цитата Ершова", "date": "24.10.2026", "text": "Ершов считал эту тенденцию (программист «в плену» у администраторов) ошибочной.", "ok": "mif", "verdict": "МИФ", "explain": "Следующая фраза оригинала: «У читателя не должно создаться впечатления, что автор считает эту тенденцию неправильной. Недостаточная эффективность труда программистов является, может быть, главной причиной…». Без продолжения конец цитаты читается как ирония, а Ершов говорит всерьёз.", "quote": "", "context": ""}, {"topic": "ФНС и переводы", "date": "16.12.2026", "text": "С 1 января 2027 года ЦБ начнёт передавать ФНС сведения о переводах граждан.", "ok": "partial", "verdict": "ВЕРНО, С ОГОВОРКОЙ", "explain": "П. 9.7 ст. 85 НК РФ вступает в силу 01.01.2027: ЦБ направляет в ФНС сведения о физлицах, чьи операции по счетам (кроме расчётных) имеют «признаки систематического получения доходов от иных физлиц». Сами признаки в законе не названы — их определит соглашение ЦБ и ФНС; сведений о его подписании на 16.12.2026 нет. Отдельного URL статьи НК в переданных данных нет.", "quote": "", "context": "Закон принят — Федеральный закон от 30.11.2026 № 363-ФЗ (принят Госдумой 24.11.2026, одобрен Советом Федерации 27.11.2026, подписан 30.11.2026)."}, {"topic": "ФНС и переводы", "date": "16.12.2026", "text": "ФНС сможет запрашивать у банков выписки по счетам вне обычной проверки.", "ok": "pravda", "verdict": "ВЕРНО", "explain": "Новое основание в п. 2 ст. 86 НК РФ (для физлиц, не ИП). Раньше — только при взыскании долга, проверке или истребовании документов. Отдельного URL этой статьи в переданных данных нет.", "quote": "", "context": ""}, {"topic": "ФНС и переводы", "date": "16.12.2026", "text": "Окончательный порог будет 1–1,5 млн ₽ в год.", "ok": "partial", "verdict": "НЕ ПОДТВЕРЖДЕНО", "explain": "Такой вилки нет ни в одном найденном источнике. В законе порога нет; ориентиром Минфин/ФНС называли 2,4 млн ₽ незадекларированного дохода в год (= предел самозанятого и ставки НДФЛ 13%).", "quote": "", "context": ""}, {"topic": "ФНС и переводы", "date": "16.12.2026", "text": "Первые «письма счастья» придут уже в феврале.", "ok": "partial", "verdict": "НЕ ПОДТВЕРЖДЕНО", "explain": "Сроков рассылки ни ФНС, ни Минфин, ни ЦБ не называли; ФНС в апреле называла оценки охвата преждевременными.", "quote": "", "context": ""}, {"topic": "ФНС и переводы", "date": "16.12.2026", "text": "Переводы за 2026 год под новую норму не попадают — налог платить не нужно.", "ok": "partial", "verdict": "ПЕРВАЯ ЧАСТЬ ВЕРНА, ВТОРАЯ НЕТ", "explain": "П. 9.7 ст. 85 применяется к операциям с 01.01.2027 (ст. 14, ч. 30 закона), но налог с доходов 2026 года платить нужно: декларация 3-НДФЛ за 2026 год — до 30.04.2027 (ст. 229 НК РФ).", "quote": "", "context": ""}]</script>
 <script>
-
-(function () {
-  var startBtn = document.getElementById("quiz-start");
-  var startPanel = document.getElementById("quiz-start-panel");
-  var cards = Array.prototype.slice.call(document.querySelectorAll("#quiz-player .q-card"));
-  var scoreBox = document.getElementById("quiz-score");
-  var scoreText = document.getElementById("quiz-score-text");
-  var again = document.getElementById("quiz-again");
-  var all = document.getElementById("all-answers");
-  var index = 0;
-  var answers = {};
-
-  function show(i) {
-    index = i;
-    for (var n = 0; n < cards.length; n++) cards[n].classList.toggle("is-on", n === i);
-    var live = cards[i] && cards[i].querySelector("h2");
-    if (live) live.focus();
+(function(){
+  var Q=JSON.parse(document.getElementById("quiz-data").textContent);
+  var i=-1, answers={}, dial=document.getElementById("dial"), needle=document.getElementById("needle");
+  var map=["pravda","mif","partial"], names=["Правда","Миф","Не подтверждено"];
+  function place(){needle.style.left=(8+Number(dial.value)*42)+"%"; dial.setAttribute("aria-valuetext",names[dial.value]);}
+  dial.addEventListener("input",place); place();
+  function noise(){
+    if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try{var ac=new (window.AudioContext||window.webkitAudioContext)(); var n=ac.createBuffer(1,ac.sampleRate*.15,ac.sampleRate); var d=n.getChannelData(0); for(var k=0;k<d.length;k++) d[k]=(Math.random()*2-1)*(1-k/d.length); var s=ac.createBufferSource(); s.buffer=n; s.connect(ac.destination); s.start();}catch(e){}
   }
-  function resetCard(card) {
-    card.querySelector(".q-reveal").classList.remove("is-on");
-    var btns = card.querySelectorAll(".choice");
-    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", "false");
+  function show(){
+    var q=Q[i];
+    document.getElementById("qtext").textContent=(i+1)+" из 12 · "+q.topic+" · "+q.text;
+    document.getElementById("score").textContent="Сигнал "+(i+1)+" из 12";
+    document.getElementById("tape").textContent="Настройтесь и зафиксируйте.";
   }
-  function reset() {
-    answers = {};
-    for (var i = 0; i < cards.length; i++) resetCard(cards[i]);
-    scoreBox.classList.remove("is-on");
-    all.classList.remove("is-on");
-    var mines = document.querySelectorAll(".mine");
-    for (var m = 0; m < mines.length; m++) mines[m].textContent = "";
-    startPanel.style.display = "";
-    if (cards[0]) cards[0].classList.remove("is-on");
-  }
-  function finish() {
-    for (var i = 0; i < cards.length; i++) cards[i].classList.remove("is-on");
-    var ok = 0;
-    for (var n = 0; n < cards.length; n++) {
-      var id = cards[n].getAttribute("data-q");
-      var hit = answers[id] === cards[n].getAttribute("data-ok");
-      if (hit) ok += 1;
-      var mine = document.querySelector('.mine[data-for="' + id + '"]');
-      if (mine) mine.textContent = hit ? "Ваш ответ совпал с вердиктом." : "Ваш ответ не совпал с вердиктом.";
+  document.getElementById("go").addEventListener("click",function(){i=0; answers={}; show(); document.getElementById("meter").style.width="0";});
+  document.getElementById("lock").addEventListener("click",function(){
+    if(i<0){i=0; show();}
+    var q=Q[i]; var choice=map[dial.value]; answers[i]=choice;
+    var ok=choice===q.ok;
+    document.getElementById("tape").innerHTML='<span class="stamp">'+q.verdict+'</span><p>'+(ok?"Совпало. ":"Не совпало. ")+q.explain+'</p>';
+    noise();
+  });
+  document.getElementById("next").addEventListener("click",function(){
+    if(i<0) return;
+    if(answers[i]==null){document.getElementById("tape").textContent="Сначала зафиксируйте ответ."; return;}
+    if(i>=Q.length-1){
+      var n=0; for(var k=0;k<Q.length;k++) if(answers[k]===Q[k].ok) n++;
+      document.getElementById("score").textContent="Совпало с вердиктом: "+n+" из 12.";
+      document.getElementById("meter").style.width=(n/12*100)+"%";
+      document.getElementById("tape").textContent="Сеанс окончен. Журнал ниже — все 12.";
+      return;
     }
-    scoreText.textContent = "Совпало с вердиктом: " + ok + " из 12.";
-    scoreBox.classList.add("is-on");
-    all.classList.add("is-on");
-    scoreBox.focus();
-  }
-  startBtn.addEventListener("click", function () {
-    startPanel.style.display = "none";
-    show(0);
+    i++; show();
   });
-  again.addEventListener("click", function () {
-    reset();
-    startBtn.focus();
-  });
-  for (var c = 0; c < cards.length; c++) {
-    (function (card) {
-      var choices = card.querySelectorAll(".choice");
-      for (var i = 0; i < choices.length; i++) {
-        choices[i].addEventListener("click", function () {
-          for (var j = 0; j < choices.length; j++) choices[j].setAttribute("aria-pressed", "false");
-          this.setAttribute("aria-pressed", "true");
-          answers[card.getAttribute("data-q")] = this.getAttribute("data-choice");
-          card.querySelector(".q-reveal").classList.add("is-on");
-        });
-      }
-      card.querySelector(".next").addEventListener("click", function () {
-        if (!answers[card.getAttribute("data-q")]) {
-          var hint = card.querySelector(".need");
-          if (!hint) {
-            hint = document.createElement("p");
-            hint.className = "need";
-            this.parentNode.insertBefore(hint, this);
-          }
-          hint.textContent = "Сначала выберите ответ.";
-          return;
-        }
-        var qn = Number(card.getAttribute("data-q"));
-        if (qn >= cards.length) finish();
-        else show(qn);
-      });
-    })(cards[c]);
-  }
+  document.getElementById("again").addEventListener("click",function(){i=-1; answers={}; document.getElementById("tape").textContent="Лента ждёт сигнал."; document.getElementById("score").textContent="Сигнал 0 из 12"; document.getElementById("qtext").textContent=""; document.getElementById("meter").style.width="0";});
 })();
-
-</script>
-</body>
-</html>
+</script></body></html>

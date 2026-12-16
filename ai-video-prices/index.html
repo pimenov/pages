@@ -1,621 +1,205 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="lab-themes" content="light dark" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Калькулятор цены ИИ-видео на 15.12.2026: MiniMax H3, Seedance 2.5, Wan 4, Veo 3.1, Gemini Omni. Цены с прайсов, без прогона. Нет цены — «нет данных»." />
-  <title>Сколько стоит ИИ-видео: калькулятор · lab.pimenov.ai</title>
-  <link rel="icon" href="/favicon.ico" sizes="32x32" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/lab-chrome/lab-chrome.css" />
-  <script src="/lab-chrome/lab-chrome.js" defer></script>
-  <meta property="og:title" content="Сколько стоит ИИ-видео: калькулятор" />
-  <meta property="og:description" content="Калькулятор цены ИИ-видео на 15.12.2026: MiniMax H3, Seedance 2.5, Wan 4, Veo 3.1, Gemini Omni. Цены с прайсов, без прогона. Нет цены — «нет данных»." />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ru_RU" />
-  <meta property="og:url" content="https://lab.pimenov.ai/ai-video-prices/" />
-  <script>
-(function () {
-  var r = document.documentElement;
-  r.classList.add("js");
-  var t = null;
-  try { t = localStorage.getItem("lab-theme"); } catch (e) {}
-  if (t !== "light" && t !== "dark") t = t === "cyberpunk" ? "dark" : "light";
-  r.setAttribute("data-theme", t);
-  r.setAttribute("data-lab-scheme", t === "dark" ? "dark" : "light");
-  r.style.colorScheme = t === "dark" ? "dark" : "light";
-})();
-</script>
-  <style>
-
-:root {
-  --bg: #F6F8FB;
-  --surface: #FFFFFF;
-  --subtle: #F1F5F9;
-  --line: #E2E8F0;
-  --line-strong: #CBD5E1;
-  --text: #0F172A;
-  --muted: #475569;
-  --soft: #64748B;
-  --blue: #3562E6;
-  --blue-soft: rgba(53, 98, 230, 0.10);
-  --green: #047857;
-  --green-bg: #ECFDF5;
-  --green-line: #A7F3D0;
-  --red: #B91C1C;
-  --red-bg: #FEF2F2;
-  --red-line: #FECACA;
-  --amber: #B45309;
-  --amber-bg: #FFFBEB;
-  --amber-line: #FDE68A;
-  --grey: #475569;
-  --grey-bg: #F1F5F9;
-  --grey-line: #E2E8F0;
-  --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-  --radius: 16px;
-}
-[data-theme="dark"] {
-  --bg: #0B111E;
-  --surface: #121A2B;
-  --subtle: #192338;
-  --line: #24314A;
-  --line-strong: #334566;
-  --text: #F1F5F9;
-  --muted: #94A3B8;
-  --soft: #64748B;
-  --blue: #8AA6F5;
-  --blue-soft: rgba(138, 166, 245, 0.14);
-  --green: #6EE7B7;
-  --green-bg: rgba(16, 185, 129, 0.14);
-  --green-line: rgba(110, 231, 183, 0.35);
-  --red: #FCA5A5;
-  --red-bg: rgba(248, 113, 113, 0.12);
-  --red-line: rgba(252, 165, 165, 0.35);
-  --amber: #FCD34D;
-  --amber-bg: rgba(251, 191, 36, 0.14);
-  --amber-line: rgba(252, 211, 77, 0.35);
-  --grey: #CBD5E1;
-  --grey-bg: #1E293B;
-  --grey-line: #334155;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-}
-* { box-sizing: border-box; }
-html { scroll-padding-top: 72px; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
-h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
-h2 { font-size: clamp(1.25rem, 2.5vw, 1.55rem); letter-spacing: -0.02em; margin: 36px 0 12px; }
-h3 { font-size: 1.05rem; margin: 0 0 8px; }
-p { margin: 0 0 12px; }
-a { color: var(--blue); overflow-wrap: anywhere; }
-.lead { font-size: 1.05rem; color: var(--muted); max-width: 68ch; }
-.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); margin: 0 0 8px; }
-.card, .panel, .disclaimer, .note, details.stmt, .q-card, .totalbar {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-.panel { padding: 16px 18px; margin: 0 0 16px; }
-.disclaimer {
-  padding: 14px 16px;
-  margin: 0 0 16px;
-  background: var(--amber-bg);
-  border-color: var(--amber-line);
-}
-.note { padding: 14px 16px; margin: 12px 0; background: var(--subtle); box-shadow: none; }
-.muted { color: var(--muted); }
-.soft { color: var(--soft); font-size: 0.92rem; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
-.chips label { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-button, .btn {
-  font: inherit;
-  cursor: pointer;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--text);
-  padding: 8px 14px;
-}
-button.chip[aria-pressed="true"], button.choice[aria-pressed="true"] {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
-}
-[data-theme="dark"] button.chip[aria-pressed="true"],
-[data-theme="dark"] button.choice[aria-pressed="true"] { color: #0B111E; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
-.badge {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  padding: 3px 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-.badge-green { color: var(--green); background: var(--green-bg); border-color: var(--green-line); }
-.badge-red { color: var(--red); background: var(--red-bg); border-color: var(--red-line); }
-.badge-amber { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-line); }
-.badge-grey { color: var(--grey); background: var(--grey-bg); border-color: var(--grey-line); }
-.badge-blue { color: var(--blue); background: var(--blue-soft); border-color: transparent; }
-.badge-report { color: var(--muted); background: var(--subtle); border: 1px dashed var(--line-strong); }
-.table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 0 0 16px; }
-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 640px; }
-th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-th { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--subtle); }
-tr:last-child td { border-bottom: 0; }
-tr.is-cheap { background: var(--green-bg); }
-caption { text-align: left; padding: 12px; font-weight: 600; caption-side: top; }
-.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
-label.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; font-weight: 600; }
-input[type="number"], select {
-  font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  padding: 8px 10px;
-}
-.event { list-style: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.event time { display: block; font-weight: 700; }
-.timeline { list-style: none; margin: 0; padding: 0; }
-.ribbon { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.ribbon li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 7rem; }
-.ribbon small { display: block; color: var(--muted); }
-details.stmt { margin: 0 0 10px; padding: 0; }
-details.stmt summary { cursor: pointer; padding: 14px 16px; font-weight: 650; }
-details.stmt .stmt-body { padding: 0 16px 14px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 8px 0 0; }
-.stats div { background: var(--subtle); border-radius: 12px; padding: 10px 12px; }
-.stats b { display: block; font-size: 1.15rem; }
-.q-card { padding: 16px 18px; margin: 0 0 12px; }
-.answers { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-.progress { height: 12px; background: var(--subtle); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
-.progress > span { display: block; height: 100%; width: 0; background: var(--blue); }
-.step { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.step label { display: flex; gap: 10px; align-items: flex-start; font-weight: 650; }
-.totalbar { position: sticky; top: 56px; z-index: 5; padding: 12px 16px; margin: 0 0 16px; }
-.disk-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.disk-item div { min-width: 0; }
-.disk-item .meta { color: var(--muted); font-size: 0.92rem; }
-.src a { word-break: break-all; }
-ul.clean, ol.clean { margin: 0 0 12px; padding-left: 1.2rem; }
-.missing { border-left: 4px solid var(--grey-line); }
-.quiz-ui, .quiz-score { display: none; }
-.js .quiz-ui { display: block; }
-.js .q-card { display: none; }
-.js .q-card.is-on { display: block; }
-.js #quiz-player .q-reveal { display: none; }
-.js #quiz-player .q-reveal.is-on { display: block; }
-.js #all-answers { display: none; }
-.js #all-answers.is-on { display: block; }
-.js .quiz-score.is-on { display: block; }
-.fine-out { font-size: 1.35rem; font-weight: 750; letter-spacing: -0.02em; }
-@media (max-width: 720px) {
-  main { padding: 20px 16px 48px; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  table { min-width: 560px; }
-  .answers button { flex: 1 1 100%; }
-}
-
-  </style>
-</head>
-<body>
-<main>
-
-<p class="kicker">Цены на 15.12.2026 · прогоном не проверялись</p>
-<h1>Сколько стоит ИИ-видео: калькулятор</h1>
-<p class="lead">Цена за секунду готового видео. Сила вывода в источнике: средняя. Дешевле всего через агрегаторы (VidLab, Kie.ai, AIMLAPI, Runware со скидками), иногда вдвое ниже официального прайса. fal по Seedance 2.5 — самый дорогой из найденных, примерно вдвое дороже BytePlus.</p>
-<div class="panel">
-  <p>Весьма вероятно (80–95%): MiniMax H3 и Wan 4 — Kie.ai или VidLab; Seedance 2.5 — VidLab; Veo — только Google Vertex; fal — для моделей, которых нет у дешёвых агрегаторов, и для H3 Max (цена у всех одна).</p>
-</div>
-<div class="note">
-  <p><strong>Контраргумент.</strong> Перекупщики работают через чужие маршруты. VidLab пишет, что при сбое дешёвого маршрута запрос может досчитаться по резервному, более высокому тарифу (не выше заблокированной суммы). Качество и скорость при одном названии модели могут отличаться, скидки временные. Для продакшена надёжнее официальный API, fal или Replicate.</p>
-</div>
-<p class="soft">H3 — это MiniMax H3 (Hailuo 03). H3 Max и Max Turbo — сборки fal. Seedance 2.5 (и Flash) — до 30 с, до 4K, звук включён в цену. Wan 4.0 у Alibaba называется HappyWan, у VidLab — «Wan 4 Preview». У Google в Vertex AI остался Veo 3.1 (Standard / Fast / Lite). Gemini Omni 1.2 Flash считается отдельно: Veo 3.1 preview в Gemini API отключён 22.10.2026.</p>
-
-<h2>Калькулятор</h2>
-<p><strong>Цены на 15.12.2026.</strong> Итог = $/сек × секунды × ролики. Нет цены — «нет данных», не ноль. $/мин = $/сек × 60.</p>
-<div class="chips" role="group" aria-label="Семейство моделей" id="family-chips">
-  <button type="button" class="chip" data-family="minimax" aria-pressed="true">MiniMax H3</button>
-  <button type="button" class="chip" data-family="seedance" aria-pressed="false">Seedance 2.5</button>
-  <button type="button" class="chip" data-family="wan" aria-pressed="false">Wan 4</button>
-  <button type="button" class="chip" data-family="veo" aria-pressed="false">Veo 3.1</button>
-  <button type="button" class="chip" data-family="gemini" aria-pressed="false">Gemini Omni</button>
-</div>
-<div class="controls">
-  <label class="field">Вариант <select id="variant"></select></label>
-  <label class="field">Разрешение <select id="resolution"></select></label>
-  <label class="field">Секунды <input id="seconds" type="number" min="1" step="1" value="5" inputmode="numeric"></label>
-  <label class="field">Число роликов <input id="clips" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
-  <label class="field">Звук <span><input id="sound" type="checkbox"> со звуком</span></label>
-</div>
-<p id="sound-hint" class="soft"></p>
-<p id="result-live" aria-live="polite" class="soft"></p>
-<div class="table-wrap">
-<table id="result">
-  <caption id="result-caption">Сравнение провайдеров для выбранных параметров. Цены на 15.12.2026.</caption>
-  <thead><tr><th>Провайдер</th><th>$/сек</th><th>$/мин</th><th>Итого</th><th>К самой низкой</th><th>Пометка</th></tr></thead>
-  <tbody><tr><td colspan="6">Полные таблицы ниже читаются без скрипта. Сортировка и итог в долларах включаются скриптом.</td></tr></tbody>
-</table>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="lab-themes" content="light dark">
+<meta name="description" content="АЗС «Секунда»: цена ИИ-видео за секунду на 15.12.2026. Колонки — провайдеры, марки — разрешения. Цены с прайсов, без прогона.">
+<title>Сколько стоит ИИ-видео · lab.pimenov.ai</title>
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://lab.pimenov.ai/ai-video-prices/">
+<meta property="og:title" content="Сколько стоит ИИ-видео"><meta property="og:description" content="Заправка, где видео продают за секунду. Цены на 15.12.2026.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:url" content="https://lab.pimenov.ai/ai-video-prices/">
+<meta property="og:image" content="https://lab.pimenov.ai/ai-video-prices/og.jpg">
+<link rel="stylesheet" href="/lab-chrome/lab-chrome.css"><script src="/lab-chrome/lab-chrome.js" defer></script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");var t=null;try{t=localStorage.getItem("lab-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=t==="cyberpunk"?"dark":"light";r.setAttribute("data-theme",t);r.setAttribute("data-lab-scheme",t==="dark"?"dark":"light");r.style.colorScheme=t==="dark"?"dark":"light";})();</script>
+<style>
+@font-face{font-family:"Russo One";font-weight:400;font-display:swap;src:url(fonts/russo-cyrillic-400.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Russo One";font-weight:400;font-display:swap;src:url(fonts/russo-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Share Tech Mono";font-weight:400;font-display:swap;src:url(fonts/share-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/plex-cyrillic-400.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/plex-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(fonts/plex-cyrillic-500.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(fonts/plex-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--yellow:#FFCC00;--black:#121212;--paper:#F7F7F2;--cheap:#2BB673;--hot:#E5484D;--ink:#121212}
+[data-theme="dark"]{--paper:#0C0C0C;--ink:#F7F7F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.45}
+.station{background:var(--black);color:var(--yellow);padding:28px 18px 36px}
+.canopy{max-width:1100px;margin:0 auto}
+h1{font-family:"Russo One",sans-serif;font-size:clamp(2.2rem,7vw,4.6rem);line-height:.95;letter-spacing:.01em;margin:0;color:#fff}
+.date-sticker{display:inline-block;background:var(--yellow);color:#121212;font-family:"Share Tech Mono",monospace;padding:6px 10px;transform:rotate(-2deg);font-weight:700}
+.station-grid{display:grid;grid-template-columns:220px 1fr;gap:18px;margin-top:18px;align-items:start}
+.stele{background:var(--yellow);color:#121212;border:6px solid #111;padding:12px;box-shadow:8px 8px 0 #000}
+.stele h2{font-family:"Russo One",sans-serif;font-size:1.3rem;margin:0 0 8px}
+.grade{display:flex;justify-content:space-between;gap:8px;background:#111;color:var(--yellow);font-family:"Share Tech Mono",monospace;padding:8px 10px;margin:6px 0;font-size:1.15rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select,input{font:inherit}
+button.chip{background:#111;color:var(--yellow);border:2px solid var(--yellow);border-radius:999px;padding:8px 12px;cursor:pointer}
+button.chip[aria-pressed="true"]{background:var(--yellow);color:#111}
+select,input[type=number]{background:#111;color:#fff;border:2px solid var(--yellow);padding:8px;border-radius:8px}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:#fff}
+.pumps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.pump{background:#1a1a1a;border:3px solid #fff;border-radius:16px 16px 8px 8px;padding:10px;min-height:150px;position:relative}
+.pump:before{content:"";position:absolute;left:50%;top:-14px;width:18px;height:18px;border-radius:50%;background:var(--yellow);transform:translateX(-50%)}
+.pump .name{color:#fff;font-size:.85rem;min-height:2.4em}
+.pump .total{font-family:"Share Tech Mono",monospace;font-size:1.7rem;color:#fff;background:#000;padding:6px;margin:8px 0}
+.pump.cheap{border-color:var(--cheap);box-shadow:0 0 0 3px var(--cheap)}
+.pump.cheap .total{color:#062;background:var(--cheap)}
+.pump.hot{border-color:var(--hot)}
+.flag{display:inline-block;font-size:.75rem;padding:2px 6px;border-radius:4px}
+.flag.cheap{background:var(--cheap);color:#042}
+.flag.hot{background:var(--hot);color:#fff}
+.flag.est{background:var(--yellow);color:#111}
+.study{max-width:1100px;margin:0 auto;padding:28px 18px 70px}
+.board{margin:18px 0}
+.board table{width:100%;border-collapse:collapse;background:#111;color:var(--yellow);font-size:.92rem}
+.board th,.board td{text-align:left;padding:8px;border-bottom:1px solid #333;vertical-align:top}
+.board caption,.board h2{font-family:"Russo One",sans-serif;color:var(--ink);text-align:left}
+[data-theme="dark"] .board h2,[data-theme="dark"] .board caption{color:var(--yellow)}
+.num{font-family:"Share Tech Mono",monospace;white-space:nowrap}
+.table-wrap,.board{overflow-x:auto}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+a{color:#9a6b00}
+[data-theme="dark"] a{color:var(--yellow)}
+@media(max-width:800px){.station-grid{grid-template-columns:1fr}.pump .total{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){.pump .total{transition:none}}
+</style>
+</head><body>
+<section class="station">
+  <div class="canopy">
+    <p class="date-sticker">Цены на 15.12.2026</p>
+    <h1>Сколько стоит<br>ИИ-видео</h1>
+    <p>Заправка «Секунда». Модель — марка топлива, провайдер — колонка, итог щёлкает на табло. Сила вывода в источнике: средняя. Дешевле всего через агрегаторы, иногда вдвое ниже официального прайса. fal по Seedance 2.5 — самый дорогой из найденных, примерно вдвое дороже BytePlus.</p>
+    <div class="station-grid">
+      <aside class="stele" aria-live="polite">
+        <h2 id="stele-title">Seedance 2.5</h2>
+        <p id="stele-grades"></p>
+      </aside>
+      <div>
+        <div class="controls" id="family-chips" role="group" aria-label="Марка">
+          <button type="button" class="chip" data-family="minimax" aria-pressed="false">H3</button>
+          <button type="button" class="chip" data-family="seedance" aria-pressed="true">Seedance 2.5</button>
+          <button type="button" class="chip" data-family="wan" aria-pressed="false">Wan 4</button>
+          <button type="button" class="chip" data-family="veo" aria-pressed="false">Veo 3.1</button>
+          <button type="button" class="chip" data-family="gemini" aria-pressed="false">Gemini Omni</button>
+        </div>
+        <div class="controls">
+          <label class="field">Вариант<select id="variant"></select></label>
+          <label class="field">Разрешение<select id="resolution"></select></label>
+          <label class="field">Секунды<input id="seconds" type="number" min="1" value="30"></label>
+          <label class="field">Ролики<input id="clips" type="number" min="1" value="2"></label>
+          <label class="field">Звук<span><input id="sound" type="checkbox"> со звуком</span></label>
+        </div>
+        <p id="sound-hint"></p>
+        <p id="result-live" aria-live="polite"></p>
+        <div class="pumps" id="pumps"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="study">
+  <h2>Контраргумент</h2>
+  <p>Перекупщики работают через чужие маршруты. VidLab пишет, что при сбое дешёвого маршрута запрос может досчитаться по резервному, более высокому тарифу, не выше заблокированной суммы. Качество и скорость при одном названии модели могут отличаться, скидки временные. Для продакшена надёжнее официальный API, fal или Replicate. Весьма вероятно (80–95%): MiniMax H3 и Wan 4 — Kie.ai или VidLab; Seedance 2.5 — VidLab; Veo — только Google Vertex; fal — для моделей, которых нет у дешёвых агрегаторов, и для H3 Max.</p>
+  <h2>Табло прайса</h2>
+  <p>Прогоном не проверялось. URL страниц прайсов в переданных данных нет. Нет цены — «нет данных», не ноль.</p>
+  <section class="board"><h2>MiniMax H3</h2><table><caption>Цены на 15.12.2026. Если в строке несколько разрешений, цифра в ячейке — для первого. Остальное в примечании.</caption><thead><tr><th>Колонка</th><th>Марка</th><th>Разрешение</th><th>$/сек</th><th>Пометка</th></tr></thead><tbody><tr><td>MiniMax (офиц.)</td><td>H3</td><td>768p</td><td class="num">$0,08</td><td>официальная · флагман, со звуком</td></tr><tr><td>MiniMax (офиц.)</td><td>H3</td><td>2K</td><td class="num">$0,13</td><td>официальная · —</td></tr><tr><td>Kie.ai</td><td>H3</td><td>768p</td><td class="num">$0,04</td><td>8 кредитов/с, 1 кредит = $0,005</td></tr><tr><td>Kie.ai</td><td>H3</td><td>2K</td><td class="num">$0,065</td><td>13 кредитов/с</td></tr><tr><td>VidLab</td><td>H3</td><td>768p</td><td class="num">$0,045</td><td>—</td></tr><tr><td>VidLab</td><td>H3</td><td>2K</td><td class="num">$0,08</td><td>—</td></tr><tr><td>fal</td><td>H3</td><td>480p</td><td class="num">$0,05</td><td>—</td></tr><tr><td>fal</td><td>H3</td><td>768p</td><td class="num">$0,06</td><td>—</td></tr><tr><td>fal</td><td>H3</td><td>2K</td><td class="num">$0,13</td><td>—</td></tr><tr><td>fal</td><td>H3</td><td>4K</td><td class="num">$0,16</td><td>—</td></tr><tr><td>Runware</td><td>H3</td><td>768p</td><td class="num">$0,08</td><td>—</td></tr><tr><td>Runware</td><td>H3</td><td>2K</td><td class="num">$0,13</td><td>—</td></tr><tr><td>AIMLAPI</td><td>H3</td><td>не указано</td><td class="num">$0,091</td><td>в общем прайсе, разрешение не уточнено</td></tr><tr><td>MiniMax (офиц.)</td><td>H3-Highspeed</td><td>480p</td><td class="num">$0,04</td><td>официальная · —</td></tr><tr><td>MiniMax (офиц.)</td><td>H3-Highspeed</td><td>768p</td><td class="num">$0,06</td><td>официальная · —</td></tr><tr><td>Runware</td><td>H3 Highspeed</td><td>480p</td><td class="num">$0,02</td><td>скидка 50% до 31.12.2026, обычная цена $0,04</td></tr><tr><td>Runware</td><td>H3 Highspeed</td><td>768p</td><td class="num">$0,03</td><td>скидка до 31.12, обычная $0,06</td></tr><tr><td>AIMLAPI</td><td>H3 Highspeed</td><td>768p</td><td class="num">$0,028</td><td>одна цена на странице модели</td></tr><tr><td>MiniMax (офиц.)</td><td>H3-Lite</td><td>480p</td><td class="num">$0,025</td><td>официальная · —</td></tr><tr><td>MiniMax (офиц.)</td><td>H3-Lite</td><td>768p</td><td class="num">$0,04</td><td>официальная · —</td></tr><tr><td>Runware</td><td>H3 Lite</td><td>480p</td><td class="num">$0,0125</td><td>скидка 50% до 31.12.2026</td></tr><tr><td>Runware</td><td>H3 Lite</td><td>768p</td><td class="num">$0,02</td><td>скидка до 31.12</td></tr><tr><td>AIMLAPI</td><td>H3 Lite</td><td>768p</td><td class="num">$0,0175</td><td>одна цена на странице модели</td></tr><tr><td>fal / MiniMax</td><td>H3 Max</td><td>480p</td><td class="num">$0,05</td><td>модель fal на базе H3</td></tr><tr><td>fal / MiniMax</td><td>H3 Max</td><td>768p</td><td class="num">$0,08</td><td>—</td></tr><tr><td>fal</td><td>H3 Max</td><td>1080p</td><td class="num">$0,16</td><td>—</td></tr><tr><td>VidLab</td><td>H3 Max</td><td>480p / 768p / 1080p</td><td class="num">$0,05</td><td>$0,05 / $0,08 / $0,16, как у fal</td></tr><tr><td>AIMLAPI</td><td>H3 Max</td><td>не указано</td><td class="num">$0,05</td><td>—</td></tr><tr><td>MiniMax (офиц., провайдер fal)</td><td>H3-Max-Turbo</td><td>480p</td><td class="num">$0,025</td><td>официальная · t2v/i2v</td></tr><tr><td>MiniMax (офиц., провайдер fal)</td><td>H3-Max-Turbo</td><td>768p</td><td class="num">$0,04</td><td>официальная · t2v/i2v</td></tr></tbody></table></section>
+<section class="board"><h2>Seedance 2.5 (ByteDance)</h2><table><caption>Цены на 15.12.2026. Если в строке несколько разрешений, цифра в ячейке — для первого. Остальное в примечании.</caption><thead><tr><th>Колонка</th><th>Марка</th><th>Разрешение</th><th>$/сек</th><th>Пометка</th></tr></thead><tbody><tr><td>BytePlus (офиц.)</td><td>Seedance 2.5</td><td>480p</td><td class="num">$0,103</td><td>официальная · официальный пример 5 с 16:9; $10,70 за 1 млн токенов</td></tr><tr><td>BytePlus (офиц.)</td><td>Seedance 2.5</td><td>720p</td><td class="num">$0,231</td><td>официальная · —</td></tr><tr><td>BytePlus (офиц.)</td><td>Seedance 2.5</td><td>1080p</td><td class="num">$0,569</td><td>официальная · $11,70 за 1 млн токенов</td></tr><tr><td>BytePlus (офиц.)</td><td>Seedance 2.5</td><td>4K</td><td class="num">$0,914</td><td>официальная · $4,70 за 1 млн токенов</td></tr><tr><td>AIMLAPI</td><td>Seedance 2.5</td><td>480p</td><td class="num">$0,055</td><td>оценка · оценка: $5,76 за 1 млн токенов × токены BytePlus, не проверен прогоном</td></tr><tr><td>AIMLAPI</td><td>Seedance 2.5</td><td>720p</td><td class="num">$0,124</td><td>оценка · оценка, то же</td></tr><tr><td>AIMLAPI</td><td>Seedance 2.5</td><td>1080p</td><td class="num">$0,28</td><td>оценка · оценка, то же</td></tr><tr><td>VidLab</td><td>Seedance 2.5</td><td>480p</td><td class="num">$0,09</td><td>без входного видео</td></tr><tr><td>VidLab</td><td>Seedance 2.5</td><td>720p</td><td class="num">$0,21</td><td>—</td></tr><tr><td>VidLab</td><td>Seedance 2.5</td><td>1080p</td><td class="num">$0,52</td><td>Boost 1080p: $0,27 — это отдельная пометка, в калькулятор не подставлена</td></tr><tr><td>VidLab</td><td>Seedance 2.5 + опорное видео</td><td>480p / 720p / 1080p</td><td class="num">$0,059</td><td>$0,059 / $0,15 / $0,34; цена «от $0,059», входное видео. Хвост примечания в исходных данных обрезан.</td></tr><tr><td>Runware</td><td>Seedance 2.5</td><td>480p</td><td class="num">$0,104</td><td>—</td></tr><tr><td>Runware</td><td>Seedance 2.5</td><td>720p</td><td class="num">$0,233</td><td>—</td></tr><tr><td>Runware</td><td>Seedance 2.5</td><td>1080p</td><td class="num">$0,614</td><td>—</td></tr><tr><td>Runware</td><td>Seedance 2.5</td><td>4K</td><td class="num">$0,921</td><td>—</td></tr><tr><td>Kie.ai</td><td>Seedance 2.5</td><td>480p</td><td class="num">$0,14</td><td>28 кредитов/с; с опорным видео 17 кр/с = $0,085 (это цена режима с опорой, не этой строки)</td></tr><tr><td>Kie.ai</td><td>Seedance 2.5 + опорное видео</td><td>480p</td><td class="num">$0,085</td><td>17 кр/с = $0,085. Для 720p и 1080p в этом режиме цены нет.</td></tr><tr><td>Kie.ai</td><td>Seedance 2.5</td><td>720p</td><td class="num">$0,315</td><td>63 кр/с</td></tr><tr><td>Kie.ai</td><td>Seedance 2.5</td><td>1080p</td><td class="num">$0,79</td><td>158 кр/с</td></tr><tr><td>fal</td><td>Seedance 2.5</td><td>480p</td><td class="num">$0,2205</td><td>со звуком; $21,4 за 1 млн токенов, вдвое дороже BytePlus</td></tr><tr><td>fal</td><td>Seedance 2.5</td><td>720p</td><td class="num">$0,473</td><td>—</td></tr><tr><td>fal</td><td>Seedance 2.5</td><td>1080p</td><td class="num">$1,164</td><td>—</td></tr><tr><td>fal</td><td>Seedance 2.5</td><td>4K</td><td class="num">$1,84</td><td>—</td></tr><tr><td>BytePlus (офиц.)</td><td>Seedance 2.5 Flash</td><td>480p</td><td class="num">$0,07</td><td>официальная · только 480p/720p</td></tr><tr><td>BytePlus (офиц.)</td><td>Seedance 2.5 Flash</td><td>720p</td><td class="num">$0,15</td><td>официальная · —</td></tr><tr><td>VidLab</td><td>Seedance 2.5 Flash</td><td>480p</td><td class="num">$0,085</td><td>дороже официальной</td></tr><tr><td>VidLab</td><td>Seedance 2.5 Flash</td><td>720p</td><td class="num">$0,185</td><td>—</td></tr><tr><td>fal</td><td>Seedance 2.5 Flash</td><td>480p</td><td class="num">$0,1345</td><td>—</td></tr><tr><td>fal</td><td>Seedance 2.5 Flash</td><td>720p</td><td class="num">$0,3024</td><td>—</td></tr></tbody></table></section>
+<section class="board"><h2>Wan 4 / HappyWan (Alibaba)</h2><table><caption>Цены на 15.12.2026. Если в строке несколько разрешений, цифра в ячейке — для первого. Остальное в примечании.</caption><thead><tr><th>Колонка</th><th>Марка</th><th>Разрешение</th><th>$/сек</th><th>Пометка</th></tr></thead><tbody><tr><td>Alibaba Model Studio (офиц.)</td><td>HappyWan (Wan 4.0)</td><td>480p / 720p / 1080p</td><td class="num">$0,0413</td><td>официальная · глобальные регионы: $0,0413 / $0,0825 / $0,165. Цена для Сингапура в исходных данных обрезана: нет данных.</td></tr><tr><td>VidLab</td><td>Wan 4 Preview (= HappyWan)</td><td>480p</td><td class="num">$0,025</td><td>самое дешёвое; preview</td></tr><tr><td>VidLab</td><td>Wan 4 Preview</td><td>720p</td><td class="num">$0,05</td><td>—</td></tr><tr><td>VidLab</td><td>Wan 4 Preview</td><td>1080p</td><td class="num">$0,1</td><td>—</td></tr><tr><td>fal</td><td>HappyWan</td><td>480p / 720p / 1080p</td><td class="num">$0,05</td><td>$0,05 / $0,10 / $0,20</td></tr><tr><td>Runware</td><td>HappyWan</td><td>480p</td><td class="num">$0,05</td><td>другие разрешения на общей странице не показаны</td></tr><tr><td>Kie.ai</td><td>HappyWan</td><td>от</td><td class="num">$0,05</td><td>минимальная цена, не цена конкретного разрешения</td></tr></tbody></table></section>
+<section class="board"><h2>Google: Veo 3.1 и Gemini Omni</h2><table><caption>Цены на 15.12.2026. Если в строке несколько разрешений, цифра в ячейке — для первого. Остальное в примечании.</caption><thead><tr><th>Колонка</th><th>Марка</th><th>Разрешение</th><th>$/сек</th><th>Пометка</th></tr></thead><tbody><tr><td>Google Vertex AI (офиц.)</td><td>Veo 3.1 Lite</td><td>720p</td><td class="num">$0,03</td><td>официальная · без звука; со звуком $0,05</td></tr><tr><td>Google Vertex AI (офиц.)</td><td>Veo 3.1 Lite</td><td>1080p</td><td class="num">$0,05</td><td>официальная · без звука; со звуком $0,08</td></tr><tr><td>VidLab</td><td>Veo 3.1 Lite</td><td>720p / 1080p / 4K</td><td class="num">$0,05</td><td>$0,05 / $0,06 / $0,24, дороже Google. Отдельной цены со звуком нет.</td></tr><tr><td>Kie.ai</td><td>Veo 3.1 Lite</td><td>720p / 1080p / 4K</td><td class="num">нет данных</td><td>не найдено как цена за секунду. В примечании: $0,15 / $0,175 / $0,75 за ролик; длительность ролика на странице не указана, в $/сек не переводил.</td></tr><tr><td>Google Vertex AI (офиц.)</td><td>Veo 3.1 Fast</td><td>720p</td><td class="num">$0,08</td><td>официальная · без звука; со звуком $0,10</td></tr><tr><td>Google Vertex AI (офиц.)</td><td>Veo 3.1 Fast</td><td>1080p</td><td class="num">$0,1</td><td>официальная · без звука; со звуком $0,12</td></tr><tr><td>Google Vertex AI (офиц.)</td><td>Veo 3.1 Fast</td><td>4K</td><td class="num">$0,25</td><td>официальная · со звуком $0,30</td></tr><tr><td>VidLab</td><td>Veo 3.1 Fast</td><td>720p / 1080p</td><td class="num">$0,09</td><td>$0,09/$0,11 без звука, $0,11/$0,13 со звуком</td></tr><tr><td>fal</td><td>Veo 3.1 Fast</td><td>720p / 1080p</td><td class="num">$0,1</td><td>со звуком $0,15 — отнесено к 720p: отдельной цены 1080p в примечании нет, для 1080p нет данных. 4K $0,30/$0,35 читаю как без звука / со звуком.</td></tr><tr><td>Google Vertex AI (офиц.)</td><td>Veo 3.1</td><td>720p / 1080p</td><td class="num">$0,2</td><td>официальная · без звука; со звуком $0,40. Отдельной цены 1080p в примечании нет: для 1080p нет данных. 4K $0,40/$0,60 читаю как без звука / со звуком.</td></tr><tr><td>fal</td><td>Veo 3.1</td><td>720p / 1080p</td><td class="num">$0,2</td><td>как у Google. Отдельную цену со звуком из строки Google не копировал: для звука нет данных. Отдельной цены 1080p нет.</td></tr><tr><td>VidLab</td><td>Veo 3.1</td><td>720p / 1080p</td><td class="num">$0,23</td><td>со звуком $0,44, дороже Google. Отдельной цены 1080p нет: для 1080p нет данных.</td></tr><tr><td>Google Gemini API (офиц.)</td><td>Gemini Omni 1.2 Flash</td><td>360p / 720p / 1080p / 4K</td><td class="num">$0,0232</td><td>официальная · $12 за 1 млн видеотокенов: $0,0232 / $0,0695 / $0,104 / $0,20… Четвёртая цена обрезана: для 4K нет данных.</td></tr><tr><td>VidLab</td><td>Gemini Omni 1.2 Flash</td><td>360p / 720p / 1080p / 4K</td><td class="num">$0,019</td><td>$0,019 / $0,044 / $0,049 / $0,10, дешевле Google</td></tr><tr><td>fal</td><td>Gemini Omni 1.2 Flash</td><td>360p / 720p / 1080p / 4K</td><td class="num">$0,0273</td><td>$0,0273 / $0,0819 / $0,1229 / $0,2457</td></tr><tr><td>Kie.ai</td><td>Gemini Omni 1.2 Flash</td><td>от</td><td class="num">$0,02</td><td>минимальная цена, не цена конкретного разрешения</td></tr></tbody></table></section>
+  <h2>Оговорки</h2>
+  <ul>
+    <li>Опорное видео меняет цену: у VidLab и Kie секунды загруженного ролика тоже оплачиваются. Хвост примечания «от $0,059» обрезан.</li>
+    <li>Seedance считается в токенах для 16:9 и 24 кадров в секунду. При широком кадре дороже. Хвост про минимум токенов BytePlus обрезан.</li>
+    <li>У Veo 3.1 звук примерно удваивает Standard. У Seedance 2.5, Gemini Omni и MiniMax H3 звук входит в цену.</li>
+    <li>Скидка Runware на H3 Lite и Highspeed — до 31.12.2026.</li>
+    <li>H3 Max — сборка fal, не сама H3. Wan 4 Preview — preview. Хвост оговорки обрезан.</li>
+    <li>Цены AIMLAPI по Seedance посчитаны автором исследования: токены BytePlus × $5,76 за 1 млн. AIMLAPI сверял цену 04.11.2026. Хвост оговорки обрезан.</li>
+    <li>Не найдено: Together, Novita, Segmind; Seedance 2.5 1080p на Replicate; Veo 3.1 Lite на fal; минимальные пополнения fal и Kie; цена Alibaba для Сингапура; 4K Gemini Omni у Google (обрыв «$0,20…»).</li>
+    <li>Оплата из РФ не проверялась: допущение про иностранные карты, не факт.</li>
+  </ul>
+  <h2>Источник и оговорки</h2>
+  <p>Все цены на 15.12.2026. Карточка: видеогенерация через API.</p>
+  <h2>Как это сделано</h2>
+  <p>Колонки рисуются вёрсткой, не картинкой. Стела показывает самую низкую известную цену за секунду на трёх разрешениях выбранной марки и называет провайдера. Табло колонок считает $/сек × секунды × ролики. Самая низкая загорается зелёным, самая высокая получает красную кратность. Оценочные цены помечены. Где в строке несколько разрешений и второй цены в примечании нет, на табло «нет данных». Шрифты Russo One, Share Tech Mono и IBM Plex Sans лежат локально, лицензия OFL. Полный прайс ниже читается без скрипта.</p>
 </div>
 <script type="application/json" id="price-data">{"families": [{"id": "minimax", "label": "MiniMax H3", "sound": "included", "variants": [{"id": "h3", "label": "H3", "rows": [{"provider": "MiniMax (офиц.)", "official": true, "estimate": false, "res": "768p", "usd": "0.08", "sound": "na", "note": "флагман, со звуком"}, {"provider": "MiniMax (офиц.)", "official": true, "estimate": false, "res": "2K", "usd": "0.13", "sound": "na", "note": ""}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "768p", "usd": "0.04", "sound": "na", "note": "8 кредитов/с, 1 кредит = $0,005"}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "2K", "usd": "0.065", "sound": "na", "note": "13 кредитов/с"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "768p", "usd": "0.045", "sound": "na", "note": ""}, {"provider": "VidLab", "official": false, "estimate": false, "res": "2K", "usd": "0.08", "sound": "na", "note": ""}, {"provider": "fal", "official": false, "estimate": false, "res": "480p", "usd": "0.05", "sound": "na", "note": ""}, {"provider": "fal", "official": false, "estimate": false, "res": "768p", "usd": "0.06", "sound": "na", "note": ""}, {"provider": "fal", "official": false, "estimate": false, "res": "2K", "usd": "0.13", "sound": "na", "note": ""}, {"provider": "fal", "official": false, "estimate": false, "res": "4K", "usd": "0.16", "sound": "na", "note": ""}, {"provider": "Runware", "official": false, "estimate": false, "res": "768p", "usd": "0.08", "sound": "na", "note": ""}, {"provider": "Runware", "official": false, "estimate": false, "res": "2K", "usd": "0.13", "sound": "na", "note": ""}, {"provider": "AIMLAPI", "official": false, "estimate": false, "res": "не указано", "usd": "0.091", "sound": "na", "note": "в общем прайсе, разрешение не уточнено"}]}, {"id": "highspeed", "label": "H3-Highspeed", "rows": [{"provider": "MiniMax (офиц.)", "official": true, "estimate": false, "res": "480p", "usd": "0.04", "sound": "na", "note": ""}, {"provider": "MiniMax (офиц.)", "official": true, "estimate": false, "res": "768p", "usd": "0.06", "sound": "na", "note": ""}, {"provider": "Runware", "official": false, "estimate": false, "res": "480p", "usd": "0.02", "sound": "na", "note": "скидка 50% до 31.12.2026, обычная цена $0,04"}, {"provider": "Runware", "official": false, "estimate": false, "res": "768p", "usd": "0.03", "sound": "na", "note": "скидка до 31.12, обычная $0,06"}, {"provider": "AIMLAPI", "official": false, "estimate": false, "res": "768p", "usd": "0.028", "sound": "na", "note": "одна цена на странице модели"}]}, {"id": "lite", "label": "H3-Lite", "rows": [{"provider": "MiniMax (офиц.)", "official": true, "estimate": false, "res": "480p", "usd": "0.025", "sound": "na", "note": ""}, {"provider": "MiniMax (офиц.)", "official": true, "estimate": false, "res": "768p", "usd": "0.04", "sound": "na", "note": ""}, {"provider": "Runware", "official": false, "estimate": false, "res": "480p", "usd": "0.0125", "sound": "na", "note": "скидка 50% до 31.12.2026"}, {"provider": "Runware", "official": false, "estimate": false, "res": "768p", "usd": "0.02", "sound": "na", "note": "скидка до 31.12"}, {"provider": "AIMLAPI", "official": false, "estimate": false, "res": "768p", "usd": "0.0175", "sound": "na", "note": "одна цена на странице модели"}]}, {"id": "max", "label": "H3 Max", "rows": [{"provider": "fal / MiniMax", "official": false, "estimate": false, "res": "480p", "usd": "0.05", "sound": "na", "note": "модель fal на базе H3"}, {"provider": "fal / MiniMax", "official": false, "estimate": false, "res": "768p", "usd": "0.08", "sound": "na", "note": ""}, {"provider": "fal", "official": false, "estimate": false, "res": "1080p", "usd": "0.16", "sound": "na", "note": ""}, {"provider": "VidLab", "official": false, "estimate": false, "res": "480p", "usd": "0.05", "sound": "na", "note": "$0,05 / $0,08 / $0,16, как у fal"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "768p", "usd": "0.08", "sound": "na", "note": "$0,05 / $0,08 / $0,16, как у fal"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "1080p", "usd": "0.16", "sound": "na", "note": "$0,05 / $0,08 / $0,16, как у fal"}, {"provider": "AIMLAPI", "official": false, "estimate": false, "res": "не указано", "usd": "0.05", "sound": "na", "note": ""}]}, {"id": "turbo", "label": "H3-Max-Turbo", "rows": [{"provider": "MiniMax (офиц., провайдер fal)", "official": true, "estimate": false, "res": "480p", "usd": "0.025", "sound": "na", "note": "t2v/i2v"}, {"provider": "MiniMax (офиц., провайдер fal)", "official": true, "estimate": false, "res": "768p", "usd": "0.04", "sound": "na", "note": "t2v/i2v"}]}]}, {"id": "seedance", "label": "Seedance 2.5", "sound": "included", "variants": [{"id": "sd", "label": "Seedance 2.5", "rows": [{"provider": "BytePlus (офиц.)", "official": true, "estimate": false, "res": "480p", "usd": "0.103", "sound": "na", "note": "официальный пример 5 с 16:9; $10,70 за 1 млн токенов"}, {"provider": "BytePlus (офиц.)", "official": true, "estimate": false, "res": "720p", "usd": "0.231", "sound": "na", "note": ""}, {"provider": "BytePlus (офиц.)", "official": true, "estimate": false, "res": "1080p", "usd": "0.569", "sound": "na", "note": "$11,70 за 1 млн токенов"}, {"provider": "BytePlus (офиц.)", "official": true, "estimate": false, "res": "4K", "usd": "0.914", "sound": "na", "note": "$4,70 за 1 млн токенов"}, {"provider": "AIMLAPI", "official": false, "estimate": true, "res": "480p", "usd": "0.055", "sound": "na", "note": "оценка: $5,76 за 1 млн токенов × токены BytePlus, не проверен прогоном"}, {"provider": "AIMLAPI", "official": false, "estimate": true, "res": "720p", "usd": "0.124", "sound": "na", "note": "оценка, то же"}, {"provider": "AIMLAPI", "official": false, "estimate": true, "res": "1080p", "usd": "0.28", "sound": "na", "note": "оценка, то же"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "480p", "usd": "0.09", "sound": "na", "note": "без входного видео"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "720p", "usd": "0.21", "sound": "na", "note": ""}, {"provider": "VidLab", "official": false, "estimate": false, "res": "1080p", "usd": "0.52", "sound": "na", "note": "Boost 1080p: $0,27 — это отдельная пометка, в калькулятор не подставлена"}, {"provider": "Runware", "official": false, "estimate": false, "res": "480p", "usd": "0.104", "sound": "na", "note": ""}, {"provider": "Runware", "official": false, "estimate": false, "res": "720p", "usd": "0.233", "sound": "na", "note": ""}, {"provider": "Runware", "official": false, "estimate": false, "res": "1080p", "usd": "0.614", "sound": "na", "note": ""}, {"provider": "Runware", "official": false, "estimate": false, "res": "4K", "usd": "0.921", "sound": "na", "note": ""}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "480p", "usd": "0.14", "sound": "na", "note": "28 кредитов/с; с опорным видео 17 кр/с = $0,085 (это цена режима с опорой, не этой строки)"}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "720p", "usd": "0.315", "sound": "na", "note": "63 кр/с"}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "1080p", "usd": "0.79", "sound": "na", "note": "158 кр/с"}, {"provider": "fal", "official": false, "estimate": false, "res": "480p", "usd": "0.2205", "sound": "na", "note": "со звуком; $21,4 за 1 млн токенов, вдвое дороже BytePlus"}, {"provider": "fal", "official": false, "estimate": false, "res": "720p", "usd": "0.473", "sound": "na", "note": ""}, {"provider": "fal", "official": false, "estimate": false, "res": "1080p", "usd": "1.164", "sound": "na", "note": ""}, {"provider": "fal", "official": false, "estimate": false, "res": "4K", "usd": "1.84", "sound": "na", "note": ""}]}, {"id": "sd-ref", "label": "Seedance 2.5 + опорное видео", "rows": [{"provider": "VidLab", "official": false, "estimate": false, "res": "480p", "usd": "0.059", "sound": "na", "note": "$0,059 / $0,15 / $0,34; цена «от $0,059», входное видео. Хвост примечания в исходных данных обрезан."}, {"provider": "VidLab", "official": false, "estimate": false, "res": "720p", "usd": "0.15", "sound": "na", "note": "$0,059 / $0,15 / $0,34; цена «от $0,059», входное видео. Хвост примечания в исходных данных обрезан."}, {"provider": "VidLab", "official": false, "estimate": false, "res": "1080p", "usd": "0.34", "sound": "na", "note": "$0,059 / $0,15 / $0,34; цена «от $0,059», входное видео. Хвост примечания в исходных данных обрезан."}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "480p", "usd": "0.085", "sound": "na", "note": "17 кр/с = $0,085. Для 720p и 1080p в этом режиме цены нет."}]}, {"id": "flash", "label": "Seedance 2.5 Flash", "rows": [{"provider": "BytePlus (офиц.)", "official": true, "estimate": false, "res": "480p", "usd": "0.07", "sound": "na", "note": "только 480p/720p"}, {"provider": "BytePlus (офиц.)", "official": true, "estimate": false, "res": "720p", "usd": "0.15", "sound": "na", "note": ""}, {"provider": "VidLab", "official": false, "estimate": false, "res": "480p", "usd": "0.085", "sound": "na", "note": "дороже официальной"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "720p", "usd": "0.185", "sound": "na", "note": ""}, {"provider": "fal", "official": false, "estimate": false, "res": "480p", "usd": "0.1345", "sound": "na", "note": ""}, {"provider": "fal", "official": false, "estimate": false, "res": "720p", "usd": "0.3024", "sound": "na", "note": ""}]}]}, {"id": "wan", "label": "Wan 4", "sound": "included", "variants": [{"id": "happy", "label": "HappyWan (Wan 4.0)", "rows": [{"provider": "Alibaba Model Studio (офиц.)", "official": true, "estimate": false, "res": "480p", "usd": "0.0413", "sound": "na", "note": "глобальные регионы: $0,0413 / $0,0825 / $0,165. Цена для Сингапура в исходных данных обрезана: нет данных."}, {"provider": "Alibaba Model Studio (офиц.)", "official": true, "estimate": false, "res": "720p", "usd": "0.0825", "sound": "na", "note": "глобальные регионы: $0,0413 / $0,0825 / $0,165. Цена для Сингапура в исходных данных обрезана: нет данных."}, {"provider": "Alibaba Model Studio (офиц.)", "official": true, "estimate": false, "res": "1080p", "usd": "0.165", "sound": "na", "note": "глобальные регионы: $0,0413 / $0,0825 / $0,165. Цена для Сингапура в исходных данных обрезана: нет данных."}, {"provider": "fal", "official": false, "estimate": false, "res": "480p", "usd": "0.05", "sound": "na", "note": "$0,05 / $0,10 / $0,20"}, {"provider": "fal", "official": false, "estimate": false, "res": "720p", "usd": "0.10", "sound": "na", "note": "$0,05 / $0,10 / $0,20"}, {"provider": "fal", "official": false, "estimate": false, "res": "1080p", "usd": "0.20", "sound": "na", "note": "$0,05 / $0,10 / $0,20"}, {"provider": "Runware", "official": false, "estimate": false, "res": "480p", "usd": "0.05", "sound": "na", "note": "другие разрешения на общей странице не показаны"}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "от", "usd": "0.05", "sound": "na", "note": "минимальная цена, не цена конкретного разрешения"}]}, {"id": "preview", "label": "Wan 4 Preview (= HappyWan)", "rows": [{"provider": "VidLab", "official": false, "estimate": false, "res": "480p", "usd": "0.025", "sound": "na", "note": "самое дешёвое; preview"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "720p", "usd": "0.05", "sound": "na", "note": ""}, {"provider": "VidLab", "official": false, "estimate": false, "res": "1080p", "usd": "0.1", "sound": "na", "note": ""}]}]}, {"id": "veo", "label": "Veo 3.1", "sound": "toggle", "variants": [{"id": "lite", "label": "Veo 3.1 Lite", "rows": [{"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "720p", "usd": "0.03", "sound": "off", "note": "без звука; со звуком $0,05"}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "720p", "usd": "0.05", "sound": "on", "note": "без звука; со звуком $0,05"}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "1080p", "usd": "0.05", "sound": "off", "note": "без звука; со звуком $0,08"}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "1080p", "usd": "0.08", "sound": "on", "note": "без звука; со звуком $0,08"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "720p", "usd": "0.05", "sound": "off", "note": "$0,05 / $0,06 / $0,24, дороже Google. Отдельной цены со звуком нет."}, {"provider": "VidLab", "official": false, "estimate": false, "res": "1080p", "usd": "0.06", "sound": "off", "note": "$0,05 / $0,06 / $0,24, дороже Google. Отдельной цены со звуком нет."}, {"provider": "VidLab", "official": false, "estimate": false, "res": "4K", "usd": "0.24", "sound": "off", "note": "$0,05 / $0,06 / $0,24, дороже Google. Отдельной цены со звуком нет."}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "720p", "usd": null, "sound": "off", "note": "не найдено как цена за секунду. В примечании: $0,15 / $0,175 / $0,75 за ролик; длительность ролика на странице не указана, в $/сек не переводил."}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "1080p", "usd": null, "sound": "off", "note": "не найдено как цена за секунду. В примечании: $0,15 / $0,175 / $0,75 за ролик; длительность ролика на странице не указана, в $/сек не переводил."}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "4K", "usd": null, "sound": "off", "note": "не найдено как цена за секунду. В примечании: $0,15 / $0,175 / $0,75 за ролик; длительность ролика на странице не указана, в $/сек не переводил."}]}, {"id": "fast", "label": "Veo 3.1 Fast", "rows": [{"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "720p", "usd": "0.08", "sound": "off", "note": "без звука; со звуком $0,10"}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "720p", "usd": "0.10", "sound": "on", "note": "без звука; со звуком $0,10"}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "1080p", "usd": "0.1", "sound": "off", "note": "без звука; со звуком $0,12"}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "1080p", "usd": "0.12", "sound": "on", "note": "без звука; со звуком $0,12"}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "4K", "usd": "0.25", "sound": "off", "note": "со звуком $0,30"}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "4K", "usd": "0.30", "sound": "on", "note": "со звуком $0,30"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "720p", "usd": "0.09", "sound": "off", "note": "$0,09/$0,11 без звука, $0,11/$0,13 со звуком"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "1080p", "usd": "0.11", "sound": "off", "note": "$0,09/$0,11 без звука, $0,11/$0,13 со звуком"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "720p", "usd": "0.11", "sound": "on", "note": "$0,09/$0,11 без звука, $0,11/$0,13 со звуком"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "1080p", "usd": "0.13", "sound": "on", "note": "$0,09/$0,11 без звука, $0,11/$0,13 со звуком"}, {"provider": "fal", "official": false, "estimate": false, "res": "720p", "usd": "0.1", "sound": "off", "note": "со звуком $0,15 — отнесено к 720p: отдельной цены 1080p в примечании нет, для 1080p нет данных. 4K $0,30/$0,35 читаю как без звука / со звуком."}, {"provider": "fal", "official": false, "estimate": false, "res": "720p", "usd": "0.15", "sound": "on", "note": "со звуком $0,15 — отнесено к 720p: отдельной цены 1080p в примечании нет, для 1080p нет данных. 4K $0,30/$0,35 читаю как без звука / со звуком."}, {"provider": "fal", "official": false, "estimate": false, "res": "4K", "usd": "0.30", "sound": "off", "note": "со звуком $0,15 — отнесено к 720p: отдельной цены 1080p в примечании нет, для 1080p нет данных. 4K $0,30/$0,35 читаю как без звука / со звуком."}, {"provider": "fal", "official": false, "estimate": false, "res": "4K", "usd": "0.35", "sound": "on", "note": "со звуком $0,15 — отнесено к 720p: отдельной цены 1080p в примечании нет, для 1080p нет данных. 4K $0,30/$0,35 читаю как без звука / со звуком."}]}, {"id": "standard", "label": "Veo 3.1", "rows": [{"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "720p", "usd": "0.2", "sound": "off", "note": "без звука; со звуком $0,40. Отдельной цены 1080p в примечании нет: для 1080p нет данных. 4K $0,40/$0,60 читаю как без звука / со звуком."}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "720p", "usd": "0.40", "sound": "on", "note": "без звука; со звуком $0,40. Отдельной цены 1080p в примечании нет: для 1080p нет данных. 4K $0,40/$0,60 читаю как без звука / со звуком."}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "4K", "usd": "0.40", "sound": "off", "note": "без звука; со звуком $0,40. Отдельной цены 1080p в примечании нет: для 1080p нет данных. 4K $0,40/$0,60 читаю как без звука / со звуком."}, {"provider": "Google Vertex AI (офиц.)", "official": true, "estimate": false, "res": "4K", "usd": "0.60", "sound": "on", "note": "без звука; со звуком $0,40. Отдельной цены 1080p в примечании нет: для 1080p нет данных. 4K $0,40/$0,60 читаю как без звука / со звуком."}, {"provider": "fal", "official": false, "estimate": false, "res": "720p", "usd": "0.2", "sound": "off", "note": "как у Google. Отдельную цену со звуком из строки Google не копировал: для звука нет данных. Отдельной цены 1080p нет."}, {"provider": "VidLab", "official": false, "estimate": false, "res": "720p", "usd": "0.23", "sound": "off", "note": "со звуком $0,44, дороже Google. Отдельной цены 1080p нет: для 1080p нет данных."}, {"provider": "VidLab", "official": false, "estimate": false, "res": "720p", "usd": "0.44", "sound": "on", "note": "со звуком $0,44, дороже Google. Отдельной цены 1080p нет: для 1080p нет данных."}]}]}, {"id": "gemini", "label": "Gemini Omni", "sound": "included", "variants": [{"id": "omni", "label": "Gemini Omni 1.2 Flash", "rows": [{"provider": "Google Gemini API (офиц.)", "official": true, "estimate": false, "res": "360p", "usd": "0.0232", "sound": "na", "note": "$12 за 1 млн видеотокенов: $0,0232 / $0,0695 / $0,104 / $0,20… Четвёртая цена обрезана: для 4K нет данных."}, {"provider": "Google Gemini API (офиц.)", "official": true, "estimate": false, "res": "720p", "usd": "0.0695", "sound": "na", "note": "$12 за 1 млн видеотокенов: $0,0232 / $0,0695 / $0,104 / $0,20… Четвёртая цена обрезана: для 4K нет данных."}, {"provider": "Google Gemini API (офиц.)", "official": true, "estimate": false, "res": "1080p", "usd": "0.104", "sound": "na", "note": "$12 за 1 млн видеотокенов: $0,0232 / $0,0695 / $0,104 / $0,20… Четвёртая цена обрезана: для 4K нет данных."}, {"provider": "VidLab", "official": false, "estimate": false, "res": "360p", "usd": "0.019", "sound": "na", "note": "$0,019 / $0,044 / $0,049 / $0,10, дешевле Google"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "720p", "usd": "0.044", "sound": "na", "note": "$0,019 / $0,044 / $0,049 / $0,10, дешевле Google"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "1080p", "usd": "0.049", "sound": "na", "note": "$0,019 / $0,044 / $0,049 / $0,10, дешевле Google"}, {"provider": "VidLab", "official": false, "estimate": false, "res": "4K", "usd": "0.10", "sound": "na", "note": "$0,019 / $0,044 / $0,049 / $0,10, дешевле Google"}, {"provider": "fal", "official": false, "estimate": false, "res": "360p", "usd": "0.0273", "sound": "na", "note": "$0,0273 / $0,0819 / $0,1229 / $0,2457"}, {"provider": "fal", "official": false, "estimate": false, "res": "720p", "usd": "0.0819", "sound": "na", "note": "$0,0273 / $0,0819 / $0,1229 / $0,2457"}, {"provider": "fal", "official": false, "estimate": false, "res": "1080p", "usd": "0.1229", "sound": "na", "note": "$0,0273 / $0,0819 / $0,1229 / $0,2457"}, {"provider": "fal", "official": false, "estimate": false, "res": "4K", "usd": "0.2457", "sound": "na", "note": "$0,0273 / $0,0819 / $0,1229 / $0,2457"}, {"provider": "Kie.ai", "official": false, "estimate": false, "res": "от", "usd": "0.02", "sound": "na", "note": "минимальная цена, не цена конкретного разрешения"}]}]}]}</script>
-
-<h2>Таблицы цен</h2>
-<p>Цены за секунду готового видео в долларах. Все ссылки на прайсы в карточке помечены как открытые 15.12.2026, но сами URL прайсов в переданных данных не приведены: нет данных.</p>
-<h3>MiniMax H3</h3>
-<div class="table-wrap"><table><caption>Цены на 15.12.2026. Если в строке несколько разрешений, $/сек и $/мин — для первого. Остальные цифры — в примечании.</caption><thead><tr><th>Провайдер</th><th>Вариант</th><th>Разрешение</th><th>$/сек</th><th>$/мин</th><th>Примечание</th></tr></thead><tbody>
-<tr><td>MiniMax (офиц.) <span class="badge badge-blue">официальная</span></td><td>H3</td><td>768p</td><td>$0,08</td><td>$4,8</td><td>флагман, со звуком</td></tr>
-<tr><td>MiniMax (офиц.) <span class="badge badge-blue">официальная</span></td><td>H3</td><td>2K</td><td>$0,13</td><td>$7,8</td><td>—</td></tr>
-<tr><td>Kie.ai</td><td>H3</td><td>768p</td><td>$0,04</td><td>$2,4</td><td>8 кредитов/с, 1 кредит = $0,005</td></tr>
-<tr><td>Kie.ai</td><td>H3</td><td>2K</td><td>$0,065</td><td>$3,9</td><td>13 кредитов/с</td></tr>
-<tr><td>VidLab</td><td>H3</td><td>768p</td><td>$0,045</td><td>$2,7</td><td>—</td></tr>
-<tr><td>VidLab</td><td>H3</td><td>2K</td><td>$0,08</td><td>$4,8</td><td>—</td></tr>
-<tr><td>fal</td><td>H3</td><td>480p</td><td>$0,05</td><td>$3</td><td>—</td></tr>
-<tr><td>fal</td><td>H3</td><td>768p</td><td>$0,06</td><td>$3,6</td><td>—</td></tr>
-<tr><td>fal</td><td>H3</td><td>2K</td><td>$0,13</td><td>$7,8</td><td>—</td></tr>
-<tr><td>fal</td><td>H3</td><td>4K</td><td>$0,16</td><td>$9,6</td><td>—</td></tr>
-<tr><td>Runware</td><td>H3</td><td>768p</td><td>$0,08</td><td>$4,8</td><td>—</td></tr>
-<tr><td>Runware</td><td>H3</td><td>2K</td><td>$0,13</td><td>$7,8</td><td>—</td></tr>
-<tr><td>AIMLAPI</td><td>H3</td><td>не указано</td><td>$0,091</td><td>$5,46</td><td>в общем прайсе, разрешение не уточнено</td></tr>
-<tr><td>MiniMax (офиц.) <span class="badge badge-blue">официальная</span></td><td>H3-Highspeed</td><td>480p</td><td>$0,04</td><td>$2,4</td><td>—</td></tr>
-<tr><td>MiniMax (офиц.) <span class="badge badge-blue">официальная</span></td><td>H3-Highspeed</td><td>768p</td><td>$0,06</td><td>$3,6</td><td>—</td></tr>
-<tr><td>Runware</td><td>H3 Highspeed</td><td>480p</td><td>$0,02</td><td>$1,2</td><td>скидка 50% до 31.12.2026, обычная цена $0,04</td></tr>
-<tr><td>Runware</td><td>H3 Highspeed</td><td>768p</td><td>$0,03</td><td>$1,8</td><td>скидка до 31.12, обычная $0,06</td></tr>
-<tr><td>AIMLAPI</td><td>H3 Highspeed</td><td>768p</td><td>$0,028</td><td>$1,68</td><td>одна цена на странице модели</td></tr>
-<tr><td>MiniMax (офиц.) <span class="badge badge-blue">официальная</span></td><td>H3-Lite</td><td>480p</td><td>$0,025</td><td>$1,5</td><td>—</td></tr>
-<tr><td>MiniMax (офиц.) <span class="badge badge-blue">официальная</span></td><td>H3-Lite</td><td>768p</td><td>$0,04</td><td>$2,4</td><td>—</td></tr>
-<tr><td>Runware</td><td>H3 Lite</td><td>480p</td><td>$0,0125</td><td>$0,75</td><td>скидка 50% до 31.12.2026</td></tr>
-<tr><td>Runware</td><td>H3 Lite</td><td>768p</td><td>$0,02</td><td>$1,2</td><td>скидка до 31.12</td></tr>
-<tr><td>AIMLAPI</td><td>H3 Lite</td><td>768p</td><td>$0,0175</td><td>$1,05</td><td>одна цена на странице модели</td></tr>
-<tr><td>fal / MiniMax</td><td>H3 Max</td><td>480p</td><td>$0,05</td><td>$3</td><td>модель fal на базе H3</td></tr>
-<tr><td>fal / MiniMax</td><td>H3 Max</td><td>768p</td><td>$0,08</td><td>$4,8</td><td>—</td></tr>
-<tr><td>fal</td><td>H3 Max</td><td>1080p</td><td>$0,16</td><td>$9,6</td><td>—</td></tr>
-<tr><td>VidLab</td><td>H3 Max</td><td>480p / 768p / 1080p</td><td>$0,05</td><td>$3</td><td>$0,05 / $0,08 / $0,16, как у fal</td></tr>
-<tr><td>AIMLAPI</td><td>H3 Max</td><td>не указано</td><td>$0,05</td><td>$3</td><td>—</td></tr>
-<tr><td>MiniMax (офиц., провайдер fal) <span class="badge badge-blue">официальная</span></td><td>H3-Max-Turbo</td><td>480p</td><td>$0,025</td><td>$1,5</td><td>t2v/i2v</td></tr>
-<tr><td>MiniMax (офиц., провайдер fal) <span class="badge badge-blue">официальная</span></td><td>H3-Max-Turbo</td><td>768p</td><td>$0,04</td><td>$2,4</td><td>t2v/i2v</td></tr>
-</tbody></table></div>
-<h3>Seedance 2.5 (ByteDance)</h3>
-<div class="table-wrap"><table><caption>Цены на 15.12.2026. Если в строке несколько разрешений, $/сек и $/мин — для первого. Остальные цифры — в примечании.</caption><thead><tr><th>Провайдер</th><th>Вариант</th><th>Разрешение</th><th>$/сек</th><th>$/мин</th><th>Примечание</th></tr></thead><tbody>
-<tr><td>BytePlus (офиц.) <span class="badge badge-blue">официальная</span></td><td>Seedance 2.5</td><td>480p</td><td>$0,103</td><td>$6,18</td><td>официальный пример 5 с 16:9; $10,70 за 1 млн токенов</td></tr>
-<tr><td>BytePlus (офиц.) <span class="badge badge-blue">официальная</span></td><td>Seedance 2.5</td><td>720p</td><td>$0,231</td><td>$13,86</td><td>—</td></tr>
-<tr><td>BytePlus (офиц.) <span class="badge badge-blue">официальная</span></td><td>Seedance 2.5</td><td>1080p</td><td>$0,569</td><td>$34,14</td><td>$11,70 за 1 млн токенов</td></tr>
-<tr><td>BytePlus (офиц.) <span class="badge badge-blue">официальная</span></td><td>Seedance 2.5</td><td>4K</td><td>$0,914</td><td>$54,84</td><td>$4,70 за 1 млн токенов</td></tr>
-<tr><td>AIMLAPI</td><td>Seedance 2.5</td><td>480p</td><td>$0,055</td><td>$3,3</td><td>оценка: $5,76 за 1 млн токенов × токены BytePlus, не проверен прогоном <span class="badge badge-amber">оценка</span></td></tr>
-<tr><td>AIMLAPI</td><td>Seedance 2.5</td><td>720p</td><td>$0,124</td><td>$7,44</td><td>оценка, то же <span class="badge badge-amber">оценка</span></td></tr>
-<tr><td>AIMLAPI</td><td>Seedance 2.5</td><td>1080p</td><td>$0,28</td><td>$16,8</td><td>оценка, то же <span class="badge badge-amber">оценка</span></td></tr>
-<tr><td>VidLab</td><td>Seedance 2.5</td><td>480p</td><td>$0,09</td><td>$5,4</td><td>без входного видео</td></tr>
-<tr><td>VidLab</td><td>Seedance 2.5</td><td>720p</td><td>$0,21</td><td>$12,6</td><td>—</td></tr>
-<tr><td>VidLab</td><td>Seedance 2.5</td><td>1080p</td><td>$0,52</td><td>$31,2</td><td>Boost 1080p: $0,27 — это отдельная пометка, в калькулятор не подставлена</td></tr>
-<tr><td>VidLab</td><td>Seedance 2.5 + опорное видео</td><td>480p / 720p / 1080p</td><td>$0,059</td><td>$3,54</td><td>$0,059 / $0,15 / $0,34; цена «от $0,059», входное видео. Хвост примечания в исходных данных обрезан.</td></tr>
-<tr><td>Runware</td><td>Seedance 2.5</td><td>480p</td><td>$0,104</td><td>$6,24</td><td>—</td></tr>
-<tr><td>Runware</td><td>Seedance 2.5</td><td>720p</td><td>$0,233</td><td>$13,98</td><td>—</td></tr>
-<tr><td>Runware</td><td>Seedance 2.5</td><td>1080p</td><td>$0,614</td><td>$36,84</td><td>—</td></tr>
-<tr><td>Runware</td><td>Seedance 2.5</td><td>4K</td><td>$0,921</td><td>$55,26</td><td>—</td></tr>
-<tr><td>Kie.ai</td><td>Seedance 2.5</td><td>480p</td><td>$0,14</td><td>$8,4</td><td>28 кредитов/с; с опорным видео 17 кр/с = $0,085 (это цена режима с опорой, не этой строки)</td></tr>
-<tr><td>Kie.ai</td><td>Seedance 2.5 + опорное видео</td><td>480p</td><td>$0,085</td><td>$5,1</td><td>17 кр/с = $0,085. Для 720p и 1080p в этом режиме цены нет.</td></tr>
-<tr><td>Kie.ai</td><td>Seedance 2.5</td><td>720p</td><td>$0,315</td><td>$18,9</td><td>63 кр/с</td></tr>
-<tr><td>Kie.ai</td><td>Seedance 2.5</td><td>1080p</td><td>$0,79</td><td>$47,4</td><td>158 кр/с</td></tr>
-<tr><td>fal</td><td>Seedance 2.5</td><td>480p</td><td>$0,2205</td><td>$13,23</td><td>со звуком; $21,4 за 1 млн токенов, вдвое дороже BytePlus</td></tr>
-<tr><td>fal</td><td>Seedance 2.5</td><td>720p</td><td>$0,473</td><td>$28,38</td><td>—</td></tr>
-<tr><td>fal</td><td>Seedance 2.5</td><td>1080p</td><td>$1,164</td><td>$69,84</td><td>—</td></tr>
-<tr><td>fal</td><td>Seedance 2.5</td><td>4K</td><td>$1,84</td><td>$110,4</td><td>—</td></tr>
-<tr><td>BytePlus (офиц.) <span class="badge badge-blue">официальная</span></td><td>Seedance 2.5 Flash</td><td>480p</td><td>$0,07</td><td>$4,2</td><td>только 480p/720p</td></tr>
-<tr><td>BytePlus (офиц.) <span class="badge badge-blue">официальная</span></td><td>Seedance 2.5 Flash</td><td>720p</td><td>$0,15</td><td>$9</td><td>—</td></tr>
-<tr><td>VidLab</td><td>Seedance 2.5 Flash</td><td>480p</td><td>$0,085</td><td>$5,1</td><td>дороже официальной</td></tr>
-<tr><td>VidLab</td><td>Seedance 2.5 Flash</td><td>720p</td><td>$0,185</td><td>$11,1</td><td>—</td></tr>
-<tr><td>fal</td><td>Seedance 2.5 Flash</td><td>480p</td><td>$0,1345</td><td>$8,07</td><td>—</td></tr>
-<tr><td>fal</td><td>Seedance 2.5 Flash</td><td>720p</td><td>$0,3024</td><td>$18,144</td><td>—</td></tr>
-</tbody></table></div>
-<h3>Wan 4 / HappyWan (Alibaba)</h3>
-<div class="table-wrap"><table><caption>Цены на 15.12.2026. Если в строке несколько разрешений, $/сек и $/мин — для первого. Остальные цифры — в примечании.</caption><thead><tr><th>Провайдер</th><th>Вариант</th><th>Разрешение</th><th>$/сек</th><th>$/мин</th><th>Примечание</th></tr></thead><tbody>
-<tr><td>Alibaba Model Studio (офиц.) <span class="badge badge-blue">официальная</span></td><td>HappyWan (Wan 4.0)</td><td>480p / 720p / 1080p</td><td>$0,0413</td><td>$2,478</td><td>глобальные регионы: $0,0413 / $0,0825 / $0,165. Цена для Сингапура в исходных данных обрезана: нет данных.</td></tr>
-<tr><td>VidLab</td><td>Wan 4 Preview (= HappyWan)</td><td>480p</td><td>$0,025</td><td>$1,5</td><td>самое дешёвое; preview</td></tr>
-<tr><td>VidLab</td><td>Wan 4 Preview</td><td>720p</td><td>$0,05</td><td>$3</td><td>—</td></tr>
-<tr><td>VidLab</td><td>Wan 4 Preview</td><td>1080p</td><td>$0,1</td><td>$6</td><td>—</td></tr>
-<tr><td>fal</td><td>HappyWan</td><td>480p / 720p / 1080p</td><td>$0,05</td><td>$3</td><td>$0,05 / $0,10 / $0,20</td></tr>
-<tr><td>Runware</td><td>HappyWan</td><td>480p</td><td>$0,05</td><td>$3</td><td>другие разрешения на общей странице не показаны</td></tr>
-<tr><td>Kie.ai</td><td>HappyWan</td><td>от</td><td>$0,05</td><td>$3</td><td>минимальная цена, не цена конкретного разрешения</td></tr>
-</tbody></table></div>
-<h3>Google: Veo 3.1 и Gemini Omni</h3>
-<div class="table-wrap"><table><caption>Цены на 15.12.2026. Если в строке несколько разрешений, $/сек и $/мин — для первого. Остальные цифры — в примечании.</caption><thead><tr><th>Провайдер</th><th>Вариант</th><th>Разрешение</th><th>$/сек</th><th>$/мин</th><th>Примечание</th></tr></thead><tbody>
-<tr><td>Google Vertex AI (офиц.) <span class="badge badge-blue">официальная</span></td><td>Veo 3.1 Lite</td><td>720p</td><td>$0,03</td><td>$1,8</td><td>без звука; со звуком $0,05</td></tr>
-<tr><td>Google Vertex AI (офиц.) <span class="badge badge-blue">официальная</span></td><td>Veo 3.1 Lite</td><td>1080p</td><td>$0,05</td><td>$3</td><td>без звука; со звуком $0,08</td></tr>
-<tr><td>VidLab</td><td>Veo 3.1 Lite</td><td>720p / 1080p / 4K</td><td>$0,05</td><td>$3</td><td>$0,05 / $0,06 / $0,24, дороже Google. Отдельной цены со звуком нет.</td></tr>
-<tr><td>Kie.ai</td><td>Veo 3.1 Lite</td><td>720p / 1080p / 4K</td><td>нет данных</td><td>нет данных</td><td>не найдено как цена за секунду. В примечании: $0,15 / $0,175 / $0,75 за ролик; длительность ролика на странице не указана, в $/сек не переводил.</td></tr>
-<tr><td>Google Vertex AI (офиц.) <span class="badge badge-blue">официальная</span></td><td>Veo 3.1 Fast</td><td>720p</td><td>$0,08</td><td>$4,8</td><td>без звука; со звуком $0,10</td></tr>
-<tr><td>Google Vertex AI (офиц.) <span class="badge badge-blue">официальная</span></td><td>Veo 3.1 Fast</td><td>1080p</td><td>$0,1</td><td>$6</td><td>без звука; со звуком $0,12</td></tr>
-<tr><td>Google Vertex AI (офиц.) <span class="badge badge-blue">официальная</span></td><td>Veo 3.1 Fast</td><td>4K</td><td>$0,25</td><td>$15</td><td>со звуком $0,30</td></tr>
-<tr><td>VidLab</td><td>Veo 3.1 Fast</td><td>720p / 1080p</td><td>$0,09</td><td>$5,4</td><td>$0,09/$0,11 без звука, $0,11/$0,13 со звуком</td></tr>
-<tr><td>fal</td><td>Veo 3.1 Fast</td><td>720p / 1080p</td><td>$0,1</td><td>$6</td><td>со звуком $0,15 — отнесено к 720p: отдельной цены 1080p в примечании нет, для 1080p нет данных. 4K $0,30/$0,35 читаю как без звука / со звуком.</td></tr>
-<tr><td>Google Vertex AI (офиц.) <span class="badge badge-blue">официальная</span></td><td>Veo 3.1</td><td>720p / 1080p</td><td>$0,2</td><td>$12</td><td>без звука; со звуком $0,40. Отдельной цены 1080p в примечании нет: для 1080p нет данных. 4K $0,40/$0,60 читаю как без звука / со звуком.</td></tr>
-<tr><td>fal</td><td>Veo 3.1</td><td>720p / 1080p</td><td>$0,2</td><td>$12</td><td>как у Google. Отдельную цену со звуком из строки Google не копировал: для звука нет данных. Отдельной цены 1080p нет.</td></tr>
-<tr><td>VidLab</td><td>Veo 3.1</td><td>720p / 1080p</td><td>$0,23</td><td>$13,8</td><td>со звуком $0,44, дороже Google. Отдельной цены 1080p нет: для 1080p нет данных.</td></tr>
-<tr><td>Google Gemini API (офиц.) <span class="badge badge-blue">официальная</span></td><td>Gemini Omni 1.2 Flash</td><td>360p / 720p / 1080p / 4K</td><td>$0,0232</td><td>$1,392</td><td>$12 за 1 млн видеотокенов: $0,0232 / $0,0695 / $0,104 / $0,20… Четвёртая цена обрезана: для 4K нет данных.</td></tr>
-<tr><td>VidLab</td><td>Gemini Omni 1.2 Flash</td><td>360p / 720p / 1080p / 4K</td><td>$0,019</td><td>$1,14</td><td>$0,019 / $0,044 / $0,049 / $0,10, дешевле Google</td></tr>
-<tr><td>fal</td><td>Gemini Omni 1.2 Flash</td><td>360p / 720p / 1080p / 4K</td><td>$0,0273</td><td>$1,638</td><td>$0,0273 / $0,0819 / $0,1229 / $0,2457</td></tr>
-<tr><td>Kie.ai</td><td>Gemini Omni 1.2 Flash</td><td>от</td><td>$0,02</td><td>$1,2</td><td>минимальная цена, не цена конкретного разрешения</td></tr>
-</tbody></table></div>
-
-<h2>Как устроены провайдеры</h2>
-<div class="table-wrap">
-<table>
-  <caption>Условия на 15.12.2026. Обрезанный текст не дописан.</caption>
-  <thead><tr><th>Провайдер</th><th>Модель оплаты</th><th>Мин. пополнение</th><th>Бесплатно</th><th>Особенности</th></tr></thead>
-  <tbody>
-    <tr><td>VidLab</td><td>предоплата, 100 кредитов = $1</td><td>$10 (пакеты $20–250)</td><td>на старте раздавали генерации своей Vid… (обрезано, нет данных)</td><td>неудачный запрос бесплатен; резервный маршрут бывает дороже листовой … (обрезано, нет данных)</td></tr>
-    <tr><td>Kie.ai</td><td>кредиты, 1 кр ≈ $0,005, кредиты не сгорают</td><td>на официальной стра… (обрезано, нет данных)</td><td>80 кредитов при регистрации (Veo 3.1)</td><td>при крупных пополнениях +10%; неудачный запрос бесплатен; цены по See… (обрезано, нет данных)</td></tr>
-    <tr><td>fal</td><td>предоплата, оплата за выход</td><td>не нашёл</td><td>не нашёл</td><td>ошибки 5xx и ожидание в очереди не оплачиваются</td></tr>
-    <tr><td>Replicate</td><td>оплата по факту, цена на странице модели</td><td>—</td><td>не нашёл</td><td>объёмные скидки через отдел продаж</td></tr>
-    <tr><td>Runware</td><td>оплата за секунду, без подписки</td><td>—</td><td>$2 при регистрации на рабочую почту</td><td>скидки 50% на H3 Lite и Highspeed до 31.12.2026</td></tr>
-    <tr><td>AIMLAPI</td><td>оплата по факту</td><td>не нашёл</td><td>не нашёл</td><td>Seedance 2.5 продают по токенам ($5,76 за 1 млн)</td></tr>
-    <tr><td>Официальные: MiniMax, BytePlus, Alibaba, Google Vertex / Gemini API</td><td>оплата по факту</td><td>—</td><td>—</td><td>для Google нужен проект и биллинг в Google Cloud; у Gemini API Tier 1… (обрезано, нет данных)</td></tr>
-  </tbody>
-</table>
-</div>
-<p class="note">Оплата из РФ — только допущение, по каждому провайдеру не проверялось: иностранные карты через системы вроде Stripe, скорее всего, проходят, российские, скорее всего, нет.</p>
-
-<h2>Оговорки к ценам</h2>
-<ul class="clean">
-  <li>Опорное видео меняет цену. У VidLab и Kie для Seedance 2.5 режим с входным видео выглядит дешевле за секунду, но оплачиваются и секунды загруженного видео. Цена «от $0,059/… (хвост обрезан, нет данных).</li>
-  <li>Seedance считается в токенах. Цена за секунду дана для 16:9 при 24 кадрах в секунду. При широком кадре токенов больше и цена выше. У BytePlus есть минимум токенов для запро… (хвост обрезан, нет данных).</li>
-  <li>Звук. У Veo 3.1 звук примерно удваивает цену Standard. У Seedance 2.5, Gemini Omni и MiniMax H3 звук входит в цену.</li>
-  <li>Скидки временные. У Runware на H3 Lite и Highspeed скидка до 31.12.2026.</li>
-  <li>Одна модель, но разные сборки. H3 Max — модель fal на основе H3, а не сама H3. Wan 4 Preview у VidLab — preview-версия. Качество при одном названии модели может отличаться,… (хвост обрезан, нет данных).</li>
-  <li>Цены AIMLAPI по Seedance 2.5 посчитаны автором исследования: токены по формуле BytePlus умножены на $5,76 за 1 млн. Сам AIMLAPI проверял цену 04.11.2026. Будет ли тариф одинаковым на всех … (хвост обрезан, нет данных).</li>
-</ul>
-
-<h2>Не найдено</h2>
-<ul class="clean missing">
-  <li>Цены Together, Novita, Segmind — нет данных.</li>
-  <li>Seedance 2.5 1080p на Replicate — нет данных.</li>
-  <li>Цена Veo 3.1 Lite на fal — нет данных.</li>
-  <li>Минимальные пополнения fal и Kie — нет данных (у fal в таблице «не нашёл», у Kie ячейка обрезана).</li>
-  <li>Цена Alibaba для Сингапура — нет данных (обрезана).</li>
-  <li>4K Gemini Omni у Google — нет данных (в примечании цена обрывается на «$0,20…»).</li>
-  <li>URL страниц прайсов — нет данных.</li>
-</ul>
-
-<h2>Источник и оговорки</h2>
-<div class="panel src">
-  <p>Все цены — на 15.12.2026, с официальных страниц прайсов провайдеров. Прогоном запросов не проверялись. Карточка: <a href="https://app.notion.com/p/4377c7cee8c981f2b4ede6f98a24a67b">Видеогенерация через API: где дешевле, сравнение цен провайдеров</a>.</p>
-  <p>Где в строке несколько разрешений, калькулятор берёт цифру из примечания только если она там записана. Если для второго разрешения отдельной цифры нет, в расчёте «нет данных», даже если в ячейке $/сек стоит цена первого.</p>
-</div>
-
-</main>
 <script>
-
-(function () {
-  var node = document.getElementById("price-data");
-  if (!node) return;
-  var DATA = JSON.parse(node.textContent);
-  var chips = document.querySelectorAll("#family-chips .chip");
-  var variantSel = document.getElementById("variant");
-  var resSel = document.getElementById("resolution");
-  var secondsEl = document.getElementById("seconds");
-  var clipsEl = document.getElementById("clips");
-  var soundEl = document.getElementById("sound");
-  var hint = document.getElementById("sound-hint");
-  var live = document.getElementById("result-live");
-  var tbody = document.querySelector("#result tbody");
-  var RES_ORDER = ["360p", "480p", "720p", "768p", "1080p", "2K", "4K"];
-  var state = { family: "minimax" };
-
-  function family() {
-    for (var i = 0; i < DATA.families.length; i++) {
-      if (DATA.families[i].id === state.family) return DATA.families[i];
-    }
-    return DATA.families[0];
+(function(){
+  var DATA=JSON.parse(document.getElementById("price-data").textContent);
+  var chips=document.querySelectorAll("#family-chips .chip");
+  var variantSel=document.getElementById("variant");
+  var resSel=document.getElementById("resolution");
+  var secondsEl=document.getElementById("seconds");
+  var clipsEl=document.getElementById("clips");
+  var soundEl=document.getElementById("sound");
+  var hint=document.getElementById("sound-hint");
+  var live=document.getElementById("result-live");
+  var pumps=document.getElementById("pumps");
+  var steleTitle=document.getElementById("stele-title");
+  var steleGrades=document.getElementById("stele-grades");
+  var ORDER=["360p","480p","720p","768p","1080p","2K","4K"];
+  var state={family:"seedance"};
+  function family(){for(var i=0;i<DATA.families.length;i++) if(DATA.families[i].id===state.family) return DATA.families[i]; return DATA.families[0];}
+  function variant(){var f=family(); for(var i=0;i<f.variants.length;i++) if(f.variants[i].id===variantSel.value) return f.variants[i]; return f.variants[0];}
+  function fill(sel,items,prefer){var prev=prefer||sel.value; sel.innerHTML=""; items.forEach(function(it){var o=document.createElement("option"); o.value=it.id; o.textContent=it.label; sel.appendChild(o);}); if([].some.call(sel.options,function(o){return o.value===prev;})) sel.value=prev;}
+  function resList(v){var seen={},list=[]; v.rows.forEach(function(r){if(r.res==="не указано"||r.res==="от"||seen[r.res])return; seen[r.res]=1; list.push(r.res);}); list.sort(function(a,b){return (ORDER.indexOf(a)<0?99:ORDER.indexOf(a))-(ORDER.indexOf(b)<0?99:ORDER.indexOf(b));}); return list;}
+  function preferVar(f){var want={minimax:"h3",seedance:"sd",wan:"happy",veo:"standard",gemini:"omni"}[f.id]; for(var i=0;i<f.variants.length;i++) if(f.variants[i].id===want) return want; return f.variants[0].id;}
+  function money(n,d){var x=Math.round(n*Math.pow(10,d))/Math.pow(10,d); var s=d===2?x.toFixed(2):x.toFixed(4).replace(/0+$/,"").replace(/\.$/,""); return "$"+s.replace(".",",");}
+  function sync(preferRes){
+    var f=family();
+    chips.forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-family")===f.id?"true":"false");});
+    fill(variantSel,f.variants.map(function(v){return {id:v.id,label:v.label};}),preferVar(f));
+    var rs=resList(variant()).map(function(r){return {id:r,label:r};});
+    var prefer=preferRes||(rs.some(function(r){return r.id==="720p";})?"720p":(rs[0]&&rs[0].id));
+    fill(resSel,rs,prefer);
+    var toggle=f.sound==="toggle";
+    soundEl.disabled=!toggle; if(!toggle) soundEl.checked=false;
+    hint.textContent=toggle?"У Veo 3.1 цена со звуком и без звука различается. Где отдельной цены нет — «нет данных».":"Для этой марки отдельной цены со звуком нет: звук либо входит в цену, либо в прайсе не разделён.";
   }
-  function variant() {
-    var f = family();
-    for (var i = 0; i < f.variants.length; i++) {
-      if (f.variants[i].id === variantSel.value) return f.variants[i];
-    }
-    return f.variants[0];
-  }
-  function fillSelect(sel, items, preferred) {
-    var prev = sel.value;
-    sel.innerHTML = "";
-    for (var i = 0; i < items.length; i++) {
-      var opt = document.createElement("option");
-      opt.value = items[i].id;
-      opt.textContent = items[i].label;
-      sel.appendChild(opt);
-    }
-    var want = preferred || prev;
-    var ok = false;
-    for (var j = 0; j < sel.options.length; j++) {
-      if (sel.options[j].value === want) ok = true;
-    }
-    if (ok) sel.value = want;
-  }
-  function resolutions(v) {
-    var seen = {};
-    var list = [];
-    for (var i = 0; i < v.rows.length; i++) {
-      var res = v.rows[i].res;
-      if (res === "не указано" || res === "от" || seen[res]) continue;
-      seen[res] = 1;
-      list.push(res);
-    }
-    list.sort(function (a, b) {
-      var ia = RES_ORDER.indexOf(a);
-      var ib = RES_ORDER.indexOf(b);
-      if (ia < 0) ia = 99;
-      if (ib < 0) ib = 99;
-      return ia - ib;
-    });
-    return list;
-  }
-  function preferredVariant(f) {
-    var want = { minimax: "h3", seedance: "sd", wan: "happy", veo: "standard", gemini: "omni" };
-    var id = want[f.id];
-    for (var i = 0; i < f.variants.length; i++) if (f.variants[i].id === id) return id;
-    return f.variants[0].id;
-  }
-  function syncFamily(preferredRes) {
-    var f = family();
-    for (var i = 0; i < chips.length; i++) {
-      chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-family") === f.id ? "true" : "false");
-    }
-    fillSelect(variantSel, f.variants.map(function (v) { return { id: v.id, label: v.label }; }), preferredVariant(f));
-    var resList = resolutions(variant()).map(function (r) { return { id: r, label: r }; });
-    var prefer = preferredRes || (resList.some(function (r) { return r.id === "720p"; }) ? "720p" : (resList[0] && resList[0].id));
-    fillSelect(resSel, resList, prefer);
-    var toggle = f.sound === "toggle";
-    soundEl.disabled = !toggle;
-    if (!toggle) soundEl.checked = false;
-    hint.textContent = toggle
-      ? "Для Veo 3.1 цена со звуком и без звука в таблице различается. Где отдельной цены нет, в итоге будет «нет данных»."
-      : "Для этой модели отдельной цены «со звуком» нет: звук либо входит в цену (Seedance 2.5, Gemini Omni, MiniMax H3), либо в таблице не разделён.";
-  }
-  function money(n, digits) {
-    var p = Math.pow(10, digits);
-    var x = Math.round(n * p) / p;
-    var s = x.toFixed(digits).replace(/0+$/, "").replace(/\.$/, "");
-    if (digits === 2) s = x.toFixed(2);
-    return "$" + s.replace(".", ",");
-  }
-  function ratioText(r) {
-    var x = Math.round(r * 100) / 100;
-    var s = x.toFixed(2).replace(".", ",");
-    if (s.slice(-3) === ",00") return "в " + String(Math.round(x)) + " раза";
-    return "дороже в " + s + " раза";
-  }
-  function render() {
-    var f = family();
-    var v = variant();
-    var res = resSel.value;
-    var seconds = Number(secondsEl.value);
-    var clips = Number(clipsEl.value);
-    if (!isFinite(seconds) || !isFinite(clips) || seconds < 1 || clips < 1) {
-      tbody.innerHTML = "<tr><td colspan=\"6\">Укажите секунды и число роликов не меньше 1. Ноль не подставляю.</td></tr>";
-      if (live) live.textContent = "Нет расчёта: секунды или ролики меньше 1.";
-      return;
-    }
-    var providers = [];
-    var seen = {};
-    for (var i = 0; i < v.rows.length; i++) {
-      if (!seen[v.rows[i].provider]) {
-        seen[v.rows[i].provider] = 1;
-        providers.push(v.rows[i].provider);
-      }
-    }
-    var soundOn = !soundEl.disabled && soundEl.checked;
-    var out = [];
-    for (var p = 0; p < providers.length; p++) {
-      var name = providers[p];
-      var at = v.rows.filter(function (r) { return r.provider === name && r.res === res; });
+  function render(){
+    var f=family(), v=variant(), res=resSel.value;
+    var seconds=Number(secondsEl.value), clips=Number(clipsEl.value);
+    if(!(seconds>=1)||!(clips>=1)){pumps.innerHTML=""; live.textContent="Секунды и ролики — не меньше 1."; return;}
+    var names=[], seen={};
+    v.rows.forEach(function(r){if(!seen[r.provider]){seen[r.provider]=1; names.push(r.provider);}});
+    var soundOn=!soundEl.disabled&&soundEl.checked;
+    var out=[];
+    names.forEach(function(name){
+      var at=v.rows.filter(function(r){return r.provider===name&&r.res===res;});
       var picked;
-      if (f.sound !== "toggle") {
-        picked = at.filter(function (r) { return r.usd != null && r.res !== "не указано" && r.res !== "от"; });
-      } else if (soundOn) {
-        picked = at.filter(function (r) { return r.sound === "on" && r.usd != null; });
-      } else {
-        picked = at.filter(function (r) { return (r.sound === "off" || r.sound === "na") && r.usd != null; });
-      }
-      var unspecified = v.rows.filter(function (r) {
-        return r.provider === name && (r.res === "не указано" || r.res === "от") && r.usd != null;
-      });
-      if (!picked.length) {
-        var note = unspecified.length
-          ? unspecified[0].note || ("есть цена без этого разрешения: $" + String(unspecified[0].usd).replace(".", ","))
-          : ((at[0] && at[0].note) || "для этого разрешения цены нет");
-        out.push({ provider: name, official: (at[0] && at[0].official) || (unspecified[0] && unspecified[0].official), missing: true, note: note });
-      } else {
-        var row = picked[0];
-        var usd = Number(row.usd);
-        var total = Math.round(usd * seconds * clips * 100) / 100;
-        out.push({
-          provider: name,
-          official: row.official,
-          estimate: row.estimate,
-          usd: usd,
-          total: total,
-          note: row.note || "",
-          missing: false
-        });
-      }
-    }
-    var priced = out.filter(function (r) { return !r.missing; });
-    priced.sort(function (a, b) { return a.total - b.total || a.provider.localeCompare(b.provider, "ru"); });
-    var missing = out.filter(function (r) { return r.missing; });
-    var ordered = priced.concat(missing);
-    var cheap = priced.length ? priced[0].total : null;
-    var html = "";
-    for (var n = 0; n < ordered.length; n++) {
-      var r = ordered[n];
-      if (r.missing) {
-        html += "<tr><td>" + esc(r.provider) + (r.official ? " <span class=\"badge badge-blue\">официальная</span>" : "") + "</td><td>нет данных</td><td>нет данных</td><td>нет данных</td><td>—</td><td>" + esc(r.note) + "</td></tr>";
-        continue;
-      }
-      var mark = "";
-      var cls = "";
-      if (r.total === cheap) {
-        cls = " class=\"is-cheap\"";
-        mark = "<span class=\"badge badge-green\">дешевле всего</span>";
-      } else {
-        mark = ratioText(r.total / cheap);
-      }
-      var tags = mark;
-      if (r.official) tags += " <span class=\"badge badge-blue\">официальная</span>";
-      if (r.estimate) tags += " <span class=\"badge badge-amber\">оценка</span>";
-      html += "<tr" + cls + "><td>" + esc(r.provider) + "</td><td>" + money(r.usd, 4) + "</td><td>" + money(r.usd * 60, 4) + "</td><td>" + money(r.total, 2) + "</td><td>" + tags + "</td><td>" + esc(r.note) + "</td></tr>";
-    }
-    if (!html) html = "<tr><td colspan=\"6\">нет данных</td></tr>";
-    tbody.innerHTML = html;
-    var cap = document.getElementById("result-caption");
-    if (cap) {
-      cap.textContent = "Сравнение: " + f.label + ", " + v.label + ", " + res + ", " + seconds + " с × " + clips + " ролика. Цены на 15.12.2026." + (soundOn ? " Со звуком." : "");
-    }
-    if (live) {
-      if (!priced.length) live.textContent = "Для этих параметров цен нет.";
-      else live.textContent = "Самая низкая цена: " + priced[0].provider + ", " + money(priced[0].total, 2) + " за " + seconds + " с × " + clips + ".";
-    }
+      if(f.sound!=="toggle") picked=at.filter(function(r){return r.usd!=null;});
+      else if(soundOn) picked=at.filter(function(r){return r.sound==="on"&&r.usd!=null;});
+      else picked=at.filter(function(r){return (r.sound==="off"||r.sound==="na")&&r.usd!=null;});
+      if(!picked.length){out.push({provider:name,missing:true,note:(at[0]&&at[0].note)||"для этого разрешения цены нет",official:at[0]&&at[0].official});}
+      else {var row=picked[0]; var usd=Number(row.usd); out.push({provider:name,usd:usd,total:Math.round(usd*seconds*clips*100)/100,estimate:row.estimate,official:row.official,note:row.note||"",missing:false});}
+    });
+    var priced=out.filter(function(r){return !r.missing;}).sort(function(a,b){return a.total-b.total;});
+    var cheap=priced.length?priced[0].total:null;
+    var dear=priced.length?priced[priced.length-1].total:null;
+    var html="";
+    priced.concat(out.filter(function(r){return r.missing;})).forEach(function(r){
+      if(r.missing){html+='<article class="pump"><p class="name">'+esc(r.provider)+'</p><p class="total">нет данных</p></article>'; return;}
+      var cls="pump"+(r.total===cheap?" cheap":"")+(priced.length>1&&r.total===dear?" hot":"");
+      var flag=r.total===cheap?'<span class="flag cheap">дешевле всех</span>':(r.total===dear?'<span class="flag hot">×'+(Math.round(r.total/cheap*100)/100).toFixed(2).replace(".",",")+'</span>':"");
+      if(r.estimate) flag+=' <span class="flag est">оценка</span>';
+      if(r.official) flag+=' <span class="flag">офиц.</span>';
+      html+='<article class="'+cls+'"><p class="name">'+esc(r.provider)+'</p><p class="total">'+money(r.total,2)+'</p><p>'+flag+'</p><p class="name">'+money(r.usd,4)+'/с</p></article>';
+    });
+    pumps.innerHTML=html||"<p>нет данных</p>";
+    if(live) live.textContent=priced.length?("Самая низкая: "+priced[0].provider+", "+money(priced[0].total,2)+" за "+seconds+" с × "+clips+".") :"Для этих параметров цен нет.";
+    steleTitle.textContent=v.label;
+    var grades=["480p","720p","1080p"].filter(function(g){return resList(v).indexOf(g)>=0;});
+    if(!grades.length) grades=resList(v).slice(0,3);
+    steleGrades.innerHTML=grades.map(function(g){
+      var best=null;
+      v.rows.forEach(function(r){if(r.res===g&&r.usd!=null&&(r.sound==="na"||r.sound==="off")){var n=Number(r.usd); if(!best||n<best.n) best={n:n,who:r.provider,est:r.estimate};}});
+      return '<div class="grade"><span>'+g+'</span><span>'+(best?money(best.n,4)+(best.est?" оценка":"")+" · "+esc(best.who):"нет данных")+'</span></div>';
+    }).join("");
   }
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-  function onFamily(id, preferredRes) {
-    state.family = id;
-    syncFamily(preferredRes);
-    render();
-  }
-  for (var c = 0; c < chips.length; c++) {
-    chips[c].addEventListener("click", function () { onFamily(this.getAttribute("data-family")); });
-  }
-  variantSel.addEventListener("change", function () {
-    var resList = resolutions(variant()).map(function (r) { return { id: r, label: r }; });
-    var prefer = resList.some(function (r) { return r.id === resSel.value; }) ? resSel.value : (resList.some(function (r) { return r.id === "720p"; }) ? "720p" : resList[0].id);
-    fillSelect(resSel, resList, prefer);
-    render();
-  });
-  resSel.addEventListener("change", render);
-  secondsEl.addEventListener("input", render);
-  clipsEl.addEventListener("input", render);
-  soundEl.addEventListener("change", render);
-  onFamily("minimax");
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  chips.forEach(function(c){c.addEventListener("click",function(){state.family=c.getAttribute("data-family"); sync(); render();});});
+  variantSel.addEventListener("change",function(){var rs=resList(variant()).map(function(r){return{id:r,label:r};}); var keep=rs.some(function(r){return r.id===resSel.value;})?resSel.value:(rs.some(function(r){return r.id==="720p";})?"720p":rs[0].id); fill(resSel,rs,keep); render();});
+  ["change","input"].forEach(function(ev){resSel.addEventListener(ev,render); secondsEl.addEventListener(ev,render); clipsEl.addEventListener(ev,render); soundEl.addEventListener(ev,render);});
+  sync("720p"); render();
 })();
-
 </script>
-</body>
-</html>
+</body></html>
