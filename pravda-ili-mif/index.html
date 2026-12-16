@@ -23,20 +23,25 @@
 *{box-sizing:border-box}
 body{margin:0;background:#1A120E;color:var(--cream);font-family:"IBM Plex Mono",ui-monospace,monospace}
 .set{max-width:980px;margin:0 auto;padding:18px 14px 48px}
-.radio{background:linear-gradient(#4A2E1C,#2B1C12 40%,#1A100C);border:10px solid #1A100C;border-radius:28px;padding:18px;box-shadow:inset 0 0 0 3px #6B4A30,0 20px 40px rgba(0,0,0,.35)}
-h1{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(2.4rem,8vw,4.4rem);letter-spacing:.04em;margin:0;text-transform:uppercase}
-.freq{font-family:Oswald,sans-serif;color:var(--lamp);letter-spacing:.18em}
-.scale{position:relative;height:92px;margin:16px 0;background:linear-gradient(#F8E7B0,#E7C36A);border-radius:10px;color:#3A2410;overflow:hidden}
-.zones{display:grid;grid-template-columns:1fr 1fr 1fr;height:100%;font-family:Oswald,sans-serif}
-.zones span{display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;border-right:1px solid rgba(0,0,0,.2)}
-.needle{position:absolute;top:0;bottom:0;left:16%;width:3px;background:var(--needle);transition:left .15s linear}
-.needle:after{content:"";position:absolute;top:0;left:-6px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid var(--needle)}
-input[type=range]{width:100%;accent-color:var(--needle)}
-.tape{background:var(--tape);color:#2B1C12;min-height:92px;padding:12px;font-family:"IBM Plex Mono",monospace;border-radius:4px}
-.stamp{display:inline-block;border:3px solid var(--needle);color:var(--needle);font-family:Oswald,sans-serif;letter-spacing:.08em;padding:2px 8px;transform:rotate(-6deg)}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-button{font-family:Oswald,sans-serif;letter-spacing:.04em;background:#3A2416;color:var(--cream);border:2px solid var(--lamp);border-radius:8px;padding:8px 12px;cursor:pointer}
-button[aria-pressed="true"]{background:var(--lamp);color:#2B1C12}
+.radio{background:radial-gradient(circle at 12% 40%,#5c3b24 0 70px,transparent 72px),radial-gradient(circle at 88% 70%,#6a452c 0 90px,transparent 92px),linear-gradient(#4A2E1C,#2B1C12 45%,#140d09);border:14px solid #1A100C;border-radius:36px;padding:22px 18px 16px;box-shadow:inset 0 0 0 4px #8a6244,inset 0 0 0 8px #2B1C12,0 24px 40px rgba(0,0,0,.45);min-height:calc(100vh - 180px)}
+.grille{height:54px;margin-bottom:8px;background:repeating-linear-gradient(90deg,#1a100c 0 3px,#3a2416 3px 7px);border-radius:8px;box-shadow:inset 0 0 0 3px #6b4a30}
+h1{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(2.4rem,8vw,4.6rem);letter-spacing:.06em;margin:0;text-transform:uppercase;text-align:center}
+.freq{font-family:Oswald,sans-serif;color:var(--lamp);letter-spacing:.2em;text-align:center}
+.scale{position:relative;height:120px;margin:14px 8px;background:linear-gradient(#fff4cf,#e7c36a 70%,#c9953e);border-radius:14px;color:#3A2410;overflow:hidden;box-shadow:inset 0 0 0 6px #5a3a22,inset 0 18px 20px rgba(255,255,255,.35);background-image:linear-gradient(#fff4cf,#e7c36a),repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 2px,transparent 2px 14px)}
+.zones{display:grid;grid-template-columns:1fr 1fr 1fr;height:100%;font-family:Oswald,sans-serif;position:relative;z-index:1}
+.zones span{display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;letter-spacing:.08em}
+.needle{position:absolute;top:8px;bottom:8px;left:50%;width:3px;background:var(--needle);z-index:2;transition:left .12s linear}
+.needle:before{content:"";position:absolute;top:-2px;left:-7px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:14px solid var(--needle)}
+.dialwrap{display:flex;justify-content:flex-end;margin-top:-8px}
+.knob{width:108px;height:108px;border-radius:50%;border:0;cursor:grab;background:radial-gradient(circle at 35% 30%,#d7d1c6,#6d6458 40%,#2a241e 72%);box-shadow:inset 0 0 0 10px #3a322b,0 8px 0 #1a100c;position:relative}
+.knob:after{content:"";position:absolute;left:50%;top:12px;width:4px;height:28px;margin-left:-2px;background:#F4B860;border-radius:2px;transform:rotate(var(--rot,0deg));transform-origin:center 42px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tape{background:#F6F0DC;background-image:repeating-linear-gradient(0deg,rgba(90,58,34,.08) 0 1px,transparent 1px 7px);color:#2B1C12;min-height:88px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;border-radius:2px;box-shadow:inset 0 0 0 1px #e4d7b4;margin-top:8px}
+.stamp{display:inline-block;border:3px solid var(--needle);color:var(--needle);font-family:Oswald,sans-serif;letter-spacing:.12em;padding:2px 8px;transform:rotate(-8deg)}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;align-items:center}
+button.toggle{width:92px;height:36px;border-radius:4px;border:0;background:#1a100c;color:var(--cream);position:relative;padding:0 8px 0 28px;text-align:left;cursor:pointer;font-family:Oswald,sans-serif}
+button.toggle:before{content:"";position:absolute;left:6px;top:6px;width:16px;height:24px;background:#8a8175;border-radius:2px;box-shadow:0 3px 0 #000}
+button.toggle[aria-pressed="true"]:before{transform:translateY(3px);background:var(--lamp);box-shadow:none}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
 .meter{height:10px;background:#1A100C;border-radius:99px;margin-top:8px}
 .meter span{display:block;height:100%;background:var(--lamp);width:0}
@@ -48,20 +53,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </style></head><body>
 <div class="set">
   <section class="radio" aria-label="Приёмник">
+    <div class="grille" aria-hidden="true"></div>
     <p class="freq">4625 кГц · облик страницы, не вывод исследования</p>
     <h1>Правда или миф?</h1>
-    <p>12 сигналов из 14: двух карточек в переданных данных нет. Темы: УВБ-76, «Панкрат-11», цитата Ершова, ФНС.</p>
+    <p>12 сигналов. Отделите правду от шума. В данных 12 из 14: двух карточек нет.</p>
     <div class="scale" id="scale">
       <div class="zones"><span>ПРАВДА</span><span>МИФ</span><span>НЕ ПОДТВ.</span></div>
       <div class="needle" id="needle"></div>
     </div>
-    <label>Настройка <input id="dial" type="range" min="0" max="2" step="1" value="1" aria-valuetext="Миф"></label>
+    <div class="dialwrap">
+      <button type="button" class="knob" id="knob" aria-label="Крутилка настройки" style="--rot:0deg"></button>
+    </div>
+    <label class="sr">Настройка <input id="dial" type="range" min="0" max="2" step="1" value="1" aria-valuetext="Миф"></label>
     <p id="qtext"></p>
     <div class="row">
-      <button type="button" id="go">Начать</button>
-      <button type="button" id="lock">Зафиксировать</button>
-      <button type="button" id="next">Дальше</button>
-      <button type="button" id="again">Пройти ещё раз</button>
+      <button type="button" class="toggle" id="go" aria-pressed="false">Начать</button>
+      <button type="button" class="toggle" id="lock" aria-pressed="false">Фиксация</button>
+      <button type="button" class="toggle" id="next" aria-pressed="false">Дальше</button>
+      <button type="button" class="toggle" id="again" aria-pressed="false">Ещё раз</button>
     </div>
     <div class="tape" id="tape" aria-live="polite">Лента ждёт сигнал.</div>
     <p id="score" aria-live="polite">Сигнал 0 из 12</p>
@@ -92,8 +101,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   var Q=JSON.parse(document.getElementById("quiz-data").textContent);
   var i=-1, answers={}, dial=document.getElementById("dial"), needle=document.getElementById("needle");
   var map=["pravda","mif","partial"], names=["Правда","Миф","Не подтверждено"];
-  function place(){needle.style.left=(8+Number(dial.value)*42)+"%"; dial.setAttribute("aria-valuetext",names[dial.value]);}
+  function place(){var v=Number(dial.value); needle.style.left=(16+v*34)+"%"; dial.setAttribute("aria-valuetext",names[v]); var knob=document.getElementById("knob"); if(knob) knob.style.setProperty("--rot",(v*70-70)+"deg");}
   dial.addEventListener("input",place); place();
+  document.getElementById("knob").addEventListener("click",function(){dial.value=String((Number(dial.value)+1)%3); dial.dispatchEvent(new Event("input"));});
   function noise(){
     if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     try{var ac=new (window.AudioContext||window.webkitAudioContext)(); var n=ac.createBuffer(1,ac.sampleRate*.15,ac.sampleRate); var d=n.getChannelData(0); for(var k=0;k<d.length;k++) d[k]=(Math.random()*2-1)*(1-k/d.length); var s=ac.createBufferSource(); s.buffer=n; s.connect(ac.destination); s.start();}catch(e){}
